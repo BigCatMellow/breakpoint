@@ -7,7 +7,7 @@ import re
 import sys
 
 DB_ID = 0x104634F921
-MARK_TYPE = 0x77C0E5D4
+from mark_config import MARK_TYPE, summarize_mark_configs
 FORGES = ('DataPC.forge', 'DataPC_patch_01.forge',
           'DataPC_extra.forge', 'DataPC_extra_patch_01.forge')
 PATTERN = re.compile(r'mark|spot|tagging|tagged|sonar|intel.?grenade|surveillance|'
@@ -15,7 +15,7 @@ PATTERN = re.compile(r'mark|spot|tagging|tagged|sonar|intel.?grenade|surveillanc
 
 
 def probe(game, fi, di):
-    result = {'schema': 1, 'exe_sha256': None, 'forges': []}
+    result = {'schema': 2, 'exe_sha256': None, 'forges': []}
     exe = game / 'GRB.exe'
     if not exe.is_file():
         raise ValueError('GRB.exe not found in specified game directory')
@@ -48,6 +48,7 @@ def probe(game, fi, di):
             {'name': r.name, 'type': f'0x{r.type_id:x}', 'size': len(r.payload),
              'sha256': hashlib.sha256(r.payload).hexdigest()}
             for r in records if r.type_id == MARK_TYPE or PATTERN.search(r.name)]}
+        row['database']['mark_config_analysis'] = summarize_mark_configs(records)
     return result
 
 
