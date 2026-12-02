@@ -1,0 +1,19 @@
+# Marker investigation 02 — targeted candidate
+2026-12-02. Research only; no game or third-party mod files modified.
+
+## Strongest lead: DBAIMarkConfig
+[Upstream record index](https://github.com/dataterminals/grb-modding-knowledgebase/blob/main/reference/ai-db-records.md) lists six 25-byte records of type 0x77C0E5D4, including variants Default, None, NoSyncShot and SC_TGT_Grenadier. [NPC research, section on soldier configs](https://github.com/dataterminals/grb-modding-knowledgebase/blob/main/docs/14-ai-and-npc-behaviour.md) documents that soldier configs reference a marking config. This supports per-NPC marking eligibility as a plausible interpretation, not a verified timer field. Inspect all six records, compare same-size bodies excluding their own IDs, and resolve references from ordinary soldiers. Do not patch guessed offsets.
+
+## Existing mechanisms
+- [Vanilla drone guide](https://www.gamepressure.com/tom-clancys-ghost-recon-breakpoint/drone/zfcb19) reports marks persist until death or distance; an [accessibility review](https://www.gameaccessibilitynexus.com/blog/2019/11/14/blind-low-vision-game-review-ghost-recon-breakpoint/) reports persistence even after leaving an area. Distance clearing is not established for the current build.
+- [Intel Grenade](https://ghostrecon.fandom.com/wiki/Intel_Grenade) describes a timed reveal separate from ordinary persistent markers; [Ubisoft Echelon announcement](https://news.ubisoft.com/en-us/article/4w0WwPreDvMYKuljew1r0r/ghost-recon-breakpoint-episode-2-deep-state-available-now) confirms sonar-based detection. Test these in solo PvE as possible native temporary-display mechanisms, not as proof that normal marks have timers.
+- [Going Hunting](https://www.nexusmods.com/ghostreconbreakpoint/mods/1491) suggests tying HUD Toggle to drone input; global visibility is not independent expiration and retagging would reveal old markers. [Spartan UI](https://www.nexusmods.com/ghostreconbreakpoint/mods/4?tab=files) offers icon customization. [UI Widget Purge](https://www.nexusmods.com/ghostreconbreakpoint/mods/2152) edits intel widgets. These provide HUD leads.
+- [Priler GRB Tweaks](https://www.nexusmods.com/ghostreconbreakpoint/mods/2032) reports a forge mod loader that avoids replacing vanilla archives. No documented marker API confirmed. No dependency or third-party reuse selected.
+- [Recon Mastery](https://ghostrecon.fandom.com/wiki/Skills_of_Breakpoint) grants marking-based XP/cooldown benefits. Re-marking after expiry must not unintentionally farm rewards or retrigger challenges. Preserve sync-shot and other vanilla systems.
+- [Upstream forge inventory](https://github.com/dataterminals/grb-modding-knowledgebase/blob/main/reference/forge-inventory.md) reports Steam build 25349072 with changed patch archives in October 2026; identify actual installed build and current mod state before choosing a package.
+
+## Probe improvement
+Original filter missed bare Mark and Spot names. Broadened name filtering and select 0x77C0E5D4 independent of name; added regression test. This session could not clone the repo in the execution sandbox (network DNS unavailable), so updated tests are not yet executed. No verified live extraction. Previous synthetic test pass was reported but not independently reproduced here.
+
+## Decision
+First seek native duration or temporary display fields, then a per-enemy presentation rule if supported, then supported solo-PvE extension only if necessary. Do not substitute a global timer for the requested independent lifetimes. No multiplayer changes or anti-cheat circumvention. Test two enemies marked at different times, refresh, map/HUD consistency, no duplicate rewards, sync-shot, death/despawn and reset. No functional prototype until the actual game data or a documented interface is available.

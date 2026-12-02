@@ -7,9 +7,10 @@ import re
 import sys
 
 DB_ID = 0x104634F921
+MARK_TYPE = 0x77C0E5D4
 FORGES = ('DataPC.forge', 'DataPC_patch_01.forge',
           'DataPC_extra.forge', 'DataPC_extra_patch_01.forge')
-PATTERN = re.compile(r'marker|marking|tagging|tagged|spotting|spotted|'
+PATTERN = re.compile(r'mark|spot|tagging|tagged|sonar|intel.?grenade|surveillance|'
                      r'identif|recon|binocular|sync.?shot|hud|nameplate', re.I)
 
 
@@ -46,7 +47,7 @@ def probe(game, fi, di):
                            'candidates': [
             {'name': r.name, 'type': f'0x{r.type_id:x}', 'size': len(r.payload),
              'sha256': hashlib.sha256(r.payload).hexdigest()}
-            for r in records if PATTERN.search(r.name)]}
+            for r in records if r.type_id == MARK_TYPE or PATTERN.search(r.name)]}
     return result
 
 

@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace as NS
-from probe import probe, DB_ID
+from probe import probe, DB_ID, MARK_TYPE
 
 
 class ProbeTests(unittest.TestCase):
@@ -28,6 +28,15 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual(row['database']['candidates'][0]['name'], 'DBSpotting')
         self.assertFalse(result['forges'][1]['present'])
         self.assertEqual(len(result['exe_sha256']), 64)
+
+    def test_mark_type_selected_even_without_name_match(self):
+        self.di.walk = lambda files: ([
+            NS(name='Default', type_id=MARK_TYPE, payload=b'a' * 25),
+            NS(name='DBAIMarkConfig_NoSyncShot', type_id=MARK_TYPE, payload=b'b' * 25),
+            NS(name='Unrelated', type_id=99, payload=b'c')], 3)
+        candidates = probe(self.game, self.fi, self.di)['forges'][0]['database']['candidates']
+        self.assertEqual([r['name'] for r in candidates],
+                         ['Default', 'DBAIMarkConfig_NoSyncShot'])
 
     def test_incomplete_walk_rejected(self):
         self.di.walk = lambda files: ([], 2)
