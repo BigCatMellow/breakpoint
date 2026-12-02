@@ -1,0 +1,52 @@
+# Ghost Recon Breakpoint — Mod Development
+
+This repository tracks original Vanilla+ mod development for Ghost Recon Breakpoint. The first project is temporary enemy identification markers.
+
+## First mod: Temporary Enemy Markers
+
+**Goal:** Preserve the usefulness of drone reconnaissance without permanently revealing every identified enemy.
+
+### Intended behavior
+
+- An enemy identified by the drone receives the normal identification marker.
+- Each marker expires independently after a configurable duration (60 seconds is a provisional starting value, not a final design decision).
+- Re-identifying an enemy refreshes that enemy's timer.
+- Untagged enemies do not gain markers automatically.
+- Sync-shot markers and unrelated HUD behavior remain unchanged.
+- Gradual fading is optional; reliable expiration is the minimum viable feature.
+
+Target: solo PvE. No competitive multiplayer functionality or anti-cheat circumvention is in scope.
+
+## Development status
+
+**Research — not yet implemented.** No marker lifetime parameter, runtime interface, or compatible game build has been confirmed through direct inspection.
+
+## Research leads
+
+These are candidates from the initial discussion, not verified dependencies or permission to redistribute their contents.
+
+| Lead | Question to investigate |
+| --- | --- |
+| [GRB Modding Knowledgebase](https://github.com/dataterminals/grb-modding-knowledgebase) | What tools, formats, and documented interfaces are available? |
+| [Going Hunting Drone Marker Mod](https://www.nexusmods.com/ghostreconbreakpoint/mods/1491) | Which marker assets are modified, and are they presentation-only? |
+| [Priler's GRB Tweaks](https://www.nexusmods.com/ghostreconbreakpoint/mods/2032) | Is an appropriate documented gameplay extension interface available? |
+| [Plugin Loader](https://www.nexusmods.com/ghostreconbreakpoint/mods/2213) | Is there a supported plugin interface compatible with the installed build? |
+| [Actor Replacer](https://www.nexusmods.com/ghostreconbreakpoint/mods/785) | Does the reported cloaking-related marker behavior offer useful evidence about marker visibility? |
+
+The reported disappearance of cloaked enemy markers does not establish that the same mechanism can be reused for timed expiration.
+
+## Roadmap
+
+- [ ] Verify existing mods, source availability, licenses, and whether a timed-marker mod already exists.
+- [ ] Identify the installed game build and reproduce vanilla tagging behavior.
+- [ ] Investigate data/configuration parameters first; then HUD assets; consider supported runtime extensions only if necessary.
+- [ ] Demonstrate expiration of one tagged enemy without affecting other enemies or sync-shot.
+- [ ] Implement independent timers, refresh behavior, and configurable duration.
+- [ ] Test multiple enemies, re-tagging, enemy death/despawn, drone exit, mission transitions, and disabled-mod behavior.
+- [ ] Verify installation and rollback on the target game build; document compatibility and known limitations.
+
+## Repository conventions
+
+Keep research findings, reproducible evidence, original source code, tests, and installation documentation here as they become available. Clearly distinguish observed behavior from hypotheses. Record game/tool versions for tests and do not label a mod working until it has been tested in-game.
+
+Do not commit game binaries, extracted proprietary assets, third-party mod packages, credentials, or personal machine paths. Link to upstream sources and honor their licenses and permissions. No local installation changes are authorized merely by creating this repository.
