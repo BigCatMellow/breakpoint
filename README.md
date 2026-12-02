@@ -19,7 +19,7 @@ Target: solo PvE. No competitive multiplayer functionality or anti-cheat circumv
 
 ## Development status
 
-**Research — not yet implemented.** No marker lifetime parameter, runtime interface, or compatible game build has been confirmed through direct inspection.
+**Development — discovery probe implemented; game integration blocked on local evidence.** No marker lifetime parameter, runtime interface, or compatible game build has been confirmed through direct inspection. See [investigation 01 and read-only probe instructions](docs/marker-investigation-01.md). Four synthetic probe tests passed; no in-game test or independent review yet.
 
 ## Research leads
 
