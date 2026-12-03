@@ -7,7 +7,7 @@ import struct
 TYPES = {0xe2807e4e, 0xff90e7e7, 0x8423a7bd, 0xcde1265d,
          0x2ab28c78, 0xba69ebaa, 0x6fecb3a0}
 NAMES = re.compile(r'patrol|spawn|squad|encounter|systemic|population|ingredient|'
-                   r'traffic|crew|groundscheduled|aiteams', re.I)
+                   r'traffic|crew|groundscheduled|aiteams|roadevents|regionlayout|entitygroup', re.I)
 
 
 def digest(data):
@@ -98,13 +98,17 @@ def analyze(base, patch):
             'candidate_reference_matches': edges,
             'same_type_same_size_comparisons': comparisons,
             'base_patch_differences': changes,
+            'runtime_selection_verified': False,
             'interpretation': 'Byte matches are hypotheses; offsets exclude FileHeader. '
-                'Patch absence inherits base. Base is not a verified clean baseline. '
+                'Effective means analytical base/patch union only. Missing patch records '
+                'retain base candidates for research; this does not prove runtime inheritance. '
+                'Archive entries override whole containers, not individual DB records. '
+                'Base is not a verified clean baseline. '
                 'Unresolved bytes are not classified as handles. No count field identified.'}
 
 
 def compare_mod(base, patch, mod):
-    """Compare a supplied mod DB to effective installed records, without attribution."""
+    """Compare a supplied mod DB to the analytical disk union, without attribution."""
     effective = index(base, 'base') | index(patch, 'patch')
     supplied = index(mod, 'mod')
     changes = []
@@ -126,6 +130,8 @@ def compare_mod(base, patch, mod):
                         'changed_byte_count_excluding_identity': len(offsets) if old else None,
                         'payload_offsets': offsets[:256], 'offsets_truncated': len(offsets) > 256})
     return {'supplied_record_count': len(supplied), 'changes': changes,
-            'interpretation': 'Comparison to current install, not necessarily vanilla. '
+            'runtime_selection_verified': False,
+            'interpretation': 'Comparison to analytical base/patch disk union, not verified runtime state '
+                'or necessarily vanilla. Missing patch records are retained for research only. '
                 'Missing records in a partial mod DB are not removals. '
                 'Matching bytes do not prove which mod was deployed.'}

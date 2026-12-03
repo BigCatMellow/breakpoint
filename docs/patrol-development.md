@@ -55,7 +55,9 @@ from a separately reviewed checkout, not redistributed.
 - Hashes top-level game forges/executables/DLLs without writing to the install.
 - Requires both base and patch gameplay DBs and rejects incomplete walks,
   duplicate IDs, zero/short IDs and cross-layer type changes.
-- Overlays patch records by ClassID; patch absence retains base records.
+- Builds an analytical record union by ClassID, retaining base-only candidates;
+  runtime record inheritance is not established. Whole containers override at the
+  archive layer. See [investigation 02](patrol-investigation-02.md).
 - Reports type/name candidates, incoming/outgoing ClassID byte matches,
   same-type/same-size variant offsets and base/patch differences.
 - Inventories explicitly supplied unpacked mod folders, and optionally compares
@@ -65,7 +67,8 @@ from a separately reviewed checkout, not redistributed.
 Coverage limitations: no PE product-version reader or launcher-build detection;
 record those manually. Supplied packages do not prove installed-mod attribution.
 No archive extraction/repacking, array decoding, patch generation or world-container
-walk is implemented. The top-level forge entry name inventory can identify further
+walk is implemented. Optional `--index-all-forges` searches additional archive indexes
+for world/encounter leads and reports higher patch layers without decoding them. The top-level forge entry name inventory can identify further
 world leads, but unnamed world data requires additional targeted inspection.
 Matching base/patch payloads do not establish vanilla provenance. Game inputs are
 hashed before/after collection, but this is not an atomic filesystem snapshot;
@@ -85,6 +88,14 @@ final input rehash until after mod analysis was applied and retested. Review did
 not cover Windows/Oodle execution, real archives or gameplay. Initial test-writing
 errors (mock ordering and an expected changed offset) were corrected before the
 passing run; they did not involve game files.
+
+## Further offline research
+
+[Patrol investigation 02](patrol-investigation-02.md) records whole-container
+compatibility, numbered-patch and loader delivery routes, road-crew comparisons,
+and world-layout leads. [Marker investigation 04](marker-investigation-04.md)
+records per-enemy HUD precedents and required event/lifecycle interfaces. These
+findings do not validate game behavior.
 
 ## Next eligible work
 

@@ -26,7 +26,7 @@ Upstream repository snapshot: 6ab413bfe34e697f59ffa8bd30f44a1469262539. Snapshot
 
 ## Technical map and prioritized candidate records
 
-Upstream places the gameplay database in entry 0x104634F921 in DataPC.forge and DataPC_patch_01.forge. The patch layer overrides base records. Their catalog reports 61,426 base records, 61,462 in a post-October 8, 2026 vanilla patch. These counts are upstream, not our measurements. ATK can unpack and repack but does not provide gameplay DB classes as editable XML. Use record-level comparison and identity-preserving edits rather than assuming an exposed configuration menu.
+Upstream places the gameplay database in entry 0x104634F921 in DataPC.forge and DataPC_patch_01.forge. The patch layer overrides whole forge entries/containers; individual DB-record overlay is a research comparison, not a proven runtime merge. See [investigation 02](patrol-investigation-02.md). Their catalog reports 61,426 base records, 61,462 in a post-October 8, 2026 vanilla patch. These counts are upstream, not our measurements. ATK can unpack and repack but does not provide gameplay DB classes as editable XML. Use record-level comparison and identity-preserving edits rather than assuming an exposed configuration menu.
 
 The following sizes are payload bytes, not necessarily the length of ATK's extracted file; a typical extracted record has a leading FileHeader byte. Do not confuse type ID, record ClassID, archive entry ID or embedded object ID.
 

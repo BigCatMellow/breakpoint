@@ -19,7 +19,7 @@ Target: solo PvE. No competitive multiplayer functionality or anti-cheat circumv
 
 ## Development status
 
-**Development — discovery probe implemented; game integration blocked on local evidence.** No marker lifetime parameter, runtime interface, or compatible game build has been confirmed through direct inspection. See [investigation 01 and read-only probe instructions](docs/marker-investigation-01.md). Four synthetic probe tests passed; no in-game test or independent review yet.
+**Development — discovery probe implemented; game integration blocked on local evidence.** No marker lifetime parameter, runtime interface, or compatible game build has been confirmed through direct inspection. See [investigation 01 and read-only probe instructions](docs/marker-investigation-01.md). Nine marker tests pass offline; no in-game verification or independent review of marker integration yet. See [marker investigation 04](docs/marker-investigation-04.md) for newer runtime precedents and unresolved interfaces.
 
 ## Research leads
 
@@ -51,6 +51,7 @@ The reported disappearance of cloaked enemy markers does not establish that the 
 
 **Status:** Read-only evidence collector implemented; prototype blocked on target installation evidence. No validated foot-patrol count or playable implementation. See [development state and roadmap](docs/patrol-development.md) and [collector instructions](tools/patrol_probe/README.md). See [patrol investigation 01](docs/patrol-investigation-01.md) for upstream record candidates, mod precedents, technical routes, evidence requirements and acceptance tests.
 
+- [x] Research delivery routes, world-level leads and runtime-interface limits; see [patrol investigation 02](docs/patrol-investigation-02.md).
 - [ ] Identify active ambient foot-patrol group records on the installed build.
 - [ ] Demonstrate a reversible 3-to-5 change in solo PvE.
 - [ ] Verify navigation, group membership, performance, other mods and rollback.

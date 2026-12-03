@@ -5,6 +5,7 @@ import importlib
 import json
 from pathlib import Path
 import platform
+import re
 import subprocess
 import sys
 from analyze import NAMES, analyze, compare_mod, index
@@ -51,7 +52,7 @@ def read_db(path, fi, di, oodle):
     return records, entries
 
 
-def collect(game, kb, mod_dirs=(), mod_data=()):
+def collect(game, kb, mod_dirs=(), mod_data=(), index_all_forges=False):
     game, kb = game.resolve(), kb.resolve()
     required = ['GRB.exe', 'oo2core_7_win64.dll', 'DataPC.forge', 'DataPC_patch_01.forge']
     for name in required:
@@ -85,11 +86,29 @@ def collect(game, kb, mod_dirs=(), mod_data=()):
         comparisons.append({'label': f'mod-db-{i+1}', 'input': before,
                             'comparison': compare_mod(base, patch, records),
                             'candidate_analysis': analyze(list((index(base, 'base') | index(patch, 'patch')).values()), records)})
+    other_indexes = []
+    if index_all_forges:
+        for row in game_files:
+            name = row['file']
+            if not name.lower().endswith('.forge') or name in required:
+                continue
+            _, _, entries = fi.parse_forge_index(str(game / name))
+            other_indexes.append({'forge': name, 'entry_count': len(entries),
+                                  'candidates': [
+                {'id': f'0x{fid:016x}', 'type': f'0x{typ:08x}', 'name': label}
+                for fid, typ, label in entries if NAMES.search(label)]})
+    higher_patches = [r['file'] for r in game_files
+                      if (match := re.search(r'_patch_(\d+)[^/\\]*\.forge$', r['file'], re.I))
+                      and int(match.group(1)) > 1]
     result = {'schema': 1, 'purpose': 'discovery_only_not_a_mod',
             'host': platform.system(), 'python': platform.python_version(),
             'knowledgebase_commit': revision, 'knowledgebase_dirty': dirty,
             'game_build': 'UNKNOWN: record executable product version and launcher build separately',
             'clean_baseline': 'UNVERIFIED', 'game_files': game_files,
+            'coverage': {'decoded_forges': ['DataPC.forge', 'DataPC_patch_01.forge'],
+                         'additional_forge_indexes': other_indexes,
+                         'higher_patch_forges_not_decoded': higher_patches,
+                         'runtime_loader_state': 'UNKNOWN: disk hashes exclude runtime redirects'},
             'supplied_mod_roots': [{'label': f'mod-{i+1}', 'files': inventory(root)}
                                    for i, root in enumerate(mod_dirs)],
             'installed_mod_attribution': 'UNKNOWN: supplied packages do not prove deployment',
@@ -101,7 +120,9 @@ def collect(game, kb, mod_dirs=(), mod_data=()):
             'database': analyze(base, patch)}
     # Detect updates/mod deployment during collection. Hash relevant inputs again.
     for row in game_files:
-        if row['file'] in required and file_info(game / row['file'], game) != row:
+        relevant = row['file'] in required or (
+            index_all_forges and row['file'].lower().endswith('.forge'))
+        if relevant and file_info(game / row['file'], game) != row:
             raise ValueError('Game inputs changed during collection')
     return result
 
@@ -114,12 +135,14 @@ def main():
                         help='Legally obtained unpacked mod folder; repeatable; metadata only')
     parser.add_argument('--mod-data', type=Path, action='append', default=[],
                         help='Legally obtained DBContainer .data copy; repeatable')
+    parser.add_argument('--index-all-forges', action='store_true',
+                        help='Also search top-level forge indexes for world/encounter leads; no extra payload decoding')
     args = parser.parse_args()
     try:
         for root in args.mod_dir:
             if not root.is_dir():
                 raise ValueError('Mod folder does not exist')
-        result = collect(args.game, args.knowledgebase, args.mod_dir, args.mod_data)
+        result = collect(args.game, args.knowledgebase, args.mod_dir, args.mod_data, args.index_all_forges)
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         parser.exit(1, f'Collection failed; no complete report produced: {error}\n')
     print(json.dumps(result, indent=2, ensure_ascii=True))

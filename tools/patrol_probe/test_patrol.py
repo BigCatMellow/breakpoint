@@ -15,7 +15,7 @@ def record(key, name='Other', body=b'', typ=99, header=b'\0'):
 
 
 class PatrolTests(unittest.TestCase):
-    def test_patch_override_and_inheritance(self):
+    def test_analytical_union_retains_base_only_candidates(self):
         base = [record(1, 'Patrol', b'old'), record(2, body=b'kept')]
         report = analyze(base, [record(1, 'Patrol', b'new')])
         self.assertEqual(report['effective_count'], 2)
@@ -58,6 +58,13 @@ class PatrolTests(unittest.TestCase):
         self.assertEqual(len(changed['base_patch_differences']), 1)
         self.assertEqual(differences(b'12345678ab', b'12345678a'), [9])
 
+    def test_world_names_are_candidates_but_not_decoded_semantics(self):
+        report = analyze([record(1, 'RoadEvents_MainIsland'),
+                          record(2, 'RegionLayout'), record(3, 'EntityGroup')], [])
+        self.assertEqual(report['candidate_count'], 3)
+        self.assertIn('whole containers', report['interpretation'])
+        self.assertFalse(report['runtime_selection_verified'])
+
     def test_no_payload_bytes_in_report(self):
         result = analyze([record(1, 'Patrol', b'PRIVATE_PAYLOAD')], [])
         import json
@@ -90,6 +97,7 @@ class PatrolTests(unittest.TestCase):
         base = [record(1, 'Patrol', b'old'), record(2)]
         override = [record(1, 'Patrol', b'now')]
         self.assertEqual(compare_mod(base, override, override)['changes'], [])
+        self.assertFalse(compare_mod(base, override, override)['runtime_selection_verified'])
         changed = compare_mod(base, override, [record(1, 'Patrol', b'new')])
         self.assertEqual(changed['changes'][0]['payload_offsets'], [9])
         self.assertEqual(len(changed['changes']), 1)
@@ -106,17 +114,27 @@ class PatrolTests(unittest.TestCase):
                 (game / name).write_bytes(b'synthetic')
             for name in ['forge_inspect.py', 'data_inspect.py']:
                 (kb / 'tools' / name).write_text('')
+            (game / 'DataPC_TGT_WorldMap_Bootstrap_Split.forge').write_bytes(b'world')
+            (game / 'DataPC_patch_02.forge').write_bytes(b'unexamined')
+            (game / 'DataPC_patch_05_MyPatrol.forge').write_bytes(b'suffixed')
             before = {p.name: p.read_bytes() for p in game.iterdir()}
-            fi = NS(parse_forge_index=lambda _: (1, 1, [(0x104634F921, 1, 'DB')]))
+            fi = NS(parse_forge_index=lambda name: (1, 1, [(0x104634F921, 1, 'DB')])
+                    if Path(name).name in ('DataPC.forge', 'DataPC_patch_01.forge')
+                    else (1, 1, [(42, 2, 'RoadEvents_MainIsland')]))
             di = NS(Oodle=lambda _: NS(ok=True),
                     forge_lookup=lambda *_: [(1, 'DB', b'x')],
                     read_container_bytes=lambda *_: (None, b'x'),
                     walk=lambda _: ([record(1, 'Patrol')], 1))
             with patch('collect.subprocess.check_output', side_effect=['revision', '']), patch(
                     'collect.importlib.import_module', side_effect=[fi, di]):
-                result = collect(game, kb)
+                result = collect(game, kb, index_all_forges=True)
             self.assertEqual(result['database']['effective_count'], 1)
             self.assertEqual(result['knowledgebase_commit'], 'revision')
+            coverage = result['coverage']
+            self.assertEqual(coverage['higher_patch_forges_not_decoded'], ['DataPC_patch_02.forge', 'DataPC_patch_05_MyPatrol.forge'])
+            self.assertEqual(len(coverage['additional_forge_indexes']), 3)
+            self.assertEqual(coverage['additional_forge_indexes'][0]['candidates'][0]['id'], '0x000000000000002a')
+            self.assertFalse(result['database']['runtime_selection_verified'])
             self.assertEqual(before, {p.name: p.read_bytes() for p in game.iterdir()})
             self.assertNotIn(str(game), str(result))
 

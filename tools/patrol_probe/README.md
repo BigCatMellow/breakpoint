@@ -53,7 +53,7 @@ py -3 tools/patrol_probe/collect.py $game $kb --mod-dir $mod > patrol-report-mod
 ```
 
 Optional: set `$db` to a legally obtained mod DBContainer `.data` scratch copy and
-compare it to the effective current installation (not automatically vanilla):
+compare it to the analytical base/patch disk union (not verified runtime state or vanilla):
 
 ```powershell
 py -3 tools/patrol_probe/collect.py $game $kb --mod-data $db > patrol-report-db.json
@@ -66,7 +66,7 @@ as DB containers. Never point `--mod-data` at a single extracted record.
 
 Interpretation:
 
-- `database.records`: candidate and directly related records, with effective layer.
+- `database.records`: candidate and directly related records, with analytical layer.
 - `candidate_reference_matches`: all byte-aligned ID matches involving candidates;
   includes payload offset and whether `01 00` precedes it, without treating that
   tag or match as proof of pointer semantics. First eight identity bytes excluded.
@@ -74,7 +74,23 @@ Interpretation:
   representative. Only identity is ignored; embedded IDs remain differences.
 - `base_patch_differences`: changed/new patch records, not mod attribution.
 - `mod_database_comparisons`: supplied module diffs and candidate references using
-  the supplied module as a hypothetical override. This is analysis, not deployment.
+  the supplied module as a hypothetical analysis layer. This is analysis, not deployment.
+
+The `effective` fields refer to an analytical union for candidate discovery, not a
+verified runtime view. A patch archive overrides whole containers; records absent
+from its DB are not proven to inherit from base. Runtime redirects and higher
+patches may supersede the two decoded archives.
+
+Optional broader world/encounter discovery (indexes only):
+
+```powershell
+py -3 tools/patrol_probe/collect.py $game $kb --index-all-forges > patrol-report-world.json
+```
+
+`coverage.additional_forge_indexes` reports names, IDs and types from other top-level
+forges. `higher_patch_forges_not_decoded` flags numbered patches beyond 01; inspect
+these separately before choosing the live container. No world payloads are decoded.
+Additional indexed archives are rehashed at the end; close tools/updates first.
 
 Offsets are payload-relative and exclude FileHeader; long headers exist. Variant
 and mod changed-offset lists are capped at 256, with a truncation flag and total.
