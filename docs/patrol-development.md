@@ -72,6 +72,20 @@ the owner settings before selecting an edit, then use investigation 01's
 full encounter plan for acceptance. On-disk descriptor slots alone do not
 establish active encounter selection or functioning soldiers.
 
+### Cape North sighting
+
+In solo play, the player saw two riflemen and one breacher with two motorcycles
+in Cape North, east of Thumb Cove and due east of the abandoned site. The
+mode variant and whether the group used the bikes are still unknown. The
+installed DB resolves `TGT_Rusher_Marks1` to `DBUINPCConfig_Breacher`, so the
+sighting matches the three-person candidate's role mix. Vehicle crews also
+reference that same NPC descriptor. The Cape North province record references
+DarkWood, but neither DarkWood forge index exposed an entry named for those
+landmarks. The DB has separate wild-bike and military-bike spawn lists, with
+no established link from either list to this encounter. Classify the sighting
+by observing whether the soldiers walk away together on foot, mount the bikes,
+or stay with them. Record Story versus Conquest before targeting a setting.
+
 ## Parent outcome and gates
 
 DONE means a selected ambient three-soldier foot patrol produces five functioning
