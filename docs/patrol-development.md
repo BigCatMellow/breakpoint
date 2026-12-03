@@ -88,6 +88,15 @@ traffic records have on-demand vehicle owners and no resolved NPC descriptors.
 Keep this as a stationary sighting and use a separate group already walking
 together away from vehicles to establish the roaming foot-patrol baseline.
 
+The player also reported a rifleman and breacher northwest of Thumb Cove,
+and two Wolf riflemen with a Stolas south of that pair. These are prospective
+comparison encounters. The patch DB has several rifleman/breacher formations,
+including a loot rifleman/breacher pair referenced by multiple wild-patrol
+settings. The Wolf/drone sighting matches the descriptor mix of
+`FC_HUNTER_[2RFLM]_[1DF]`, which is referenced by
+`PC_HUNTER_[2RFLM]_[1DF]` and the `WPCS_WP_HUNTER_A` settings family.
+Runtime selection remains unverified. Preserve both groups in any future test.
+
 ## Parent outcome and gates
 
 DONE means a selected ambient three-soldier foot patrol produces five functioning
