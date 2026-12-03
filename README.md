@@ -2,6 +2,12 @@
 
 This repository tracks original Vanilla+ mod development for Ghost Recon Breakpoint. The first project is temporary enemy identification markers; patrol expansion is a separate research track.
 
+## Continuing on the gaming PC
+
+Start with [the PC handoff](docs/pc-handoff.md) and its
+[paste-ready prompt](docs/pc-start-prompt.md). Repository-wide instructions are in
+[AGENTS.md](AGENTS.md).
+
 ## First mod: Temporary Enemy Markers
 
 **Goal:** Preserve the usefulness of drone reconnaissance without permanently revealing every identified enemy.
