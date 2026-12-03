@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+# Local evidence and assets must never be committed.
+private/
+patrol-report*.json
+marker-report*.json
+*.forge
+*.data
+*.exe
+*.dll
+*.zip
+*.7z
+*.rar

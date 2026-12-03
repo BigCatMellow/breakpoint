@@ -49,7 +49,7 @@ The reported disappearance of cloaked enemy markers does not establish that the 
 
 **Goal:** Increase the size of selected roaming enemy foot patrols from three to five soldiers as a first prototype, with variable groups of 5–8 as a later target. Retain smaller encounters and vanilla individual enemy attributes.
 
-**Status:** Research only; no validated foot-patrol count or playable implementation. See [patrol investigation 01](docs/patrol-investigation-01.md) for upstream record candidates, mod precedents, technical routes, evidence requirements and acceptance tests.
+**Status:** Read-only evidence collector implemented; prototype blocked on target installation evidence. No validated foot-patrol count or playable implementation. See [development state and roadmap](docs/patrol-development.md) and [collector instructions](tools/patrol_probe/README.md). See [patrol investigation 01](docs/patrol-investigation-01.md) for upstream record candidates, mod precedents, technical routes, evidence requirements and acceptance tests.
 
 - [ ] Identify active ambient foot-patrol group records on the installed build.
 - [ ] Demonstrate a reversible 3-to-5 change in solo PvE.
