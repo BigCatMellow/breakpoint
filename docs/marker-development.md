@@ -2,6 +2,17 @@
 
 2026-12-03. **Standalone behavior core implemented; game integration blocked.**
 
+## Windows installation evidence
+
+The read-only marker probe decoded the Steam build `25349072` gameplay DBs
+with the installed Oodle DLL. Base and patch each contain six
+`DBAIMarkConfig` records of the expected size, 15 pairwise comparisons and
+237 soldier-reference candidates. The two extra archives do not contain
+the target DB entry. The latest Tweaks log records Vulkan. Discovery still
+needs evidence of per-actor normal-marker visibility and a distinct retag
+event. No marker adapter or in-game test was run. Installation details are
+in the [patrol development notes](patrol-development.md).
+
 ## Done condition
 
 A drone-tagged enemy's normal marker expires independently; retagging refreshes it.

@@ -1,6 +1,76 @@
 # Expanded patrols — development state
 
-2026-12-03. **BLOCKED on target installation evidence; no playable mod.**
+2026-12-03. **Windows installation located. Patrol membership and runtime ownership are unresolved.**
+
+## Windows continuation
+
+- The local checkout was clean and matched GitHub main at `0d14267` before
+  these notes. The terminal can read the actual Steam installation.
+- Steam app `2231380` reports build `25349072` and state flags `4`.
+  The manifest also has a nonzero `BytesToDownload` field. Its app staging
+  directory was absent and no game, launcher, or mod-manager process was
+  observed at inspection. Recheck input stability when collecting.
+- Both game executables lack file and product version strings. SHA-256 for
+  DX11 is `51569e67923b7f0090e5225dc3d64eb7229cbeac5292bd69ca85052b15959aa2`.
+  SHA-256 for Vulkan is `ab6a37dbac9e9d4f653c91d23184064ec2b6e7951b354bf69cf9c84fab70c9fd`.
+  The latest GRB Tweaks log records a Vulkan launch with Tweaks 0.1.9.
+- Vortex 2.11.0 deployment manifests list Anvil Toolkit 1.3.7, AWO Azrael Hunt
+  Reimagined 0.26.1, Fear the Audio 1.1, and GRB Tweaks 0.1.9 beta. The
+  top-level `dinput8.dll` and a separate Fear the Audio DLL exist on disk.
+  The inspected Tweaks config/log contained no forge redirect entries.
+  Runtime precedence remains unverified. The visible Vortex download/staging
+  inventory did not include Fear the Radio.
+- There are 27 top-level forges, including the Windows Oodle reader's two
+  gameplay DB inputs. No top-level numbered patch beyond 01 was observed.
+  The two existing ATK world backups hash-match their current Bootstrap and
+  Golem archives, which establishes equality only. Their clean provenance is
+  unknown. About 605 GB was free at inspection.
+- A read-only PowerShell index scan found gameplay DB entry `0x104634f921`
+  in exactly two of the 27 top-level forges, `DataPC.forge` and
+  `DataPC_patch_01.forge`. The two Bootstrap `BHPatrol` hits also appear
+  in the base forge and match a family of glove resources with corresponding
+  UI entries and texture maps. Drop these hits from the patrol membership
+  search. This scan did not decompress DB or world payloads.
+- Both collectors ran with an approved portable 64-bit Python 3.13.12 in
+  ignored scratch space and the clean reader at
+  `6ab413bfe34e697f59ffa8bd30f44a1469262539`. Both reports parsed. The patrol
+  collector decoded 61,426 base and 61,462 patch records, found 2,530
+  candidates and 13,320 candidate byte matches, and indexed the other 25
+  forges. The collector rechecked all forge hashes. The clean baseline and
+  runtime selection remain unverified.
+
+### Concrete formation candidates
+
+The patch DB has a direct byte-reference chain from
+`DBWildPatrolConfigSettings` through `WPCS_PR_PMC_LE2_01_Soft` to two Cascade
+patrol configurations. The settings contain the five-person candidate at
+payload offset 1661 and the three-person candidate at offset 1721, among other
+configuration references spaced 30 bytes apart. Each patrol configuration
+has a formation reference at payload offset 15.
+
+| Patrol configuration | Formation payload | Resolved NPC-descriptor slots |
+| --- | --- | --- |
+| `PC_PMC_CASC_[2RFLM]_[1RUSH]` | 131 bytes | Two `TGT_Rifleman_Marks1`, one `TGT_Rusher_Marks1` |
+| `PC_PMC_CASC_[3RFLM]_[2RUSH]` | 197 bytes | Three `TGT_Rifleman_Marks1`, two `TGT_Rusher_Marks1` |
+
+Descriptor references start at payload offset 30 and repeat every 33 bytes.
+The compared settings, configurations and formations match their base
+payloads. The three-person configuration has 15 non-root byte-reference
+owners in the patch DB, so editing it directly would affect multiple settings.
+The two configurations also differ at payload offsets 28–30 outside identity
+and the formation reference. A substitution of the entire configuration could
+change behavior governed by those bytes. One owner-slot replacement is the
+candidate delivery route, contingent on identifying which setting supplies
+the observed patrol and explaining those extra configuration differences.
+No patch is ready for deployment.
+
+The immediate gameplay dependency is a repeatable solo-PvE baseline outside a
+base or scripted encounter. Record exact map location and route, Story or
+Conquest, world options, and two riflemen plus one rusher if identifiable.
+Record a smaller comparison patrol nearby. Use that observation to narrow
+the owner settings before selecting an edit, then use investigation 01's
+full encounter plan for acceptance. On-disk descriptor slots alone do not
+establish active encounter selection or functioning soldiers.
 
 ## Parent outcome and gates
 
@@ -13,7 +83,7 @@ Authority: original tools, research, read-only inspection and reversible package
 Installing software, deploying/repacking live archives and experimental game tests
 require separate approval. No multiplayer or anti-cheat work.
 
-## Verified this session
+## Earlier Linux session
 
 - Recovered repository at `d0fe0c4`; read README and all three marker investigations.
 - Reviewed upstream at `6ab413bfe34e697f59ffa8bd30f44a1469262539`.

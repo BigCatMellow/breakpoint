@@ -3,6 +3,11 @@
 Prepared 2026-12-03. Read the live repository and installation before relying on
 this checkpoint. [Paste-ready starting prompt](pc-start-prompt.md).
 
+The Windows continuation has now located the Steam installation and run both
+collectors. Resume from the current [patrol development notes](patrol-development.md)
+and [marker development notes](marker-development.md) for the findings and
+remaining verification. The checklist below records the original handoff.
+
 ## What James needs to do
 
 1. Boot **Windows** for direct archive collection. The current upstream reader needs
@@ -38,8 +43,9 @@ These are history, not instructions to check out an old revision.
 
 ## Current state and read order
 
-**No working patrol or marker game mod exists. No target game files have been
-inspected and no experimental installation or in-game testing has occurred.**
+At the original handoff, no target game files had been inspected. The Windows
+read-only inspection is now complete. No experimental installation or in-game
+testing has occurred.
 
 Read:
 
