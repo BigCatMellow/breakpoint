@@ -1,6 +1,6 @@
 # Ghost Recon Breakpoint — Mod Development
 
-This repository tracks original Vanilla+ mod development for Ghost Recon Breakpoint. The first project is temporary enemy identification markers.
+This repository tracks original Vanilla+ mod development for Ghost Recon Breakpoint. The first project is temporary enemy identification markers; patrol expansion is a separate research track.
 
 ## First mod: Temporary Enemy Markers
 
@@ -44,6 +44,17 @@ The reported disappearance of cloaked enemy markers does not establish that the 
 - [ ] Implement independent timers, refresh behavior, and configurable duration.
 - [ ] Test multiple enemies, re-tagging, enemy death/despawn, drone exit, mission transitions, and disabled-mod behavior.
 - [ ] Verify installation and rollback on the target game build; document compatibility and known limitations.
+
+## Second mod: Expanded infantry patrols
+
+**Goal:** Increase the size of selected roaming enemy foot patrols from three to five soldiers as a first prototype, with variable groups of 5–8 as a later target. Retain smaller encounters and vanilla individual enemy attributes.
+
+**Status:** Research only; no validated foot-patrol count or playable implementation. See [patrol investigation 01](docs/patrol-investigation-01.md) for upstream record candidates, mod precedents, technical routes, evidence requirements and acceptance tests.
+
+- [ ] Identify active ambient foot-patrol group records on the installed build.
+- [ ] Demonstrate a reversible 3-to-5 change in solo PvE.
+- [ ] Verify navigation, group membership, performance, other mods and rollback.
+- [ ] Investigate variable patrol sizes after the initial prototype passes.
 
 ## Repository conventions
 
