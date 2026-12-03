@@ -74,17 +74,19 @@ establish active encounter selection or functioning soldiers.
 
 ### Cape North sighting
 
-In solo play, the player saw two riflemen and one breacher with two motorcycles
-in Cape North, east of Thumb Cove and due east of the abandoned site. The
-mode variant and whether the group used the bikes are still unknown. The
+In solo Story mode, the player saw two riflemen and one breacher standing by
+two motorcycles in Cape North, east of Thumb Cove and due east of the abandoned
+site. Whether the group patrols on foot or rides the bikes remains unknown. The
 installed DB resolves `TGT_Rusher_Marks1` to `DBUINPCConfig_Breacher`, so the
 sighting matches the three-person candidate's role mix. Vehicle crews also
 reference that same NPC descriptor. The Cape North province record references
 DarkWood, but neither DarkWood forge index exposed an entry named for those
 landmarks. The DB has separate wild-bike and military-bike spawn lists, with
-no established link from either list to this encounter. Classify the sighting
-by observing whether the soldiers walk away together on foot, mount the bikes,
-or stay with them. Record Story versus Conquest before targeting a setting.
+no established link from either list to this encounter. The wild-bike list
+has no non-root incoming byte match in the patch DB. The Trail EX and TX
+traffic records have on-demand vehicle owners and no resolved NPC descriptors.
+Keep this as a stationary sighting and use a separate group already walking
+together away from vehicles to establish the roaming foot-patrol baseline.
 
 ## Parent outcome and gates
 
