@@ -97,6 +97,18 @@ settings. The Wolf/drone sighting matches the descriptor mix of
 `PC_HUNTER_[2RFLM]_[1DF]` and the `WPCS_WP_HUNTER_A` settings family.
 Runtime selection remains unverified. Preserve both groups in any future test.
 
+The player then observed two Wolf riflemen and a Wolf breacher on patrol in
+the same area during solo Story play. Two formations referenced from the
+`WPCS_WP_HUNTER_A/B` settings match this mix with different slot orders:
+`FC_HUNTER_[2RFLM]_[1RUSH]` and `FC_HUNTER_[1RUSH]_[2RF]`. The first patrol
+configuration has six wild-settings references and the second has seven.
+A wedge formation with the same roles has no direct wild-settings byte match.
+The only five-slot all-Hunter formation found uses Raid rifleman and rusher
+descriptors. Keep the regular Story descriptors for any eventual expansion.
+Record the route and leading role on a repeat sighting to help distinguish
+the two regular variants, then verify which owner selects the encounter before
+building a single-slot change. No patch was prepared.
+
 ## Parent outcome and gates
 
 DONE means a selected ambient three-soldier foot patrol produces five functioning
