@@ -62,3 +62,9 @@ The reported disappearance of cloaked enemy markers does not establish that the 
 Keep research findings, reproducible evidence, original source code, tests, and installation documentation here as they become available. Clearly distinguish observed behavior from hypotheses. Record game/tool versions for tests and do not label a mod working until it has been tested in-game.
 
 Do not commit game binaries, extracted proprietary assets, third-party mod packages, credentials, or personal machine paths. Link to upstream sources and honor their licenses and permissions. No local installation changes are authorized merely by creating this repository.
+
+## Development references
+
+See the [reference shelf](reference/README.md) for a pinned GRB-DLSS source snapshot,
+file hashes, licenses, a source-reading guide and links to other research resources.
+The copied source is for reference only; no runtime dependency or game change is added.

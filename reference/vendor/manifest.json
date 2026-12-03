@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "retrieved": "2026-12-03",
+  "purpose": "reference_only_not_an_installed_dependency",
+  "files": [
+    {
+      "path": "reference/vendor/grb-dlss/.gitignore",
+      "upstream_path": ".gitignore",
+      "upstream_repository": "umairBinMohammad/grb-dlss",
+      "upstream_commit": "fb542e3900e94d55f995bb85e67cd95bbee3a599",
+      "git_blob_sha1": "a7a7b23913b4b7c1c0cac95b89681bbaee42f004",
+      "sha256": "bf71054d484d5bab3ca5051d099df7ffffb6144c34652b393af38a4cf1cbe2df",
+      "size": 30,
+      "license": "MIT",
+      "mode": "100644"
+    },
+    {
+      "path": "reference/vendor/grb-dlss/LICENSE",
+      "upstream_path": "LICENSE",
+      "upstream_repository": "umairBinMohammad/grb-dlss",
+      "upstream_commit": "fb542e3900e94d55f995bb85e67cd95bbee3a599",
+      "git_blob_sha1": "1e6f1d9b206bf191abf620c05b57df82ab489188",
+      "sha256": "90b2d2ac56eb9261f54a78aa81bd0b2cb296ebf888331908e6f12c0c018811c4",
+      "size": 1243,
+      "license": "MIT",
+      "mode": "100644"
+    },
+    {
+      "path": "reference/vendor/grb-dlss/README.md",
+      "upstream_path": "README.md",
+      "upstream_repository": "umairBinMohammad/grb-dlss",
+      "upstream_commit": "fb542e3900e94d55f995bb85e67cd95bbee3a599",
+      "git_blob_sha1": "1cdeb70691658a70e9f5019ed40f954a6382629f",
+      "sha256": "1635935fc092725a755758b4a39ead291691dd479f823f52cc150a3cd1de6836",
+      "size": 6457,
+      "license": "MIT",
+      "mode": "100644"
+    },
+    {
+      "path": "reference/vendor/grb-dlss/build.sh",
+      "upstream_path": "build.sh",
+      "upstream_repository": "umairBinMohammad/grb-dlss",
+      "upstream_commit": "fb542e3900e94d55f995bb85e67cd95bbee3a599",
+      "git_blob_sha1": "e091896f80c4b238e741919fb84f5b8dda4f8cb5",
+      "sha256": "d4dbf76c7dd3e5da0bfad52027f5996b008201412d86129a6f1015d896599d38",
+      "size": 1094,
+      "license": "MIT",
+      "mode": "100755"
+    },
+    {
+      "path": "reference/vendor/grb-dlss/config/GRB_DLSS.ini",
+      "upstream_path": "config/GRB_DLSS.ini",
+      "upstream_repository": "umairBinMohammad/grb-dlss",
+      "upstream_commit": "fb542e3900e94d55f995bb85e67cd95bbee3a599",
+      "git_blob_sha1": "e5bd3f9f746355c155ddbf01f0799d5250be09d6",
+      "sha256": "33d9a12c1fda7af029b21a716d17a518cad9cf8b2ac8997528b1141b56d68087",
+      "size": 2524,
+      "license": "MIT",
+      "mode": "100644"
+    },
+    {
+      "path": "reference/vendor/grb-dlss/src/common.h",
+      "upstream_path": "src/common.h",
+      "upstream_repository": "umairBinMohammad/grb-dlss",
+      "upstream_commit": "fb542e3900e94d55f995bb85e67cd95bbee3a599",
+      "git_blob_sha1": "01686fd0f664ad4683ebe6846afe1ac4696fb49d",
+      "sha256": "2c01ac410cd6fa3ffb7b27274bf53913eda2061a0ccaa075e2132a9666dd790e",
+      "size": 3303,
+      "license": "MIT",
+      "mode": "100644"
+    },
+    {
+      "path": "reference/vendor/grb-dlss/src/dllmain.cpp",
+      "upstream_path": "src/dllmain.cpp",
+      "upstream_repository": "umairBinMohammad/grb-dlss",
+      "upstream_commit": "fb542e3900e94d55f995bb85e67cd95bbee3a599",
+      "git_blob_sha1": "79077bd42128742aae279f872989dfb917b9cb2e",
+      "sha256": "ca7cf85ea2fa751be3362c1303e9f8459b67ec0700aa7e72968d3ae1b96b1993",
+      "size": 3729,
+      "license": "MIT",
+      "mode": "100644"
+    },
+    {
+      "path": "reference/vendor/grb-dlss/src/exports.def",
+      "upstream_path": "src/exports.def",
+      "upstream_repository": "umairBinMohammad/grb-dlss",
+      "upstream_commit": "fb542e3900e94d55f995bb85e67cd95bbee3a599",
+      "git_blob_sha1": "d39a40fd3bfb1399246e0cc34bd03cd01bcd2966",
+      "sha256": "ea6a98863614251d3e9663924f625343e2aa9fb470ca65a2efee3cfa3ba20cd6",
+      "size": 327,
+      "license": "MIT",
+      "mode": "100644"
+    },
+    {
+      "path": "reference/vendor/grb-dlss/src/font.h",
+      "upstream_path": "src/font.h",
+      "upstream_repository": "umairBinMohammad/grb-dlss",
+      "upstream_commit": "fb542e3900e94d55f995bb85e67cd95bbee3a599",
+      "git_blob_sha1": "dfbaf9b6640110383514db8f9fc6d38977f20f69",
+      "sha256": "9c69e398624e6245f9e57baf289f54d072af7dce9dd57c3dec603488a776dc9c",
+      "size": 68898,
+      "license": "Bitstream Vera / DejaVu",
+      "mode": "100644"
+    },
+    {
+      "path": "reference/vendor/grb-dlss/src/log_config.cpp",
+      "upstream_path": "src/log_config.cpp",
+      "upstream_repository": "umairBinMohammad/grb-dlss",
+      "upstream_commit": "fb542e3900e94d55f995bb85e67cd95bbee3a599",
+      "git_blob_sha1": "cbc0e0aed02814bf2c16dec0a0887ddd28f656fb",
+      "sha256": "08b558e58a9c62c36f0fdbf50f2a40451d431d2c20eaebf82b0857fc25bd0f75",
+      "size": 6536,
+      "license": "MIT",
+      "mode": "100644"
+    },
+    {
+      "path": "reference/vendor/grb-dlss/src/mod.cpp",
+      "upstream_path": "src/mod.cpp",
+      "upstream_repository": "umairBinMohammad/grb-dlss",
+      "upstream_commit": "fb542e3900e94d55f995bb85e67cd95bbee3a599",
+      "git_blob_sha1": "1367187ea6f6c60cf355ca3807bec60eb8c4222a",
+      "sha256": "136dd630459b6213f89bfe75b881596936e6cef06ae3f339546f1fafc1466897",
+      "size": 105746,
+      "license": "MIT",
+      "mode": "100644"
+    },
+    {
+      "path": "reference/vendor/grb-dlss/src/ngx.cpp",
+      "upstream_path": "src/ngx.cpp",
+      "upstream_repository": "umairBinMohammad/grb-dlss",
+      "upstream_commit": "fb542e3900e94d55f995bb85e67cd95bbee3a599",
+      "git_blob_sha1": "e52faaf4dd7f180db0ef849d9fd6d109dffc9b97",
+      "sha256": "df87856bc4949f2888d3e9f6c4d967bc21445efb5ba05345ebf4e5a77d7985f3",
+      "size": 6738,
+      "license": "MIT",
+      "mode": "100644"
+    },
+    {
+      "path": "reference/vendor/grb-dlss/src/ngx.h",
+      "upstream_path": "src/ngx.h",
+      "upstream_repository": "umairBinMohammad/grb-dlss",
+      "upstream_commit": "fb542e3900e94d55f995bb85e67cd95bbee3a599",
+      "git_blob_sha1": "957f06ff5a5c13cfe04a75592bc91d7f1bf16c68",
+      "sha256": "0bb20150b5aa44dbca01250e3f2f728998a477f107682c52247490235b4af2ad",
+      "size": 5704,
+      "license": "MIT",
+      "mode": "100644"
+    },
+    {
+      "path": "reference/vendor/grb-dlss/src/overlay.cpp",
+      "upstream_path": "src/overlay.cpp",
+      "upstream_repository": "umairBinMohammad/grb-dlss",
+      "upstream_commit": "fb542e3900e94d55f995bb85e67cd95bbee3a599",
+      "git_blob_sha1": "56b59f06943cc1bdcf3848056d59e4643fac8af2",
+      "sha256": "b3a9bad0ac08e1151e3edb92dc1ed5e4ba450bb0f3a24a38377ed9121c5d1b3b",
+      "size": 39188,
+      "license": "MIT",
+      "mode": "100644"
+    },
+    {
+      "path": "reference/vendor/grb-dlss/src/probe.cpp",
+      "upstream_path": "src/probe.cpp",
+      "upstream_repository": "umairBinMohammad/grb-dlss",
+      "upstream_commit": "fb542e3900e94d55f995bb85e67cd95bbee3a599",
+      "git_blob_sha1": "af3afa4c5fd0e2ee645bafdad376c3fa56f240eb",
+      "sha256": "483e5e3079e4975c5f7fe8ed42974b7a4f9235b72f19257832daaba07e7342d8",
+      "size": 27133,
+      "license": "MIT",
+      "mode": "100644"
+    },
+    {
+      "path": "reference/vendor/grb-dlss/src/renderscale.cpp",
+      "upstream_path": "src/renderscale.cpp",
+      "upstream_repository": "umairBinMohammad/grb-dlss",
+      "upstream_commit": "fb542e3900e94d55f995bb85e67cd95bbee3a599",
+      "git_blob_sha1": "b8830e91a176a69dd6762f80ec14e68fca54accd",
+      "sha256": "9a5246eb6af5b34995187b62389919494e8913fde22754e1f917cd996b9d34d8",
+      "size": 10570,
+      "license": "MIT",
+      "mode": "100644"
+    },
+    {
+      "path": "reference/vendor/grb-dlss/src/shaders.h",
+      "upstream_path": "src/shaders.h",
+      "upstream_repository": "umairBinMohammad/grb-dlss",
+      "upstream_commit": "fb542e3900e94d55f995bb85e67cd95bbee3a599",
+      "git_blob_sha1": "153e8b83340a5fddf37b334857ea7bedf000cbad",
+      "sha256": "66a1496eb8679398ce69a7eb6086ec533e22a14562e23e86e8de58334e623bd3",
+      "size": 12991,
+      "license": "MIT",
+      "mode": "100644"
+    },
+    {
+      "path": "reference/vendor/grb-dlss/src/slcam.cpp",
+      "upstream_path": "src/slcam.cpp",
+      "upstream_repository": "umairBinMohammad/grb-dlss",
+      "upstream_commit": "fb542e3900e94d55f995bb85e67cd95bbee3a599",
+      "git_blob_sha1": "9f57062ba01ec6e8280474444e94e66641e1251a",
+      "sha256": "04438e2d34032cb3fe49af2526156dd73516a6d9ac2c7048f75992dda4375110",
+      "size": 22193,
+      "license": "MIT",
+      "mode": "100644"
+    },
+    {
+      "path": "reference/vendor/grb-dlss/src/vtidx.c",
+      "upstream_path": "src/vtidx.c",
+      "upstream_repository": "umairBinMohammad/grb-dlss",
+      "upstream_commit": "fb542e3900e94d55f995bb85e67cd95bbee3a599",
+      "git_blob_sha1": "d73189cc09148a1ba86db2df28a46ddc835ea0d4",
+      "sha256": "713146222cb12746de71fcdf65a2e45eb28c34e7a18cc3effdbd8a31a964606d",
+      "size": 1346,
+      "license": "MIT",
+      "mode": "100644"
+    },
+    {
+      "path": "reference/vendor/grb-dlss/LICENSE-DejaVu.txt",
+      "upstream_path": "LICENSE",
+      "upstream_repository": "dejavu-fonts/dejavu-fonts",
+      "upstream_commit": "9b5d1b2ffeec20c7b46aa89c0223d783c02762cf",
+      "git_blob_sha1": "df52c1709bea171104d41bf084313ea434858423",
+      "sha256": "7a083b136e64d064794c3419751e5c7dd10d2f64c108fe5ba161eae5e5958a93",
+      "size": 8816,
+      "license": "Bitstream Vera / DejaVu and included font notices",
+      "mode": "100644"
+    }
+  ]
+}
