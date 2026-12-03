@@ -19,7 +19,7 @@ Target: solo PvE. No competitive multiplayer functionality or anti-cheat circumv
 
 ## Development status
 
-**Development — discovery probe implemented; game integration blocked on local evidence.** No marker lifetime parameter, runtime interface, or compatible game build has been confirmed through direct inspection. See [investigation 01 and read-only probe instructions](docs/marker-investigation-01.md). Nine marker tests pass offline; no in-game verification or independent review of marker integration yet. See [marker investigation 04](docs/marker-investigation-04.md) for newer runtime precedents and unresolved interfaces.
+**Development — standalone C++17 timer core and discovery probes implemented; game integration blocked on local evidence.** No marker lifetime parameter, runtime interface, or compatible game build has been confirmed through direct inspection. See [investigation 01 and read-only probe instructions](docs/marker-investigation-01.md). See the [timer core and adapter contract](src/markers/README.md) and [current development state](docs/marker-development.md). The core passes 54 offline checks; nine Python marker-probe tests also pass offline; no in-game verification or independent review of marker integration yet. See [marker investigation 04](docs/marker-investigation-04.md) for newer runtime precedents and unresolved interfaces.
 
 ## Research leads
 

@@ -1,0 +1,60 @@
+# Temporary markers — current development state
+
+2026-12-03. **Standalone behavior core implemented; game integration blocked.**
+
+## Done condition
+
+A drone-tagged enemy's normal marker expires independently; retagging refreshes it.
+No automatic tagging, duplicate recon rewards, sync-shot changes, stale-actor marks
+or unintended map/minimap leaks. A reviewed reversible package must pass actual
+solo-PvE testing and rollback before the mod is called working. No such package
+exists yet.
+
+## Work completed without game access
+
+Original [C++17 timer core](../src/markers/timed_markers.hpp) and its
+[adapter contract](../src/markers/README.md). It separates time/identity bookkeeping
+from any game adapter. Initial Linux execution passes 54 checks across six
+scenarios; AddressSanitizer/UndefinedBehaviorSanitizer also passed with leak
+detection disabled because this host cannot run LeakSanitizer under tracing.
+These are offline behavior checks, not gameplay observations.
+
+The actor identity/session contract is deliberately strict because pointer reuse
+and delayed callbacks could otherwise associate a timer with the wrong enemy.
+Expired entries remain suppressed until cleanup. Capacity overflow preserves
+vanilla behavior for new actors and explicitly reports the limit. Disabling restores
+vanilla policy and discards timers. No HUD hook, reward/identification mutation,
+actor enumeration, installed mod change or game modification was made. Independent
+review passed the standalone logic and reproduced both 54-check runs. It clarified
+that a future adapter must filter retired-generation events: the core isolates
+generations but has no native liveness registry. The contract now states this
+explicitly.
+
+## What the copied source contributes
+
+The pinned [GRB-DLSS reference](../reference/README.md) exposes proxy entry-point,
+logging/config and DX11 overlay patterns. Direct reads of `dllmain.cpp`, `common.h`
+and overlay sections confirm these are source-level infrastructure examples.
+They do not reveal a drone-acquisition event, stable enemy identities or native
+marker renderer. A renderer hook alone cannot implement the requested feature.
+
+No third-party implementation was adapted into the core. Do not adopt the reference
+DLL bootstrap or render-scale hooks as a marker integration: its initialization,
+threading, signatures, engine state and rendering responsibilities are specific to
+that mod and require separate review. Keep licensed snapshots unchanged.
+
+## Remaining eligible work once target files are available
+
+1. Collect the installed build, marker record variants and loader/redirect state.
+2. Determine whether native data controls duration or only marking eligibility.
+3. Prefer the smallest native-data experiment. If it is insufficient, establish
+   each acquisition/identity/lifecycle/presentation boundary in the adapter contract.
+4. Prove one enemy can expire independently; then stagger two enemies, retag each,
+   test sync-shot and recon rewards, actor despawn/reuse, reload and map/minimap.
+5. Prepare exact change/backup/rollback evidence and independent review. Request
+   approval before installing a concrete test package; obtain actual gameplay
+   observations before claiming success.
+
+The core's construction does not select runtime modification over the data route.
+Pause semantics and final timer duration remain open integration choices. Larger
+patrols remain a separate module; no field/count offset has been established.
