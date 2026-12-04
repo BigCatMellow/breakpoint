@@ -105,9 +105,17 @@ configuration has six wild-settings references and the second has seven.
 A wedge formation with the same roles has no direct wild-settings byte match.
 The only five-slot all-Hunter formation found uses Raid rifleman and rusher
 descriptors. Keep the regular Story descriptors for any eventual expansion.
-Record the route and leading role on a repeat sighting to help distinguish
-the two regular variants, then verify which owner selects the encounter before
-building a single-slot change. No patch was prepared.
+The same patrol was walking roughly parallel to Thumb Cove, west-northwest
+of the bivouac. A breacher led until the group stopped and reversed; a
+rifleman then led. Leading role therefore cannot distinguish the formation
+variants from this sighting. The player's annotated map marks Thumb Cove
+in orange and the patrol segment in blue. The blue segment runs southwest
+to northeast just inland and northwest of the orange reference, immediately
+south of the nearest black map marker. The image marks the observed segment
+without identifying which endpoint was the turnaround. Use the blue segment
+for repeatable gameplay checks. The annotation establishes a location for
+testing, while the selecting settings owner remains unresolved. No patch
+was prepared.
 
 ## Parent outcome and gates
 
