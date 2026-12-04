@@ -229,6 +229,15 @@ runtime diagnostic tying the marked patrol to a route-specific owner or
 equivalent scope control is the remaining dependency. The scratch forge
 exists for file-format verification and is not approved for deployment.
 
+An expanded read-only scan decoded 7,104 selected world entries across the
+Bootstrap and DarkWood base and patch layers. It found the Cape North
+province ID in both `TGT_WorldMap` layers and in four DarkWood base cells.
+It also found `IntelWorld_N01-I14_Thumb_Cove` in DarkWood base cell
+`Cell46966_DataBlock`. A full resource walk confirmed that the Thumb Cove
+match is an intel resource. The scan found no literal ID from the Wolf A/B,
+Wolf/PMC, or episode-specific candidate settings. This ties the map anchor
+to a cell and leaves the route's spawn owner unresolved.
+
 ## Parent outcome and gates
 
 DONE means a selected ambient three-soldier foot patrol produces five functioning
