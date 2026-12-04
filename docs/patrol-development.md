@@ -238,6 +238,39 @@ match is an intel resource. The scan found no literal ID from the Wolf A/B,
 Wolf/PMC, or episode-specific candidate settings. This ties the map anchor
 to a cell and leaves the route's spawn owner unresolved.
 
+## Approved scope expansion and reviewed scratch package
+
+The user approved expanding both shared regular three-Wolf formations.
+Every encounter using either formation is in scope for this prototype.
+The Thumb Cove route is the primary gameplay check. The two-soldier
+group and two Wolves with a Stolas remain comparison encounters.
+
+Built a separate private candidate from the live `DataPC_patch_01.forge`.
+The formation records retain their IDs, headers, names and original first
+three NPC descriptors in order. Slots four and five use the same regular
+rifleman and breacher descriptors. Slot positions and opaque slot fields
+come from the complete existing five-Wolf formation template. The Raid
+NPC descriptors are excluded. No registry, settings, patrol-selection or
+NPC stat records changed.
+
+Re-extracted both forges through the archive reader and ran a separate
+comparison across 2,409 forge entries and 61,462 DB records. Only the target
+DB entry and the two named formation payloads differ. The candidate is
+845,696,198 bytes with SHA-256
+`4efa8308e04280c7054bfe24e81551a69f159f20f2d3d5adc952d0c108debee9`.
+The private rollback archive is a fresh, exact copy of the live source,
+831,782,912 bytes with SHA-256
+`754f960e5e7f89e136a7400ae494cbfc596f06162ba1efc1f3b029f9ecc98d75`.
+Both remain outside Git.
+
+The separate live-test action requires approval to replace only
+`DataPC_patch_01.forge` while the game, updates and deployment tools are
+idle. Verify the live source hash immediately before replacement and the
+candidate hash immediately afterward. Test solo Story patrol counts,
+movement, reversal, combat and despawn, the two comparison encounters,
+normal encounter frequency and other mods. Restore the exact rollback
+archive and verify its hash and baseline behavior. No live test has run.
+
 ## Parent outcome and gates
 
 DONE means a selected ambient three-soldier foot patrol produces five functioning
