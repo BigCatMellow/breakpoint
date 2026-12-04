@@ -187,11 +187,16 @@ owner study into private metadata and files sections and re-opened all
 every metadata identity and frame size, and byte-for-byte preservation of
 all unrelated existing frames, including headers and names.
 
-The two scratch sections are not a packed container. The block-check fields
-of the sampled compressed live blocks did not match the tested CRC-32 or
-Adler-32 calculations on stored or decoded bytes. Validate the outer writer
-against a known-good packed sample or existing tool before wrapping. Owner
-selection and collision-free, game-compatible ID allocation remain open.
+The block checksum is Adler-32 of stored bytes with an initial state of
+zero. The earlier default-seed calculation failed. The corrected
+calculation matched all 1,762 installed patch DB blocks and all 6,228
+blocks across three Bootstrap samples, including 18 raw blocks. Wrapped
+the unchanged baseline and edited sections into version-3 raw containers
+in scratch space. Both round trips reproduced their sections and verified
+every block checksum and boundary. The edited container re-opened as
+61,464 records. It still uses placeholder IDs and has no forge wrapper.
+Game-compatible ID allocation and evidence of selecting-owner scope
+remain prerequisites for a reviewable live package.
 
 ## Parent outcome and gates
 
