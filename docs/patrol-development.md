@@ -128,6 +128,15 @@ read-only object walker is available, with no evidence that it can tie a
 live squad to its source configuration. Establish that capability or decode
 the indirect world selector before choosing a scope-preserving edit.
 
+The installed Tweaks binary's UI strings confirm that Object Walker follows
+links from a captured root selected in a `Start from` dropdown. Its graph
+view identifies engine types by vtable RVA and can log a selected object.
+The log confirms the walker is read-only and on-demand. Static inspection
+did not establish which roots the running build offers. With the patrol in
+view, inspect the existing dropdown for a target, hovered actor, AI manager
+or squad root. The configured Tweaks menu key is F11. A player-only set of
+roots would leave the squad-to-configuration link unresolved.
+
 ## Parent outcome and gates
 
 DONE means a selected ambient three-soldier foot patrol produces five functioning
