@@ -283,6 +283,13 @@ gameplay observation. The report did not yet establish repeatability,
 group navigation and reversal, combat, encounter frequency, comparison
 groups or restored baseline behavior.
 
+On a later visit the player did not find the earlier pair or the two Wolves
+with a Stolas. They did see three soldiers on the beach beside a turreted
+vehicle. The live DB has several vehicle and crew candidates; this sighting
+does not identify the vehicle record or establish that the group is its
+crew. Record it as an additional three-soldier encounter. The original
+comparison groups remain unverified in gameplay.
+
 ## Coordinate display follow-up
 
 The user requested a coordinate readout to pinpoint locations such as the
