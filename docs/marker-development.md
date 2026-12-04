@@ -29,6 +29,22 @@ the human billboard type. No incoming DB reference to
 consumer outside the DB or establish a supported per-actor renderer and
 retag event before preparing a marker package.
 
+### HUD asset path on the installed build
+
+Scanned 7,142 UI-related entries across the extra base and patch forges.
+In `DataPC_extra.forge` the HUD loader references the main enemy-marker
+container, which references the inner container and its marker graph.
+The marker graph references a pre-mark node, detection state, NPC feedback,
+a value tweener and separate sync-shot nodes. The sync-shot marker texture
+also has a separate incoming reference from the mission-objective UI.
+No scanned payload directly referenced either of the human billboard
+configuration IDs or the drone-tag stat/filter IDs. These observations
+identify concrete presentation assets and distinguish some children, but
+they do not establish how visibility is driven or whether the graph exposes
+an individual tag-acquired event. Modifying the shared enemy-marker root
+would risk changing sync-shot and pre-mark feedback. Trace the normal
+identified-marker branch and its data binding before attempting a HUD edit.
+
 ## Done condition
 
 A drone-tagged enemy's normal marker expires independently; retagging refreshes it.
