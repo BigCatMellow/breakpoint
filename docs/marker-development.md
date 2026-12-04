@@ -45,6 +45,30 @@ an individual tag-acquired event. Modifying the shared enemy-marker root
 would risk changing sync-shot and pre-mark feedback. Trace the normal
 identified-marker branch and its data binding before attempting a HUD edit.
 
+The read-only [Phoenix dependency probe](../tools/marker_probe/widget_graph.py)
+uses the observed body length, GUID and tagged dependency table rather than
+searching the opaque widget body for incidental ID matches. On the installed
+forges it reached 81 nodes at depth three, parsed 43 dependency tables and
+reported 38 unsupported layouts. The enemy-marker widget's table links to
+both `SyncShotMarker` and `ValueTweener`. The tweener links to an invisible
+image, a `Timer` component and an `Animator` component. The timer has a
+613-byte body and no dependency entries. This is concrete evidence of
+existing timer/animation components in the graph. It does not establish
+which events drive them, whether they run per actor, or whether they can
+hide the normal marker while allowing retagging. The dependency table
+does not decode the graph's event wiring. Do not edit a numeric literal in
+the timer component based on its name or apparent value.
+
+Run with the same confirmed paths as the gameplay probe:
+
+```powershell
+python tools/marker_probe/widget_graph.py $game $kb --depth 3
+```
+
+The tool reports names, identifiers, sizes and supported dependency edges.
+Keep the resulting report private. It only reads the two UI forges and
+does not map or modify game-process memory.
+
 ## Done condition
 
 A drone-tagged enemy's normal marker expires independently; retagging refreshes it.
