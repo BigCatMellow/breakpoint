@@ -1,5 +1,9 @@
 # Tacmap coordinate readout
 
+For the current HD browser viewer, complete session exchange and agent-side searches, start with [Player–agent map exchange](agent-exchange.md).
+
+For immediate player/agent location exchange, use the [shared HD map reference](shared-hd-reference.md) and its coordinate resolver. It is a separate normalized reference, not yet calibrated to game-world meters.
+
 The intended UI is a small coordinate readout over the in-game tacmap. It
 should show the grid position under the map cursor and follow pan and zoom.
 Keep it separate from the Wolf patrol mod.

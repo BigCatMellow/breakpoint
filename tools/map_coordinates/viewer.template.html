@@ -1,0 +1,239 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Auroa HD coordinates</title><style>
+:root{color-scheme:dark;font:15px system-ui,sans-serif;background:#10171b;color:#e4eceb}*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column}header{padding:12px 18px;background:#1b282d;display:flex;gap:12px;align-items:center;flex-wrap:wrap}h1{font-size:20px;margin:0}small{color:#b0c5c7}main{display:flex;min-height:0;flex:1}#view{flex:1;min-width:0;position:relative;overflow:hidden;background:#091215}#map{position:absolute;inset:30px 66px 30px 66px;width:calc(100% - 132px);height:calc(100% - 60px);display:block;touch-action:none;cursor:crosshair}#rulers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#spacing{font:12px monospace;color:#b0c5c7}aside{width:285px;padding:16px;background:#19262b;overflow:auto;border-left:1px solid #394c52}button,input{font:inherit;border:1px solid #50666d;border-radius:5px;padding:8px;background:#24363b;color:#edf5f3}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}input[type=text]{width:100%;font-family:monospace}label{display:block;margin:9px 0}h2{font-size:14px;color:#b9cccf;margin:18px 0 6px}#coords,#selected{font:600 19px monospace;color:#c1edc5;overflow-wrap:anywhere}#status{color:#e9d2a5;font-size:13px}p{line-height:1.45}#zoom{font-variant-numeric:tabular-nums}.controls{display:flex;gap:5px;flex-wrap:wrap}a{color:#a4cfe7}@media(max-width:650px){#map{inset:30px 48px;width:calc(100% - 96px)}main{flex-direction:column}aside{width:100%;max-height:37vh;border-left:0}header small{display:none}}
+
+#waypointName{font-family:inherit}#waypoints{display:flex;flex-direction:column;gap:6px;margin:10px 0;max-height:260px;overflow:auto}.wp-row{border:1px solid #40565d;border-radius:6px;padding:8px;background:#203036}.wp-title{font-weight:600;overflow-wrap:anywhere}.wp-code{font:11px monospace;color:#b4cbce;margin:4px 0 7px}.wp-actions{display:flex;gap:5px;flex-wrap:wrap}.wp-actions button{font-size:12px;padding:5px 7px}.wp-empty{color:#b0c5c7;font-size:13px}.legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle;background:#b5ff85;box-shadow:0 0 0 1px #0b1814}.legend-dot.saved{background:#ffcb70}.waypoint-tools{display:flex;gap:6px;flex-wrap:wrap}.waypoint-tools button{font-size:13px}#wpStatus{font-size:12px;color:#b0c5c7;min-height:1em;margin:7px 0}.wp-row.active{border-color:#b5ff85}#wpImport{display:none}
+
+#references,#nearby{max-height:250px;overflow:auto;display:flex;flex-direction:column;gap:5px}select{max-width:100%;width:100%;font:inherit;background:#24363b;color:#edf5f3;border:1px solid #50666d;border-radius:5px;padding:7px}#refStatus,#refSummary{font-size:12px;color:#b0c5c7}#refName{font-family:inherit}.refrow{padding:7px;background:#203036;border:1px solid #40565d;border-radius:5px}.refrow small{display:block}.refrow button{font-size:12px;padding:4px 6px;margin:4px 4px 0 0}.refrow b{overflow-wrap:anywhere}.legend-dot.ref{background:#79d9ff}#refImport{display:none}#refReport{width:100%;font:11px monospace;min-height:85px;background:#17262c;color:#e4eceb;border:1px solid #40565d;border-radius:5px;resize:vertical}
+.route-line{color:#ffcb70}.legend-dot.sighting{background:#ff7b7b}.sight-row{border:1px solid #5d4545;border-radius:6px;padding:8px;background:#2f2222;margin:0 0 6px 0}.sight-row.active{border-color:#ff7b7b}.sight-title{font-weight:600;overflow-wrap:anywhere}.sight-meta{font:11px monospace;color:#e7caca;margin:4px 0 7px}.route-box{padding:8px;border:1px solid #40565d;border-radius:6px;background:#203036;margin:8px 0}.route-box ol{margin:6px 0 0 18px;padding:0}.route-box li{margin:2px 0}.route-note{font-size:12px;color:#b0c5c7}.crit-note{font-size:12px;color:#b0c5c7;line-height:1.4}
+</style></head><body><header><h1>AUROA / HD COORDINATE MAP</h1><small>60,160 × 60,160 · Original full map</small><div class="controls"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="fit">Full map</button><button id="native">1:1 detail</button></div><span id="zoom"></span><span id="spacing"></span></header><main><div id="view"><canvas id="map" aria-label="Interactive map: drag to pan, scroll to zoom, click to select"></canvas><canvas id="rulers" aria-hidden="true"></canvas></div><aside><h2>CURSOR POSITION</h2><div id="coords">—</div><h2>SELECTED LOCATION</h2><div id="selected">Click map</div><label><input id="grid" type="checkbox" checked> Coordinate grid</label><label>Shareable code<input id="code" type="text" readonly></label><button id="copy" disabled>Copy location</button><h2>GO TO LOCATION</h2><label>Enter full code or X / Y<input id="search" type="text" placeholder="X=450.000 Y=325.000"></label><button id="go">Locate</button> <button id="clear">Clear dot</button><h2>WORLD REFERENCE LAYERS</h2><small>SwissGameGuides source markers (2019 map data). Select layers for display and nearest-reference reports. Source positions are aligned estimates, not confirmed live spawn points.</small><label><input id="srcCheckpoint" type="checkbox" checked> Checkpoints</label><label><input id="srcMilitary" type="checkbox" checked> Military / base candidates</label><label><input id="srcLocation" type="checkbox"> Other named locations</label><label><input id="srcDrone" type="checkbox"> Drone areas</label><label><input id="srcWolf" type="checkbox"> Wolf locations</label><label>Find any named point<input id="srcSearch" type="text" placeholder="Name, region, faction or ID"></label><div id="srcResults" style="max-height:240px;overflow:auto"></div><small id="srcCount"></small><h2>NEAREST REFERENCES</h2><p id="refSummary">Select a map point.</p><label><input type="checkbox" id="refIncludeWp"> Include saved waypoints</label><div id="nearby"></div><label>Agent location report<textarea id="refReport" readonly placeholder="Select a point to generate a report"></textarea></label><button id="copyRefReport" disabled>Copy report</button><h2>REFERENCE LANDMARKS <span id="refCount"></span></h2><small><span class="legend-dot ref"></span>Permanent reference · independent of saved waypoints</small><label><input id="showRefs" type="checkbox" checked> Show references on map</label><label><input id="showRefNames" type="checkbox" checked> Show reference names</label><label>Province<select id="refProvince"></select></label><label>Bivouac catalog (additional positions may be unverified)<select id="refCatalog"></select></label><button id="placeCatalog" disabled>Register selected point as bivouac</button><label>Other reference name<input id="refName" maxlength="100" type="text" placeholder="e.g. Erewhon entrance"></label><label>Reference type<select id="refKind"><option>Landmark</option><option>Base</option><option>Checkpoint</option><option>Bivouac</option><option>Road junction</option><option>Bridge</option></select></label><button id="placeCustom" disabled>Register selected point</button><p><small>98 named bivouacs are included automatically; names matched from SwissGameGuides saved HTML. Positions retain the original screenshot coordinates. Province labels are from the community catalog where matched. Register additional positions only when matched to the actual map. The 118-name <a href="https://www.reddit.com/r/GhostRecon/comments/vowowi/missing_bivouacs/" target="_blank" rel="noopener">community catalog</a> is a lookup aid, not verified coordinates.</small></p><div id="references"></div><div class="waypoint-tools"><button id="exportRef">Export references</button><button id="importRef">Import references</button><input type="file" id="refImport" accept=".json,application/json"></div><p id="refStatus" role="status"></p><h2>WAYPOINTS <span id="wpCount"></span></h2><small><span class="legend-dot"></span>Selected &nbsp; <span class="legend-dot saved"></span>Saved</small><label>Waypoint name<input id="waypointName" type="text" maxlength="80" placeholder="e.g. Wolf patrol"></label><button id="saveWp" disabled>Save selected point</button><div id="waypoints"></div><div class="waypoint-tools"><button id="exportWp">Export JSON</button><button id="importWp">Import JSON</button><input type="file" id="wpImport" accept=".json,application/json"><button id="copyWp">Copy list</button></div><p id="wpStatus" role="status"></p><h2>ROUTES</h2><small><span class="legend-dot saved"></span>Waypoint route &nbsp; <span class="legend-dot sighting"></span>Sighting</small><label><input id="showRoutes" type="checkbox" checked> Show waypoint route on map</label><label><input id="routeLoop" type="checkbox"> Close route loop</label><div class="route-box"><div id="routeSummary">Uses current waypoint order.</div><div class="route-note">Save waypoints in patrol order, then use the route overlay and copyable route report.</div></div><div class="waypoint-tools"><button id="reverseRoute">Reverse order</button><button id="copyRoute">Copy route report</button></div><h2>SIGHTINGS <span id="sightingCountLabel"></span></h2><label><input id="showSightings" type="checkbox" checked> Show sightings on map</label><label><input id="showSightingNames" type="checkbox" checked> Show sighting labels</label><label>Sighting type<select id="sightingType"><option>Foot patrol</option><option>Vehicle patrol</option><option>Checkpoint</option><option>Base</option><option>Bivouac</option><option>Helicopter</option><option>Other</option></select></label><label>Observed count<input id="sightingCount" type="number" min="1" max="99" placeholder="optional"></label><label>Notes<input id="sightingNote" type="text" maxlength="140" placeholder="e.g. 3 Sentinel moving east on road"></label><button id="saveSighting" disabled>Save selected point as sighting</button><div id="sightings"></div><div class="waypoint-tools"><button id="copySightings">Copy log</button><button id="exportSightings">Export JSON</button><button id="importSightings">Import JSON</button><input type="file" id="sightingImport" accept=".json,application/json"></div><p id="sightingStatus" role="status"></p><p class="crit-note"><b>Already included:</b> 98 preloaded bivouac locations, named bivouac reference catalog, manual Base / Checkpoint references, and closest-to-farthest reference ranking. <b>Still pending accurate source data:</b> province boundaries and real meter calibration.</p><p id="status" role="status"></p><p><small>Drag to pan. Scroll to zoom around cursor. Frozen X/Y rulers stay visible on all four edges; fine grid lines adjust automatically. Click to place a small dot. Name and save selected points as waypoints. Export JSON to share or back up your waypoints; import merges without deleting existing points. Coordinates are 0–1000 across the original image, X east/right and Y south/down; not native game meters. Use the same HD map ID when sharing. Previous cropped-map coordinates are not interchangeable.</small></p><p><small>Map imagery: SwissGameGuides / user-provided assembled JPEG. <a href="https://swissgameguides.com/maps/ghost_recon_breakpoint/auroa/interactive_map.html" target="_blank" rel="noopener">Original website</a></small></p></aside></main><script>
+'use strict';
+const W=60160,T=1024,ID='AUROA-HD-99cd5b07be5c', $=id=>document.getElementById(id),cv=$('map'),ctx=cv.getContext('2d'),rc=$("rulers"),rctx=rc.getContext("2d");let width=0,height=0,scale=0,ox=0,oy=0,pin=null,drag=null,scheduled=false,cache=new Map(),fail=0;const MAX=2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),fitScale=()=>Math.min(width/W,height/W),number=v=>(v/W*1000).toFixed(3),label=p=>`X=${number(p.x)} Y=${number(p.y)}`,world=(x,y)=>({x:(x-ox)/scale,y:(y-oy)/scale}),inside=p=>p.x>=0&&p.x<=W&&p.y>=0&&p.y<=W;
+function bounds(){const span=W*scale;ox=span<=width?(width-span)/2:clamp(ox,width-span,0);oy=span<=height?(height-span)/2:clamp(oy,height-span,0)}
+function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;draw()})}}
+function fit(){scale=fitScale();ox=(width-W*scale)/2;oy=(height-W*scale)/2;schedule()}
+function zoomAt(x,y,s){const p=world(x,y);scale=clamp(s,fitScale(),MAX);ox=x-p.x*scale;oy=y-p.y*scale;bounds();schedule()}
+function size(){const r=cv.getBoundingClientRect(),old=scale?world(width/2,height/2):null;width=r.width;height=r.height;if(!width||!height)return;const d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(width*d);cv.height=Math.round(height*d);ctx.setTransform(cv.width/width,0,0,cv.height/height,0,0);if(!old){fit();return}scale=clamp(scale,fitScale(),MAX);ox=width/2-old.x*scale;oy=height/2-old.y*scale;bounds();schedule()}
+function tile(z,x,y){const k=`${z}/${x}_${y}`,old=cache.get(k);if(old){cache.delete(k);cache.set(k,old);return old}const im=new Image(),entry={im,ready:false,error:false};cache.set(k,entry);im.onload=()=>{entry.ready=true;schedule()};im.onerror=()=>{entry.error=true;fail++;schedule()};im.src=`tiles/${k}.jpg`;return entry}
+function layer(z,request=true){const d=2**(6-z),span=T*d,cols=Math.ceil(W/span);const x0=clamp(Math.floor(-ox/scale/span),0,cols-1),x1=clamp(Math.floor((width-ox)/scale/span),0,cols-1),y0=clamp(Math.floor(-oy/scale/span),0,cols-1),y1=clamp(Math.floor((height-oy)/scale/span),0,cols-1);for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const e=request?tile(z,x,y):cache.get(`${z}/${x}_${y}`);if(e?.ready){const sx=x*span,sy=y*span;ctx.drawImage(e.im,ox+sx*scale,oy+sy*scale,Math.min(span,W-sx)*scale,Math.min(span,W-sy)*scale)}}}
+function draw(){if(!scale)return;ctx.fillStyle='#091215';ctx.fillRect(0,0,width,height);const z=clamp(Math.ceil(6+Math.log2(scale)),0,6);layer(0);for(let l=1;l<z;l++)layer(l,false);if(z>0)layer(z);while(cache.size>180){const k=cache.keys().next().value;cache.delete(k)}ctx.save();ctx.beginPath();ctx.rect(ox,oy,W*scale,W*scale);ctx.clip();const spacing=gridSpacing();if($('grid').checked)drawGrid(spacing);drawSource();drawRefs();for(const p of waypoints)dot(p,'#ffcb70',3.5);if(pin)dot(pin,'#b5ff85',4.5);ctx.restore();drawRulers(spacing);$('zoom').textContent=`${(scale/fitScale()).toFixed(1)}× overview · ${Math.round(scale*100)}% native`;if(fail)$('status').textContent='Some map tiles failed to load. Keep the extracted tiles folder beside index.html.'}
+// Coordinates use the original source extent, never the ruler gutters.
+function gridSpacing(){const unit=W*scale/1000;const major=[.1,.2,.5,1,2,5,10,20,50,100,200,500,1000].find(n=>n*unit>=88)||1000;return {major,minor:major/(String(major).startsWith('2')?4:5)}}
+function ticks(step,origin,length){const unit=W*scale/1000,lo=Math.max(0,Math.ceil((-origin/unit)/step-1e-8)),hi=Math.min(Math.floor(1000/step+1e-8),Math.floor((length-origin)/unit/step+1e-8)),out=[];for(let i=lo;i<=hi;i++){const n=i*step;out.push({n,p:origin+n*unit})}return out}
+function fmt(n,step){return n.toFixed(step>=1?0:step>=.1?1:2)}
+function drawGrid({major,minor}){for(const [step,stroke] of [[minor,'rgba(218,236,230,.19)'],[major,'rgba(237,250,245,.62)']]){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.beginPath();for(const {p} of ticks(step,ox,width)){ctx.moveTo(p,Math.max(0,oy));ctx.lineTo(p,Math.min(height,oy+W*scale))}for(const {p} of ticks(step,oy,height)){ctx.moveTo(Math.max(0,ox),p);ctx.lineTo(Math.min(width,ox+W*scale),p)}ctx.stroke()}}
+function drawRulers({major,minor}){const r=rc.getBoundingClientRect(),m=cv.getBoundingClientRect(),left=m.left-r.left,top=m.top-r.top,right=left+width,bottom=top+height,d=Math.min(2,devicePixelRatio||1);if(rc.width!==Math.round(r.width*d)||rc.height!==Math.round(r.height*d)){rc.width=Math.round(r.width*d);rc.height=Math.round(r.height*d)}rctx.setTransform(rc.width/r.width,0,0,rc.height/r.height,0,0);rctx.clearRect(0,0,r.width,r.height);rctx.fillStyle='#1a2a30';for(const rect of [[0,0,r.width,top],[0,bottom,r.width,r.height-bottom],[0,top,left,height],[right,top,r.width-right,height]])rctx.fillRect(...rect);rctx.strokeStyle='#52666d';rctx.lineWidth=1;rctx.strokeRect(left+.5,top+.5,width-1,height-1);rctx.font='12px monospace';rctx.fillStyle='#c4d8d8';rctx.textAlign='center';rctx.textBaseline='middle';rctx.fillText('X →',left/2,top/2);rctx.fillText('Y ↓',left/2,bottom+(r.height-bottom)/2);rctx.fillText('X →',right+(r.width-right)/2,top/2);rctx.fillText('Y ↓',right+(r.width-right)/2,bottom+(r.height-bottom)/2);
+for(const [step,len,color] of [[minor,4,'#7d9296'],[major,8,'#e0edeb']]){rctx.strokeStyle=color;rctx.beginPath();for(const {p} of ticks(step,ox,width)){const x=left+p;rctx.moveTo(x,top);rctx.lineTo(x,top-len);rctx.moveTo(x,bottom);rctx.lineTo(x,bottom+len)}for(const {p} of ticks(step,oy,height)){const y=top+p;rctx.moveTo(left,y);rctx.lineTo(left-len,y);rctx.moveTo(right,y);rctx.lineTo(right+len,y)}rctx.stroke()}
+rctx.fillStyle='#f3f8f7';rctx.font='bold 12px monospace';for(const {n,p} of ticks(major,ox,width)){const t=fmt(n,major),x=clamp(left+p,left+rctx.measureText(t).width/2+2,right-rctx.measureText(t).width/2-2);rctx.fillText(t,x,9);rctx.fillText(t,x,bottom+20)}for(const {n,p} of ticks(major,oy,height)){const t=fmt(n,major),y=clamp(top+p,top+7,bottom-7);rctx.textAlign='right';rctx.fillText(t,left-12,y);rctx.textAlign='left';rctx.fillText(t,right+12,y)}$('spacing').textContent=`Grid: ${Number(minor.toFixed(4))} minor / ${major} labeled`;}
+function dot(p,color,r){const x=ox+p.x*scale,y=oy+p.y*scale;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#10171b';ctx.lineWidth=1.5;ctx.stroke()}
+function select(p){if(!inside(p))return;pin={x:Number(number(p.x))*W/1000,y:Number(number(p.y))*W/1000};$('selected').textContent=label(pin);$('code').value=ID+' '+label(pin);$('copy').disabled=false;$('saveWp').disabled=false;renderWaypoints();renderNearest();schedule()}
+function focusPoint(p){select(p);scale=Math.max(scale,Math.min(.25,MAX));ox=width/2-p.x*scale;oy=height/2-p.y*scale;bounds();schedule()}
+const WP_KEY=ID+':waypoints:v1', WP_MAX=500;
+let waypoints=[];
+const wpMsg=t=>{$('wpStatus').textContent=t};
+function validateWp(data){if(!data||data.map_id!==ID||data.version!==1||!Array.isArray(data.waypoints)||data.waypoints.length>WP_MAX)throw Error('Invalid waypoint file or different map ID.');return data.waypoints.map(p=>{if(!p||typeof p.name!=='string'||!p.name.trim()||p.name.length>80||typeof p.x!=='number'||typeof p.y!=='number'||!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<0||p.x>1000||p.y<0||p.y>1000)throw Error('Invalid waypoint entry.');return {name:p.name.trim(),x:Math.round(p.x*1000)/1000*W/1000,y:Math.round(p.y*1000)/1000*W/1000}})}
+function wpData(){return {version:1,map_id:ID,waypoints:waypoints.map(p=>({name:p.name,x:Number(number(p.x)),y:Number(number(p.y))}))}}
+function samePoint(a,b){return !!a&&!!b&&label(a)===label(b)}
+function sameWp(a,b){return a.name===b.name&&samePoint(a,b)}
+function persist(){try{localStorage.setItem(WP_KEY,JSON.stringify(wpData()));return true}catch{return false}}
+function changed(message){const saved=persist();renderWaypoints();renderNearest();schedule();wpMsg(message+(saved?'':' Browser storage unavailable; export JSON to keep changes.'))}
+function renderWaypoints(){const host=$('waypoints');host.replaceChildren();$('wpCount').textContent='('+waypoints.length+')';$('exportWp').disabled=!waypoints.length;$('copyWp').disabled=!waypoints.length;if(!waypoints.length){const empty=document.createElement('div');empty.className='wp-empty';empty.textContent='No saved waypoints. Select a map point to add one.';host.append(empty);return}waypoints.forEach((p,i)=>{const row=document.createElement('div');row.className='wp-row'+(samePoint(pin,p)?' active':'');const name=document.createElement('div');name.className='wp-title';name.textContent=p.name;const code=document.createElement('div');code.className='wp-code';code.textContent=label(p);const actions=document.createElement('div');actions.className='wp-actions';const addButton=(title,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=title;b.onclick=fn;actions.append(b)};addButton('Go',()=>focusPoint(p));addButton('Copy',()=>copyText(ID+' '+label(p),'Waypoint copied.'));addButton('Rename',()=>{const n=prompt('Waypoint name',p.name);if(n===null)return;const clean=n.trim();if(!clean||clean.length>80){wpMsg('Use a name of 1–80 characters.');return}p.name=clean;changed('Waypoint renamed.')});addButton('Delete',()=>{waypoints.splice(i,1);changed('Waypoint removed.')});row.append(name,code,actions);host.append(row)})}
+async function copyText(t,message){try{await navigator.clipboard.writeText(t);wpMsg(message)}catch{const box=document.createElement('textarea');box.value=t;box.style.position='fixed';box.style.opacity='0';document.body.append(box);box.select();let ok=false;try{ok=document.execCommand('copy')}catch{}box.remove();if(ok)wpMsg(message);else{prompt('Copy this text:',t);wpMsg('Copy the text from the dialog.')}}}
+$('saveWp').onclick=()=>{if(!pin)return;if(waypoints.length>=WP_MAX){wpMsg('Waypoint limit reached (500).');return}const name=$('waypointName').value.trim()||'Waypoint '+(waypoints.length+1);const p={name,x:pin.x,y:pin.y};if(waypoints.some(w=>sameWp(w,p))){wpMsg('This waypoint already exists.');return}waypoints.push(p);$('waypointName').value='';changed('Waypoint saved.')};
+$('waypointName').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('saveWp').disabled)$('saveWp').click()});
+$('copyWp').onclick=()=>copyText(waypoints.map(p=>p.name+' — '+ID+' '+label(p)).join('\n'),'Waypoint list copied.');
+$('exportWp').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(wpData(),null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='auroa-waypoints.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);wpMsg('Waypoint file exported.')};
+$('importWp').onclick=()=>$('wpImport').click();$('wpImport').onchange=async()=>{const f=$('wpImport').files[0];if(!f)return;try{if(f.size>200000)throw Error('Waypoint file is too large.');const incoming=validateWp(JSON.parse(await f.text())),merged=waypoints.slice();for(const p of incoming)if(!merged.some(w=>sameWp(w,p)))merged.push(p);if(merged.length>WP_MAX)throw Error('Import would exceed 500 waypoints.');const added=merged.length-waypoints.length;waypoints=merged;changed('Imported '+added+' new waypoint(s).')}catch(e){wpMsg(e.message)}finally{$('wpImport').value=''}};
+try{const raw=localStorage.getItem(WP_KEY);if(raw)waypoints=validateWp(JSON.parse(raw));}catch{wpMsg('Saved waypoints unavailable. Import an exported JSON file if needed.')}renderWaypoints();
+const pos=e=>{const r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}};
+cv.addEventListener('wheel',e=>{e.preventDefault();const p=pos(e);zoomAt(p.x,p.y,scale*Math.exp(-clamp(e.deltaY,-300,300)*.0025))},{passive:false});cv.addEventListener('pointerdown',e=>{if(e.button!==0)return;const p=pos(e);drag={...p,ox,oy,moved:false,id:e.pointerId};cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{const p=pos(e);if(drag&&drag.id===e.pointerId){const dx=p.x-drag.x,dy=p.y-drag.y;if(Math.hypot(dx,dy)>4)drag.moved=true;if(drag.moved){ox=drag.ox+dx;oy=drag.oy+dy;bounds();schedule()}}const w=world(p.x,p.y);$('coords').textContent=inside(w)?label(w):'—'});cv.addEventListener('pointerup',e=>{if(!drag||drag.id!==e.pointerId)return;const p=pos(e);if(!drag.moved)select(world(p.x,p.y));drag=null});cv.addEventListener('pointercancel',()=>drag=null);cv.addEventListener('pointerleave',()=>{$('coords').textContent='—'});
+$('plus').onclick=()=>zoomAt(width/2,height/2,scale*1.65);$('minus').onclick=()=>zoomAt(width/2,height/2,scale/1.65);$('fit').onclick=fit;$('native').onclick=()=>zoomAt(width/2,height/2,1);$('grid').onchange=schedule;$('clear').onclick=()=>{pin=null;$('selected').textContent='Click map';$('code').value='';$('copy').disabled=true;$('saveWp').disabled=true;renderWaypoints();renderNearest();schedule()};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').value);$('status').textContent='Copied.'}catch{$('code').select();$('status').textContent='Press Ctrl+C to copy.'}};
+function locate(){const s=$('search').value.trim(),m=s.match(/^(?:(AUROA-[\w-]+)\s+)?X\s*=?\s*(\d+(?:\.\d+)?)\s+Y\s*=?\s*(\d+(?:\.\d+)?)$/i);if(!m||m[1]&&m[1].toUpperCase()!==ID.toUpperCase()||Number(m[2])>1000||Number(m[3])>1000){$('status').textContent='Invalid coordinates or different map ID. Use X=0–1000 Y=0–1000.';return}const p={x:Number(m[2])*W/1000,y:Number(m[3])*W/1000};focusPoint(p);$('status').textContent='Location found.'};$('go').onclick=locate;$('search').addEventListener('keydown',e=>{if(e.key==='Enter')locate()});
+// Landmark positions use the same canonical image frame as waypoints. Catalog names do not imply positions.
+const REF_CATALOG=/*__CATALOG__*/[];
+const BUILTIN_REFS=/*__BIVOUACS__*/{"version":1,"map_id":ID,"landmarks":[]};
+const LEGACY_NAMES=/*__LEGACY__*/{};
+const BUILTIN_REVISION="bivouacs-98-named-v2";
+const REF_KEY=ID+':landmarks:v1', REF_MAX=2000;
+let refs=[];
+const refMsg=t=>$('refStatus').textContent=t;
+const refKey=r=>[r.province,r.kind,r.name].join('\u0000').toLowerCase();
+function validateRefs(d){if(!d||d.version!==1||d.map_id!==ID||!Array.isArray(d.landmarks)||d.landmarks.length>REF_MAX)throw Error('Invalid reference file or different map ID.');const seen=new Set();return d.landmarks.map(p=>{if(!p||typeof p.name!=='string'||!p.name.trim()||p.name.length>100||typeof p.province!=='string'||p.province.length>100||!['Landmark','Base','Checkpoint','Bivouac','Road junction','Bridge'].includes(p.kind)||!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<0||p.x>1000||p.y<0||p.y>1000)throw Error('Invalid landmark entry.');const r={name:p.name.trim(),province:p.province,kind:p.kind,x:Math.round(p.x*1000)/1000*W/1000,y:Math.round(p.y*1000)/1000*W/1000};const k=refKey(r);if(seen.has(k))throw Error('Duplicate named reference.');seen.add(k);return r})}
+function refData(){return {version:1,map_id:ID,builtin_revision:BUILTIN_REVISION,landmarks:refs.map(r=>({name:r.name,province:r.province,kind:r.kind,x:Number(number(r.x)),y:Number(number(r.y))}))}}
+function saveRefs(){try{localStorage.setItem(REF_KEY,JSON.stringify(refData()));return true}catch{return false}}
+function refsChanged(msg){const ok=saveRefs();renderRefs();renderNearest();schedule();refMsg(msg+(ok?'':' Storage unavailable; export references to retain them.'))}
+function opt(text,value){const o=document.createElement('option');o.textContent=text;o.value=value;return o}
+function loadCatalog(){const p=$('refProvince').value,cat=$('refCatalog');cat.replaceChildren();cat.append(opt('Choose a named bivouac',''));for(const r of REF_CATALOG.filter(r=>r.province===p)){const i=REF_CATALOG.indexOf(r),placed=refs.some(a=>refKey(a)===refKey({...r,kind:'Bivouac'}));cat.append(opt(r.name+(placed?' (registered)':''),String(i)))}updateRefButtons()}
+function updateRefButtons(){$('placeCatalog').disabled=!pin||$('refCatalog').value==='';$('placeCustom').disabled=!pin;$('copyRefReport').disabled=!pin}
+function registerRef(name,province,kind){if(!pin)return;if(!name.trim()||name.trim().length>100){refMsg('Enter a reference name (1–100 characters).');return}const r={name:name.trim(),province,kind,x:pin.x,y:pin.y},i=refs.findIndex(a=>refKey(a)===refKey(r));if(i>=0){if(samePoint(refs[i],r)){refMsg('Reference already registered at this point.');return}if(!confirm('Replace the registered position of '+r.name+'?'))return;refs[i]=r}else{if(refs.length>=REF_MAX){refMsg('Reference limit reached.');return}refs.push(r)}refsChanged('Registered '+r.name+'.')}
+function refLabel(r){return r.name+(r.province?' · '+r.province:'')+(r.id?' ['+r.id+']':'')}
+function refRow(r,details,actions){const row=document.createElement('div');row.className='refrow';const title=document.createElement('b');title.textContent=refLabel(r);const sub=document.createElement('small');sub.textContent=details;row.append(title,sub);for(const [name,fn] of actions){const b=document.createElement('button');b.textContent=name;b.onclick=fn;row.append(b)}return row}
+function renderRefs(){const host=$('references');host.replaceChildren();$('refCount').textContent='('+refs.length+' placed)';$('exportRef').disabled=!refs.length;for(const r of [...refs].sort((a,b)=>refLabel(a).localeCompare(refLabel(b))))host.append(refRow(r,r.kind+' · '+label(r),[['Go',()=>focusPoint(r)],['Copy',()=>copyText(ID+' '+label(r),'Reference copied.')],['Remove',()=>{if(confirm('Remove reference '+r.name+'?')){refs=refs.filter(a=>a!==r);refsChanged('Reference removed.')}}]]));if(!refs.length)host.textContent='No reference positions registered yet.';const old=$('refCatalog').value;loadCatalog();if(old!=='')$('refCatalog').value=old;updateRefButtons()}
+const SOURCE_POINTS=/*__SOURCE__*/[].map(r=>({...r,kind:({checkpoint:'Checkpoint',military:'Military / base candidate',location:'Location',behemoth:'Drone area',wolves:'Wolf location'})[r.group],x:r.x*W/1000,y:r.y*W/1000}));
+const SOURCE_CONTROLS={checkpoint:'srcCheckpoint',military:'srcMilitary',location:'srcLocation',behemoth:'srcDrone',wolves:'srcWolf'};
+const SOURCE_COLORS={checkpoint:'#f2bc80',military:'#e9a6b3',location:'#c5cfac',behemoth:'#d1a6ff',wolves:'#ff8c75'};
+function activeSource(){return SOURCE_POINTS.filter(r=>$(SOURCE_CONTROLS[r.group]).checked)}
+function sourceDescription(r){return [r.kind,r.faction,r.id,r.province,label(r)].filter(Boolean).join(' · ')}
+function renderSourceSearch(){const host=$('srcResults');host.replaceChildren();const q=$('srcSearch').value.trim().toLowerCase();const active=activeSource();$('srcCount').textContent=active.length+' of '+SOURCE_POINTS.length+' additional markers enabled';if(!q)return;const results=[...refs,...SOURCE_POINTS].filter(r=>[r.name,r.province,r.faction,r.id,r.kind].join(' ').toLowerCase().includes(q));for(const r of results.slice(0,80))host.append(refRow(r,sourceDescription(r),[['Go',()=>focusPoint(r)],['Copy',()=>copyText(ID+' '+label(r),'Location copied.')]]));if(!results.length)host.textContent='No matching location';else if(results.length>80)host.append(document.createTextNode('Showing 80 of '+results.length+' matches; refine search.'))}
+function drawSource(){if(!$('showRefs').checked)return;for(const r of activeSource()){const x=ox+r.x*scale,y=oy+r.y*scale;if(x<-10||x>width+10||y<-10||y>height+10)continue;dot(r,SOURCE_COLORS[r.group],3);if($('showRefNames').checked&&scale>=.10){ctx.font='12px system-ui';ctx.textBaseline='middle';ctx.lineWidth=3;ctx.strokeStyle='#10171b';ctx.strokeText(r.name,x+7,y);ctx.fillStyle=SOURCE_COLORS[r.group];ctx.fillText(r.name,x+7,y)}}}
+
+function distanceRows(p){const candidates=[...refs,...activeSource(),...($('refIncludeWp').checked?waypoints.map(w=>({...w,province:'',kind:'Waypoint'})):[])];return candidates.map(r=>{const dx=p.x-r.x,dy=p.y-r.y,d=Math.hypot(dx,dy)*1000/W;let bearing=(Math.atan2(dx,-dy)*180/Math.PI+360)%360;const compass=['N','NE','E','SE','S','SW','W','NW'][Math.round(bearing/45)%8];return {r,d,bearing,compass}}).sort((a,b)=>a.d-b.d||refLabel(a.r).localeCompare(refLabel(b.r)))}
+function distanceText(q){return q.d<0.0005?'At reference':q.d.toFixed(3)+' grid units '+q.compass+' ('+Math.round(q.bearing)%360+'°) from reference'}
+function renderNearest(){updateRefButtons();const host=$('nearby');host.replaceChildren();if(!pin){$('refSummary').textContent='Select a map point.';$('refReport').value='';return}const rows=distanceRows(pin);$('refSummary').textContent=rows.length+' references · straight-line image-grid distances, not meters; source layers are aligned estimates.';if(!rows.length)host.textContent='Register reference points to rank their distances.';for(const q of rows)host.append(refRow(q.r,distanceText(q)+(q.r.id?' · '+q.r.kind:''),[['Go',()=>focusPoint(q.r)]]));$('refReport').value=ID+' '+label(pin)+'\n'+(rows.length?'Nearest references (selected location relative to each; image-grid units, not meters):\n'+rows.slice(0,5).map(q=>refLabel(q.r)+' ['+q.r.kind+'; '+label(q.r)+']: '+distanceText(q)).join('\n'):'No reference positions registered.');}
+function drawRefs(){if(!$('showRefs').checked)return;for(const r of refs){const x=ox+r.x*scale,y=oy+r.y*scale;if(x<-10||x>width+10||y<-10||y>height+10)continue;dot(r,'#79d9ff',3.5);if($('showRefNames').checked&&scale>=.04){ctx.font='12px system-ui';ctx.textBaseline='middle';ctx.lineWidth=3;ctx.strokeStyle='#0b171c';ctx.strokeText(r.name,x+7,y);ctx.fillStyle='#d7f4ff';ctx.fillText(r.name,x+7,y)}}}
+for(const p of [...new Set(REF_CATALOG.map(r=>r.province))])$('refProvince').append(opt(p,p));$('refProvince').onchange=loadCatalog;$('refCatalog').onchange=updateRefButtons;
+$('placeCatalog').onclick=()=>{const i=$('refCatalog').value;if(i==='')return;const r=REF_CATALOG[Number(i)];registerRef(r.name,r.province,'Bivouac')};$('placeCustom').onclick=()=>{registerRef($('refName').value,$('refProvince').value,$('refKind').value)};
+$('showRefs').onchange=schedule;$('showRefNames').onchange=schedule;$('refIncludeWp').onchange=renderNearest;$('copyRefReport').onclick=()=>copyText($('refReport').value,'Location report copied.');
+$('exportRef').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(refData(),null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='auroa-reference-landmarks.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);refMsg('Reference file exported.')};
+$('importRef').onclick=()=>$('refImport').click();$('refImport').onchange=async()=>{const f=$('refImport').files[0];if(!f)return;try{if(f.size>1000000)throw Error('Reference file too large.');const defaults=validateRefs(BUILTIN_REFS);const incoming=validateRefs(JSON.parse(await f.text())).map(r=>canonicalLegacy(r,defaults));const {merged,added,conflicts}=mergeNamed(refs,incoming);refs=merged;refsChanged('Imported '+added+'; '+conflicts+' conflicting positions skipped.');}catch(e){refMsg(e.message)}finally{$('refImport').value=''}};
+function canonicalLegacy(r,defaults){
+  if(r.kind!=='Bivouac'||!Object.hasOwn(LEGACY_NAMES,r.name))return r;
+  return defaults.find(d=>d.name===LEGACY_NAMES[r.name]&&samePoint(d,r))||r;
+}
+function mergeNamed(current,incoming){
+  const merged=current.slice();let added=0,conflicts=0;
+  for(const r of incoming){const existing=merged.find(a=>refKey(a)===refKey(r)||(a.kind==='Bivouac'&&r.kind==='Bivouac'&&(samePoint(a,r)||a.name.toLowerCase()===r.name.toLowerCase())));if(existing){if(!samePoint(existing,r))conflicts++;continue}merged.push(r);added++}
+  if(merged.length>REF_MAX)throw Error('Reference limit exceeded.');return {merged,added,conflicts};
+}
+function initializeRefs(){
+  const defaults=validateRefs(BUILTIN_REFS);let stored=null;
+  try{const raw=localStorage.getItem(REF_KEY);if(raw){stored=JSON.parse(raw);refs=validateRefs(stored)}}catch{refs=defaults;refMsg('Using 98 named bivouacs; stored reference data unavailable.');return}
+  if(stored?.builtin_revision===BUILTIN_REVISION)return;
+  try{const renamed=refs.map(r=>canonicalLegacy(r,defaults));refs=mergeNamed([],renamed).merged;refs=mergeNamed(refs,defaults).merged;}catch(e){refs=stored?validateRefs(stored):defaults;refMsg(e.message);return}
+  const saved=saveRefs();refMsg('98 named bivouacs included.'+(saved?'':' Browser storage unavailable; export references to retain edits.'));
+}
+initializeRefs();renderRefs();renderNearest();renderSourceSearch();
+for(const id of Object.values(SOURCE_CONTROLS))$(id).onchange=()=>{renderSourceSearch();renderNearest();schedule()};$('srcSearch').oninput=renderSourceSearch;
+
+new ResizeObserver(size).observe($('view'));
+</script>
+<script>
+(function(){
+  const $id=id=>document.getElementById(id);
+  const S_KEY=ID+':sightings:v1', S_MAX=1000;
+  let sightings=[];
+  const sMsg=t=>$id('sightingStatus').textContent=t||'';
+  function fmtTime(ts){try{return new Date(ts).toLocaleString()}catch{return String(ts)}}
+  function sightName(s){const base=s.note&&s.note.trim()?s.note.trim():s.type;return s.count?base+' · count '+s.count:base}
+  function validateSightings(data){
+    if(!data||data.version!==1||data.map_id!==ID||!Array.isArray(data.sightings)||data.sightings.length>S_MAX) throw Error('Invalid sighting file or different map ID.');
+    return data.sightings.map(s=>{
+      if(!s||typeof s.type!=='string'||typeof s.x!=='number'||typeof s.y!=='number'||!Number.isFinite(s.x)||!Number.isFinite(s.y)||s.x<0||s.x>1000||s.y<0||s.y>1000) throw Error('Invalid sighting entry.');
+      return {id:String(s.id||Date.now()+Math.random()), type:s.type.slice(0,40), count:s.count==null?'':String(s.count).slice(0,3), note:String(s.note||'').slice(0,140), ts:s.ts||new Date().toISOString(), x:Math.round(s.x*1000)/1000*W/1000, y:Math.round(s.y*1000)/1000*W/1000};
+    });
+  }
+  function sightData(){
+    return {version:1,map_id:ID,sightings:sightings.map(s=>({id:s.id,type:s.type,count:s.count===''?null:Number(s.count),note:s.note,ts:s.ts,x:Number(number(s.x)),y:Number(number(s.y))}))};
+  }
+  function persistSightings(){try{localStorage.setItem(S_KEY,JSON.stringify(sightData()));return true}catch{return false}}
+  function sightingsChanged(msg){const ok=persistSightings();renderSightings();schedule();sMsg((msg||'')+(ok?'':' Storage unavailable; export JSON to retain the log.'))}
+  function routeSegments(){
+    if(waypoints.length<2) return [];
+    const pts=waypoints.slice();
+    if($id('routeLoop').checked&&waypoints.length>2) pts.push(waypoints[0]);
+    const out=[];
+    for(let i=1;i<pts.length;i++){
+      const a=pts[i-1], b=pts[i];
+      const d=Math.hypot(b.x-a.x,b.y-a.y)*1000/W;
+      out.push({a,b,d});
+    }
+    return out;
+  }
+  function routeReport(){
+    const segs=routeSegments();
+    const total=segs.reduce((n,s)=>n+s.d,0);
+    return ['Waypoint route — '+ID, segs.length?('Total length: '+total.toFixed(3)+' grid units'):'Need at least 2 waypoints.', ...segs.map((s,i)=>(i+1)+'. '+s.a.name+' ('+label(s.a)+') → '+s.b.name+' ('+label(s.b)+') = '+s.d.toFixed(3)+' grid units')].join('\n');
+  }
+  function renderRoute(){
+    const segs=routeSegments();
+    $id('copyRoute').disabled=!segs.length;
+    $id('reverseRoute').disabled=!waypoints.length;
+    const host=$id('routeSummary');
+    if(!waypoints.length){host.textContent='No saved waypoints yet.'; return;}
+    const total=segs.reduce((n,s)=>n+s.d,0);
+    host.textContent=waypoints.length+' waypoints in current order'+(segs.length?' · total path '+total.toFixed(3)+' grid units':'');
+    if(segs.length){const list=document.createElement('ol');for(const s of segs.slice(0,8)){const li=document.createElement('li');li.textContent=s.a.name+' → '+s.b.name+' ('+s.d.toFixed(3)+')';list.append(li)}if(segs.length>8){const li=document.createElement('li');li.textContent='…';list.append(li)}host.append(list)}
+  }
+  function renderSightings(){
+    const host=$id('sightings');
+    host.replaceChildren();
+    $id('sightingCountLabel').textContent='('+sightings.length+')';
+    $id('copySightings').disabled=!sightings.length;
+    $id('exportSightings').disabled=!sightings.length;
+    const ordered=sightings.slice().sort((a,b)=>String(b.ts).localeCompare(String(a.ts)));
+    for(const s of ordered){
+      const row=document.createElement('div');
+      row.className='sight-row'+(pin&&samePoint(pin,s)?' active':'');
+      const t=document.createElement('div'); t.className='sight-title'; t.textContent=sightName(s);
+      const m=document.createElement('div'); m.className='sight-meta'; m.textContent=s.type+' · '+label(s)+' · '+fmtTime(s.ts);
+      const acts=document.createElement('div'); acts.className='wp-actions';
+      const add=(name,fn)=>{const b=document.createElement('button'); b.type='button'; b.textContent=name; b.onclick=fn; acts.append(b)};
+      add('Go',()=>focusPoint(s));
+      add('Copy',()=>copyText(sightName(s)+' — '+ID+' '+label(s),'Sighting copied.'));
+      add('Delete',()=>{sightings=sightings.filter(x=>x.id!==s.id); sightingsChanged('Sighting removed.')});
+      row.append(t,m,acts); host.append(row);
+    }
+    if(!sightings.length) host.textContent='No saved sightings. Select a map point and save one.';
+  }
+  function drawRoutesOverlay(){
+    if(!$id('showRoutes').checked||waypoints.length<2) return;
+    const pts=waypoints.slice();
+    if($id('routeLoop').checked&&waypoints.length>2) pts.push(waypoints[0]);
+    ctx.strokeStyle='rgba(255,203,112,.9)';
+    ctx.lineWidth=2;
+    ctx.beginPath();
+    pts.forEach((p,i)=>{const x=ox+p.x*scale,y=oy+p.y*scale; if(i) ctx.lineTo(x,y); else ctx.moveTo(x,y)});
+    ctx.stroke();
+  }
+  function drawSightingsOverlay(){
+    if(!$id('showSightings').checked) return;
+    for(const s of sightings){
+      dot(s,'#ff7b7b',3.5);
+      if($id('showSightingNames').checked&&scale>=.04){
+        const x=ox+s.x*scale,y=oy+s.y*scale;
+        ctx.font='12px system-ui'; ctx.textBaseline='middle'; ctx.lineWidth=3; ctx.strokeStyle='#2a1111';
+        ctx.strokeText(sightName(s),x+7,y); ctx.fillStyle='#ffd9d9'; ctx.fillText(sightName(s),x+7,y);
+      }
+    }
+  }
+  const oldDraw=draw;
+  draw=function(){ oldDraw(); if(!scale) return; ctx.save(); ctx.beginPath(); ctx.rect(ox,oy,W*scale,W*scale); ctx.clip(); drawRoutesOverlay(); drawSightingsOverlay(); for(const p of waypoints) dot(p,'#ffcb70',3.5); if(pin) dot(pin,'#b5ff85',4.5); ctx.restore(); };
+  const oldSelect=select;
+  select=function(p){ oldSelect(p); $id('saveSighting').disabled=!pin; renderSightings(); };
+  const oldClear=$id('clear').onclick;
+  $id('clear').onclick=function(){ oldClear(); $id('saveSighting').disabled=true; renderSightings(); };
+  const oldChanged=changed;
+  changed=function(message){ oldChanged(message); renderRoute(); };
+  $id('showRoutes').onchange=schedule;
+  $id('routeLoop').onchange=()=>{renderRoute(); schedule()};
+  $id('reverseRoute').onclick=()=>{ if(!waypoints.length) return; waypoints.reverse(); changed('Waypoint order reversed.') };
+  $id('copyRoute').onclick=()=>copyText(routeReport(),'Route report copied.');
+  $id('saveSighting').onclick=()=>{
+    if(!pin) return;
+    if(sightings.length>=S_MAX){ sMsg('Sighting limit reached.'); return; }
+    const type=$id('sightingType').value, count=$id('sightingCount').value.trim(), note=$id('sightingNote').value.trim();
+    const entry={id:String(Date.now()+Math.random()), type, count, note, ts:new Date().toISOString(), x:pin.x, y:pin.y};
+    sightings.push(entry); $id('sightingCount').value=''; $id('sightingNote').value=''; sightingsChanged('Sighting saved.');
+  };
+  $id('copySightings').onclick=()=>copyText(sightings.slice().sort((a,b)=>String(b.ts).localeCompare(String(a.ts))).map(s=>fmtTime(s.ts)+' — '+sightName(s)+' — '+ID+' '+label(s)).join('\n'),'Sighting log copied.');
+  $id('exportSightings').onclick=()=>{ const u=URL.createObjectURL(new Blob([JSON.stringify(sightData(),null,2)],{type:'application/json'})); const a=document.createElement('a'); a.href=u; a.download='auroa-sightings.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(u),1000); sMsg('Sighting file exported.'); };
+  $id('importSightings').onclick=()=>$id('sightingImport').click();
+  $id('sightingImport').onchange=async()=>{
+    const f=$id('sightingImport').files[0]; if(!f) return;
+    try{
+      if(f.size>500000) throw Error('Sighting file too large.');
+      const incoming=validateSightings(JSON.parse(await f.text()));
+      const merged=sightings.slice(), seen=new Set(merged.map(s=>s.id)); let added=0;
+      for(const s of incoming){ if(!seen.has(s.id)){ merged.push(s); seen.add(s.id); added++; } }
+      if(merged.length>S_MAX) throw Error('Import would exceed sighting limit.'); sightings=merged;
+      sightingsChanged('Imported '+added+' new sighting(s).');
+    }catch(e){ sMsg(e.message); } finally { $id('sightingImport').value=''; }
+  };
+  $id('showSightings').onchange=schedule;
+  $id('showSightingNames').onchange=schedule;
+  try{ const raw=localStorage.getItem(S_KEY); if(raw) sightings=validateSightings(JSON.parse(raw)); }catch{ sMsg('Saved sightings unavailable. Import a backup JSON if needed.'); }
+  /*__EXCHANGE__*/
+  renderRoute(); renderSightings(); $id('saveSighting').disabled=!pin;
+})();
+</script>
+</body></html>
