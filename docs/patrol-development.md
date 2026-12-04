@@ -278,6 +278,24 @@ Replaced only the named live forge via a staged atomic file replacement,
 then verified the installed candidate and both original copies by SHA-256.
 The game has not yet been relaunched or tested with this package.
 
+## Coordinate display follow-up
+
+The user requested a coordinate readout to pinpoint locations such as the
+Thumb Cove route. Keep it an independent solo-PvE utility. The installed
+Tweaks binary contains UI strings for world positions, waypoint capture
+and waypoint teleport. These establish related features; they do not
+establish a public read-only position API or a map projection. The patched
+world-map container decoded through all 7,206 resources, including the
+main `TGT_WorldMap` record, without identifying a verified geographic
+reference system.
+
+For the first version, use a read-only player-position source and a
+calibrated Auroa grid in meters. Verify origin, axis orientation and scale
+at separated landmarks. Prefer an optional readout on the tacmap and give
+an explicit label to any later fictional latitude/longitude transform.
+No runtime source or UI integration has been selected and no coordinate
+feature has been installed.
+
 ## Parent outcome and gates
 
 DONE means a selected ambient three-soldier foot patrol produces five functioning
