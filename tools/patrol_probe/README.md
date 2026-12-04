@@ -99,7 +99,29 @@ outside the DB are not labeled dangling references: they may be valid external I
 Hash logs establish identity, not a backup. Follow the backup, test and rollback gates
 in [development state](../../docs/patrol-development.md) before any future patch.
 
-Offline checks, from repository root:
+## Formation census
+
+`formation_census.py` inspects the patched gameplay DB by default. Pass
+`--archive` to analyze an explicit backup from the same game build.
+
+```powershell
+py -3 -B tools/patrol_probe/formation_census.py $game $kb |
+    Out-File private/formation-census.json -Encoding utf8
+```
+
+The report counts declared formation slots in the observed layouts and
+attempts to resolve each slot to a human, droid, or other descriptor.
+Rooted routes follow the installed wild-patrol settings root through
+candidate settings/configuration links. `baseline_story_settings_leads`
+is a narrower name-based grouping for review. Other incoming byte matches
+are recorded separately because a shared formation can affect additional
+encounters. The census excludes the administrative DB registry from
+incoming-owner reports. Results cover the selected DB on disk. They do
+not establish runtime encounter selection or a game-wide unit count.
+
+## Offline checks
+
+Run from the repository root:
 
 ```bash
 python3 -m unittest discover -s tools/patrol_probe -v

@@ -60,6 +60,23 @@ class Calibration:
             self.origin.grid.y + a * self.grid_a.y + b * self.grid_b.y,
         )
 
+    def affine(self):
+        det = self.screen_a.cross(self.screen_b)
+        x_a, x_b = self.screen_b.y / det, -self.screen_a.y / det
+        y_a, y_b = -self.screen_b.x / det, self.screen_a.x / det
+        easting_x = x_a * self.grid_a.x + x_b * self.grid_b.x
+        easting_y = y_a * self.grid_a.x + y_b * self.grid_b.x
+        northing_x = x_a * self.grid_a.y + x_b * self.grid_b.y
+        northing_y = y_a * self.grid_a.y + y_b * self.grid_b.y
+        x, y = self.origin.screen.x, self.origin.screen.y
+        coefficients = (
+            easting_x, easting_y, self.origin.grid.x - easting_x * x - easting_y * y,
+            northing_x, northing_y, self.origin.grid.y - northing_x * x - northing_y * y,
+        )
+        if not all(map(math.isfinite, coefficients)):
+            raise ValueError("Invalid affine transform")
+        return coefficients
+
 
 def read_control(row):
     return Control(Point(*row["screen"]), Point(*row["grid"]))
@@ -68,26 +85,43 @@ def read_control(row):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("calibration", type=Path)
-    parser.add_argument("x", type=float, help="Horizontal pixel in the calibrated view")
-    parser.add_argument("y", type=float, help="Vertical pixel in the calibrated view")
+    parser.add_argument("x", nargs="?", type=float, help="Horizontal pixel in the calibrated view")
+    parser.add_argument("y", nargs="?", type=float, help="Vertical pixel in the calibrated view")
+    parser.add_argument("--overlay-config", type=Path, metavar="FINGERPRINT",
+                        help="Emit the calibrated overlay profile using a map fingerprint")
     args = parser.parse_args()
+    if args.overlay_config:
+        if args.x is not None or args.y is not None:
+            parser.error("--overlay-config cannot be combined with pixel coordinates")
+    elif args.x is None or args.y is None:
+        parser.error("Provide both pixel coordinates or --overlay-config")
     try:
         data = json.loads(args.calibration.read_text(encoding="utf-8"))
-        calibration = Calibration.from_controls(*(read_control(row) for row in data["fit"]))
+        controls = tuple(read_control(row) for row in data["fit"])
+        calibration = Calibration.from_controls(*controls)
         check = read_control(data["check"])
         residual = calibration.grid_at(check.screen) - check.grid
         error = math.hypot(residual.x, residual.y)
         limit = data["max_error_m"]
         if not math.isfinite(limit) or limit <= 0:
             raise ValueError("max_error_m must be positive and finite")
-        if check.screen in (row.screen for row in map(read_control, data["fit"])):
+        if check.screen in (row.screen for row in controls):
             raise ValueError("The check point must be separate from the fit points")
         if error > limit:
             raise ValueError(f"Independent check missed by {error:.1f} m (limit {limit:.1f} m)")
-        grid = calibration.grid_at(Point(args.x, args.y))
+        if args.overlay_config:
+            fingerprint = json.loads(args.overlay_config.read_text(encoding="utf-8-sig"))
+            x, y, width, height = fingerprint["map"]
+            if any(not (x <= c.screen.x < x + width and y <= c.screen.y < y + height)
+                   for c in (*controls, check)):
+                raise ValueError("All calibration controls must be within the fingerprinted map rectangle")
+            result = {**fingerprint, "transform": calibration.affine(), "check_error_m": error}
+        else:
+            grid = calibration.grid_at(Point(args.x, args.y))
+            result = {"easting_m": grid.x, "northing_m": grid.y, "check_error_m": error}
     except (OSError, KeyError, TypeError, ValueError) as error:
         parser.error(str(error))
-    print(json.dumps({"easting_m": grid.x, "northing_m": grid.y, "check_error_m": error}))
+    print(json.dumps(result, allow_nan=False))
 
 
 if __name__ == "__main__":

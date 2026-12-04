@@ -92,6 +92,37 @@ and its `UpdateInfo` object therefore remain insufficient to identify a
 normal-marker-only or drone-retag binding. A live per-actor event and
 visibility source are still required before any timed-marker install.
 
+### Solo HUD, tacmap, and minimap boundary
+
+An incoming-edge scan now checks the supported trailers of the effective
+base/patch UI index. It scanned 4,916 Phoenix resources and parsed 4,019
+dependency tables. These are static asset counts. The probe reports
+matching bytes from unsupported trailers separately, where present.
+
+| Asset | Confirmed owners in the supported tables | Relevance |
+| --- | ---: | --- |
+| `UpdateInfo` | 13 | Includes province display, generic buttons, attachments, inventory and mission pins. |
+| `FeedbackIconController` | 141 | Shared by unrelated HUD and map feedback. |
+| `FeedbackIconNpcEnemy` | 11 | Common data object reached by enemy feedback on HUD, tacmap and minimap. It also links to `SyncShotInfo`. |
+| `NpcMarker` | 1 | Owner is the raid boss marker. Its generic name alone does not nominate it as the regular infantry marker. |
+
+The standard HUD, tacmap enemy marker and minimap enemy marker resolve to
+separate presentation widgets. Both map widgets point to the common enemy
+feedback object and `DetectionState`. The minimap also carries a separate
+enemy-interaction widget. This provides a concrete boundary for a later
+visibility implementation and an acceptance matrix. An integration must
+check the normal enemy marker independently on all three surfaces, plus
+sync-shot through the shared data object. The tables provide no evidence of
+drone-tag timestamps, reacquisition callbacks or per-actor lifecycle.
+
+Example diagnostics for the shared controller and the three presentation
+widgets:
+
+```powershell
+python tools/marker_probe/widget_graph.py $game $kb --owners --root 0x183a002c2a1
+python tools/marker_probe/widget_graph.py $game $kb --depth 0 --root 0x1b053b2ad94 --root 0x1baf589da5e --root 0x183a0059778
+```
+
 ## Done condition
 
 A drone-tagged enemy's normal marker expires independently; retagging refreshes it.
@@ -133,9 +164,10 @@ DLL bootstrap or render-scale hooks as a marker integration: its initialization,
 threading, signatures, engine state and rendering responsibilities are specific to
 that mod and require separate review. Keep licensed snapshots unchanged.
 
-## Remaining eligible work once target files are available
+## Remaining integration work
 
-1. Collect the installed build, marker record variants and loader/redirect state.
+1. Look for a documented acquisition or visibility interface on the installed build,
+   using the confirmed HUD, tacmap and minimap owners as comparison points.
 2. Determine whether native data controls duration or only marking eligibility.
 3. Prefer the smallest native-data experiment. If it is insufficient, establish
    each acquisition/identity/lifecycle/presentation boundary in the adapter contract.

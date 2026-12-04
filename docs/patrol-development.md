@@ -399,6 +399,59 @@ passing run; they did not involve game files.
 
 ## Further offline research
 
+### Broader patrol-count census
+
+The [formation census](../tools/patrol_probe/formation_census.py) walks one
+explicit gameplay DB and resolves formation slots to NPC descriptors. It
+traces tagged links from the wild-patrol settings root through configuration
+records to formations, and reports off-route incoming byte matches for review.
+It reads the installed patch by default and can also inspect an explicit
+archive copy. The installed patch and the exact pre-test backup each had
+174 formations and 179 patrol-configuration records. The root references
+46 distinct wild settings records, leading to 63 configuration records and
+60 formations. These records establish on-disk routes. Which encounters
+select them in each mode still needs gameplay verification.
+
+| Formation type | Slots | Exact pre-test copy | Installed two-Wolf-formation test |
+| --- | ---: | ---: | ---: |
+| Human-only | 2 | 11 | 11 |
+| Human-only | 3 | 21 | 19 |
+| Human-only | 4 | 10 | 10 |
+| Human-only | 5 | 8 | 10 |
+| Human-only | 6 | 1 | 1 |
+| Human and droid | 2–5 | 9 | 9 |
+
+Only the two already-reviewed Wolf rows differ between those census reports.
+The two source files matched their previously recorded hashes, and the
+reader rehashed each after analysis.
+
+Four still-three-member formations that contain only regular Sentinel
+riflemen and breachers have routes from baseline Story settings:
+
+- `FC_PMC_CASC_[2RFLM]_[1RUSH]`
+- `FC_PMC_CLMN_[3RFLM]`
+- `FC_PMC_LINE_[2RFLM]_[1RUSH]`
+- `FC_PMC_CLMN_[2RFLM_[1RUSH]` (exact recorded spelling)
+
+The Cascade target is the tightest next offline study. An existing Cascade
+five-slot formation supplies three of the same rifleman descriptor and two
+of the same breacher descriptor. A scoped scratch comparison should keep the
+target identity, original descriptor order, and configuration references,
+and should verify all unrelated records and exact rollback.
+
+Broader coverage requires separate evidence for specialist, loot-carrier,
+mixed drone, Raid, and Outcast groups. Existing three-human formations
+include records with those traits. Four settings do not resolve from the
+root through the observed slot layout. In particular, the root has two
+slots pointing at `WPCS_TR_PMC_LE2_04_SuperStrong`; it has none pointing at
+the similarly named `WPCS_WP_PMC_LE2_04_SuperStrong`. Some candidate
+configuration records have additional incoming matches from those
+unrooted settings, including the Cascade target. Preserve effects outside
+the reviewed scope or document them in any future package review.
+Larger counts for base garrisons, vehicle crews, reinforcements, and
+mission waves need their own membership and activation evidence. This
+census did not edit game files or alter global encounter frequency.
+
 [Patrol investigation 02](patrol-investigation-02.md) records whole-container
 compatibility, numbered-patch and loader delivery routes, road-crew comparisons,
 and world-layout leads. [Marker investigation 04](marker-investigation-04.md)

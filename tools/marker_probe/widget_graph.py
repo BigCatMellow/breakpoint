@@ -46,10 +46,7 @@ def widget_info(payload, name):
     return body_size, dependencies
 
 
-def trace(game, forge_reader, reader, depth):
-    oodle = reader.Oodle(str(game / "oo2core_7_win64.dll"))
-    if not oodle.ok:
-        raise ValueError("The installed Windows Oodle DLL could not load")
+def build_index(game, forge_reader):
     index = {}
     for layer in LAYERS:
         archive = game / layer
@@ -59,7 +56,28 @@ def trace(game, forge_reader, reader, depth):
                 raise ValueError(f"Duplicate forge entry in {layer}: {identity:#x}")
             identities.add(identity)
             index[identity] = (archive, kind, name, offset, size)
-    pending = deque([(ENEMY_MARKER, 0)])
+    return index
+
+
+def read_widget(identity, entry, reader, oodle):
+    archive, kind, name, offset, size = entry
+    with archive.open("rb") as stream:
+        stream.seek(offset)
+        container = stream.read(size)
+    if len(container) != size:
+        raise ValueError(f"{name}: incomplete forge entry")
+    _, files = reader.read_container_bytes(container, oodle)
+    records, end = reader.walk(files)
+    if end != len(files) or len(records) != 1 or records[0].type_id != kind:
+        raise ValueError(f"{name}: unexpected widget resource framing")
+    record = records[0]
+    if record.payload[:8] != struct.pack("<Q", identity):
+        raise ValueError(f"{name}: widget identity differs from index")
+    return record.payload
+
+
+def trace_nodes(index, roots, reader, oodle, depth):
+    pending = deque((identity, 0) for identity in roots)
     seen = set()
     result = []
     while pending:
@@ -67,21 +85,10 @@ def trace(game, forge_reader, reader, depth):
         if identity in seen:
             continue
         seen.add(identity)
-        archive, kind, name, offset, size = index[identity]
-        with archive.open("rb") as stream:
-            stream.seek(offset)
-            container = stream.read(size)
-        if len(container) != size:
-            raise ValueError(f"{name}: incomplete forge entry")
-        _, files = reader.read_container_bytes(container, oodle)
-        records, end = reader.walk(files)
-        if end != len(files) or len(records) != 1 or records[0].type_id != kind:
-            raise ValueError(f"{name}: unexpected widget resource framing")
-        record = records[0]
-        if record.payload[:8] != struct.pack("<Q", identity):
-            raise ValueError(f"{name}: widget identity differs from index")
+        archive, _, name, _, _ = index[identity]
+        payload = read_widget(identity, index[identity], reader, oodle)
         try:
-            body_size, dependencies = widget_info(record.payload, name)
+            body_size, dependencies = widget_info(payload, name)
         except ValueError as error:
             result.append({"id": hex(identity), "name": name, "forge": archive.name,
                            "unparsed": str(error)})
@@ -98,18 +105,74 @@ def trace(game, forge_reader, reader, depth):
     return result
 
 
+def trace_owners(index, roots, reader, oodle):
+    confirmed = {identity: [] for identity in roots}
+    unparsed = {identity: [] for identity in roots}
+    needles = {identity: struct.pack("<Q", identity) for identity in roots}
+    scanned = 0
+    parsed = 0
+    unreadable = 0
+    for identity, entry in index.items():
+        archive, kind, name, _, _ = entry
+        if kind != WIDGET_TYPE:
+            continue
+        scanned += 1
+        owner = {"id": hex(identity), "name": name, "forge": archive.name}
+        try:
+            payload = read_widget(identity, entry, reader, oodle)
+        except (RuntimeError, ValueError, struct.error):
+            unreadable += 1
+            continue
+        try:
+            _, dependencies = widget_info(payload, name)
+        except ValueError as error:
+            if len(payload) >= 17:
+                body_size, = struct.unpack_from("<I", payload, 13)
+                for target, needle in needles.items():
+                    if needle in payload[17 + body_size:]:
+                        unparsed[target].append({**owner, "reason": str(error)})
+            continue
+        parsed += 1
+        for target in confirmed.keys() & set(dependencies):
+            confirmed[target].append(owner)
+    return {"scanned": scanned, "parsed": parsed, "unreadable": unreadable, "targets": [
+        {"id": hex(target), "name": index[target][2],
+         "confirmed_owners": confirmed[target], "unparsed_trailer_matches": unparsed[target]}
+        for target in roots
+    ]}
+
+
+def trace(game, forge_reader, reader, depth, roots=(ENEMY_MARKER,), owners=False):
+    oodle = reader.Oodle(str(game / "oo2core_7_win64.dll"))
+    if not oodle.ok:
+        raise ValueError("The installed Windows Oodle DLL could not load")
+    index = build_index(game, forge_reader)
+    for identity in roots:
+        if identity not in index or index[identity][1] != WIDGET_TYPE:
+            raise ValueError(f"No Phoenix resource for {identity:#x} in the indexed UI layers")
+    if owners:
+        return trace_owners(index, roots, reader, oodle)
+    return trace_nodes(index, roots, reader, oodle, depth)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("game", type=Path)
     parser.add_argument("knowledgebase", type=Path)
     parser.add_argument("--depth", type=int, choices=range(4), default=2)
+    parser.add_argument("--root", type=lambda value: int(value, 0), action="append",
+                        help="Phoenix class ID, repeatable. Defaults to the enemy HUD marker.")
+    parser.add_argument("--owners", action="store_true",
+                        help="Find incoming dependency edges instead of walking children.")
     args = parser.parse_args()
     sys.path.insert(0, str(args.knowledgebase.resolve() / "tools"))
     try:
         import data_inspect
         import forge_inspect
 
-        report = trace(args.game.resolve(), forge_inspect, data_inspect, args.depth)
+        roots = tuple(dict.fromkeys(args.root)) if args.root else (ENEMY_MARKER,)
+        report = trace(args.game.resolve(), forge_inspect, data_inspect, args.depth,
+                       roots, args.owners)
         print(json.dumps(report, indent=2))
     except (ImportError, OSError, RuntimeError, ValueError, struct.error) as error:
         parser.error(str(error))

@@ -1,0 +1,49 @@
+import struct
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from widget_graph import WIDGET_TYPE, trace_owners, widget_info
+
+
+GUID = "12345678-1234-1234-1234-123456789abc"
+TARGET = 71
+
+
+def widget_payload(identity, dependencies, header=b"\x00\x01", body=b"PHXWI"):
+    prefix = struct.pack("<QI", identity, WIDGET_TYPE) + b"\x00"
+    trailer = struct.pack("<II", 0, 36) + GUID.encode("ascii") + header
+    trailer += struct.pack("<I", len(dependencies))
+    trailer += b"".join(b"\x01\x01" + struct.pack("<Q", target) for target in dependencies)
+    return prefix + struct.pack("<I", len(body)) + body + trailer + bytes(8)
+
+
+class WidgetGraphTests(unittest.TestCase):
+    def test_truncated_trailer_does_not_expose_verified_dependencies(self):
+        data = widget_payload(72, [TARGET])[:-1]
+        with self.assertRaisesRegex(ValueError, "dependency count"):
+            widget_info(data, f"Owner_{GUID}")
+
+    def test_owner_audit_distinguishes_parsed_trailer_from_other_matches(self):
+        archive = Path("DataPC_extra.forge")
+        index = {
+            identity: (archive, WIDGET_TYPE, f"Widget_{GUID}", 0, 0)
+            for identity in (TARGET, 72, 73, 74)
+        }
+        payloads = {
+            TARGET: widget_payload(TARGET, []),
+            72: widget_payload(72, [TARGET, TARGET]),
+            73: widget_payload(73, [TARGET], header=b"\x00\xff"),
+            74: widget_payload(74, [], body=b"PHXWI" + struct.pack("<Q", TARGET)),
+        }
+        with patch("widget_graph.read_widget", side_effect=lambda identity, *_: payloads[identity]):
+            report = trace_owners(index, [TARGET], reader=None, oodle=None)
+        self.assertEqual(report["scanned"], 4)
+        self.assertEqual(report["parsed"], 3)
+        result, = report["targets"]
+        self.assertEqual([owner["id"] for owner in result["confirmed_owners"]], [hex(72)])
+        self.assertEqual([owner["id"] for owner in result["unparsed_trailer_matches"]], [hex(73)])
+
+
+if __name__ == "__main__":
+    unittest.main()

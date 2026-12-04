@@ -1,0 +1,53 @@
+# Broader patrol counts
+
+The next scratch test adds five-person Sentinel patrols to the existing
+five-Wolf prototype. It changes the existing
+`FC_PMC_CASC_[2RFLM]_[1RUSH]` formation into three regular riflemen and two
+regular breachers. Its larger donor shares the named Cascade formation
+family and uses the same regular descriptors. The first three descriptor
+references remain in their original order. The five-slot donor supplies
+spacing and other slot properties.
+
+The selected formation is referenced by one patrol configuration.
+Fourteen wild-patrol settings reachable from the root reference that
+configuration, with one additional byte match from an off-root setting.
+The change can affect every encounter that uses that formation across
+the world.
+It does not establish that all three-person patrols share the same
+formation or that scripted encounters, road crews and base guards use it.
+Expand additional families through the formation census and review the
+owners, available donor layouts and comparison encounters for each.
+Changing encounter spawn frequency or global actor limits is outside
+this prototype.
+
+## Private scratch package
+
+The package was built from the live archive containing the installed Wolf
+prototype. The [builder](../tools/patrol_probe/formation-study.md) also
+reproduced the original two-Wolf package's compressed DB byte for byte
+from its retained original forge. For the Sentinel study:
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Source and retained rollback | 845,696,198 | `4efa8308e04280c7054bfe24e81551a69f159f20f2d3d5adc952d0c108debee9` |
+| Sentinel and Wolf candidate | 859,609,691 | `7d4f324198147ab795d434b9c49f5c5d097c6b9f31d0fcf3172346e40c8a496a` |
+| Candidate compressed DB entry | 13,913,483 | `3c6738790357036eb7800b965e912847fe16af693ae500c576010e2d28631f2a` |
+
+The candidate archive re-opened with 2,409 entries. Existing archive
+bytes outside the DB index row compare
+byte for byte against the source. The new DB container re-opened and its
+record comparison found exactly one changed formation. The installed
+Wolf formation records and all existing NPC descriptors were carried
+through unchanged. Independent review reproduced the exact scope and
+verified the rollback hash against the running installation. The
+candidate is awaiting approval for a live test. After restarting Windows,
+the installed forge still matched the retained rollback hash, and all three
+scratch artifacts matched the hashes above. The saved formation census
+comparison again isolated the Cascade change.
+
+After package review and specific approval, install with the game and
+archive deployment tools idle. Verify that regular Sentinel Cascade
+groups spawn five and move together through turns and combat. Include
+the five-Wolf route, nearby smaller groups, road crews, encounter
+frequency and restore checks. Rollback for this test means restoring
+the reviewed source above, which already contains the Wolf prototype.

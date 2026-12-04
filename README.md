@@ -57,6 +57,8 @@ The reported disappearance of cloaked enemy markers does not establish that the 
 
 **Status:** The reviewed solo-Story prototype was installed after approval. It expands two shared regular Wolf formations. The player observed five Wolves spawn and patrol normally near Thumb Cove. Repeatability, encounter frequency, comparison groups and live rollback still need verification. See the [development notes](docs/patrol-development.md) and [collector instructions](tools/patrol_probe/README.md).
 
+The [broader patrol study](docs/patrol-broadening.md) adds a regular Sentinel formation on a verified scratch copy while retaining the installed Wolf changes.
+
 - [x] Research delivery routes, world-level leads and runtime-interface limits; see [patrol investigation 02](docs/patrol-investigation-02.md).
 - [ ] Identify active ambient foot-patrol group records on the installed build.
 - [ ] Demonstrate a reversible 3-to-5 change in solo PvE.
@@ -65,9 +67,10 @@ The reported disappearance of cloaked enemy markers does not establish that the 
 
 ## Tacmap coordinate research
 
-The [coordinate tools](tools/map_coordinates/README.md) include fixed-view
-calibration and a read-only bivouac anchor probe. A live tacmap overlay has
-not been integrated.
+The [coordinate tools](tools/map_coordinates/README.md) include a Windows
+fixed-view overlay prototype and a read-only bivouac anchor probe. The
+overlay passed offline image checks. It still needs a measured in-game
+calibration and a live check.
 
 ## Repository conventions
 

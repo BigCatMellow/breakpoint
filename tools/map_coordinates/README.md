@@ -33,12 +33,54 @@ An offline check also confirmed that a fourth point displaced by 10 m is
 rejected. A map view calibrated this way becomes invalid when the game
 pans, zooms, or changes the viewport.
 
-A live overlay still needs a verified read-only source for the tacmap's
-current cursor-to-world mapping, or for its transform and cursor position.
-Verify it at real landmarks, including after pan and zoom, before drawing
-coordinates over the game. The existing Tweaks waypoint and world-position
-strings do not demonstrate an API. A geographic degrees display would
-also require a defined Auroa datum and projection. No overlay is installed.
+## Fixed-view Windows overlay prototype
+
+The prototype draws an external, click-through coordinate readout over a
+calibrated windowed or borderless tacmap. It checks the foreground game
+process, client size, cursor bounds and 16 sampled map colors. A failed
+check hides the readout. Two consecutive matching samples are required
+before showing it. Pixel matching is a heuristic, so use varied terrain
+and verify the resulting view in-game. A new pan or zoom needs a separate
+calibration. Continuous pan and zoom still need a verified read-only
+source for the current cursor-to-world transform. A geographic degrees
+display would also require a defined Auroa datum and projection.
+
+Build locally using the existing Windows .NET Framework compiler. The
+five-second delayed capture command only saves a new file if Breakpoint is the
+foreground process immediately before and after capture. Keep all
+captures and profiles under the ignored `private/` directory.
+
+```powershell
+$csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+& $csc /nologo /warnaserror /target:exe /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Web.Extensions.dll /out:private\TacmapOverlay.exe tools\map_coordinates\TacmapOverlay.cs
+& private\TacmapOverlay.exe --capture private\tacmap.png
+```
+
+Use an unscaled game client capture. Pick a rectangle of stable, varied map
+terrain containing the four calibration landmarks. In the commands below,
+replace `20 60 600 400` with that rectangle's left, top, width and height
+in client pixels. Replace the sample calibration JSON with the measured
+landmark correspondences for this capture.
+
+```powershell
+& private\TacmapOverlay.exe --fingerprint private\tacmap.png 20 60 600 400 |
+    Set-Content -Encoding UTF8 private\tacmap-fingerprint.json
+python tools\map_coordinates\calibration.py private\tacmap-measured-controls.json --overlay-config private\tacmap-fingerprint.json |
+    Set-Content -Encoding UTF8 private\tacmap-profile.json
+& private\TacmapOverlay.exe --verify-image private\tacmap-profile.json private\tacmap.png
+```
+
+After real landmark verification and review, run the overlay with
+`private\TacmapOverlay.exe private\tacmap-profile.json`. Press
+**Ctrl+Shift+F10** to close it. The utility uses screen pixels and window
+geometry. It leaves game archives and mod settings untouched.
+
+The prototype compiled on the gaming PC. A synthetic capture passed the
+fingerprint, four-point calibration, profile validation and image-match
+checks. An altered capture was rejected, and a capture attempt without
+Breakpoint in the foreground wrote no file. A real tacmap capture with
+verified landmark correspondences and an in-game visibility and input
+check remain outstanding. Nothing was installed or launched over the game.
 
 ## Installed landmark candidates
 
