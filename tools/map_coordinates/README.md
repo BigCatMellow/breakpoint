@@ -4,6 +4,14 @@ The intended UI is a small coordinate readout over the in-game tacmap. It
 should show the grid position under the map cursor and follow pan and zoom.
 Keep it separate from the Wolf patrol mod.
 
+The tacmap readout is the current development priority. Patrol testing needs
+repeatable coordinates that can identify an observed patrol's location and
+be compared with world data. Start with a real Cape North capture, match
+four visible bivouacs to extracted portal positions, and verify the fit
+before using it for sightings. The first readout reports the Auroa grid in
+meters. Latitude and longitude in degrees need a defined projection so
+that reported points can be converted back to the same game positions.
+
 The offline calibration code converts pixels in one fixed map view to Auroa
 eastings and northings. The three fit points must be noncollinear landmarks
 with measured screen pixels and local grid positions in meters. A fourth
