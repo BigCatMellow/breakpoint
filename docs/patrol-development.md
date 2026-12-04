@@ -276,7 +276,12 @@ closed and no Breakpoint Steam update staging directory was present. The
 live source, candidate and rollback hashes matched the reviewed values.
 Replaced only the named live forge via a staged atomic file replacement,
 then verified the installed candidate and both original copies by SHA-256.
-The game has not yet been relaunched or tested with this package.
+The player subsequently reported seeing five Wolves as described during
+the live test. The game was running as `GRB_vulkan` and the installed
+archive still matched the candidate SHA-256. This is the first positive
+gameplay observation. The report did not yet establish repeatability,
+group navigation and reversal, combat, encounter frequency, comparison
+groups or restored baseline behavior.
 
 ## Coordinate display follow-up
 
