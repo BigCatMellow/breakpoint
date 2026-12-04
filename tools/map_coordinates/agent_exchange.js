@@ -1,4 +1,3 @@
-
   // Agent exchange: original code, within the existing sighting closure.
   const exchange=document.createElement('section');
   exchange.innerHTML='<h2>AGENT EXCHANGE</h2><label>Test / task<input id="exTask" maxlength="180" placeholder="e.g. Verify Sentinel patrol size"></label><label>Game build / mod revision<input id="exBuild" maxlength="120" placeholder="Optional"></label><label>Mode<select id="exMode"><option>Unknown</option><option>Story</option><option>Conquest</option></select></label><label>Position confidence<select id="exQuality"><option>Estimated from map</option><option>Matched visible terrain</option><option>Exact map selection</option></select></label><div class="waypoint-tools"><button id="exCopy">Copy agent brief</button><button id="exExport">Export session</button><button id="exImport">Merge session</button><input id="exFile" type="file" accept=".json,application/json" hidden></div><p id="exStatus" role="status"></p>';
@@ -16,6 +15,10 @@
   function agentBrief(){
     const d=exchangeData(),lines=['AUROA agent brief — '+ID,'Units: image-grid; not game meters','Task: '+(d.task||'unspecified'),'Build/mod: '+(d.build||'unknown'),'Mode: '+d.mode,'Position confidence: '+d.position_quality,'Selected: '+(pin?ID+' '+label(pin):'none')];
     if(d.nearby)for(const [name,rows] of Object.entries(d.nearby)){lines.push(name+':');for(const r of rows)lines.push('- '+r.name+' '+(r.source_id||'')+' X='+r.x.toFixed(3)+' Y='+r.y.toFixed(3)+' | '+r.distance_grid.toFixed(3)+' grid units, selected relative to reference '+(r.bearing_deg===null?'at reference':r.bearing_deg+'°')+' | '+r.position_method)}
+    const note=ex('sightingNote').value.trim(),count=ex('sightingCount').value.trim();
+    if(pin&&(note||count))lines.push('Draft observation (not saved): '+ex('sightingType').value+'; count '+(count||'unknown')+'; '+note);
+    const recent=d.sightings.slice().sort((a,b)=>String(b.ts).localeCompare(String(a.ts))).slice(0,5);
+    if(recent.length){lines.push('Most recent saved sightings:');for(const s of recent)lines.push('- '+s.ts+' '+s.type+' count '+(s.count??'unknown')+' X='+s.x.toFixed(3)+' Y='+s.y.toFixed(3)+' '+s.note)}
     lines.push('Saved waypoints: '+d.waypoints.length,'Sightings: '+d.sightings.length,'Use exported session JSON for full observations. Do not infer runtime formation IDs from proximity.');
     return lines.join('\n');
   }
@@ -36,6 +39,8 @@
     if(selected)focusPoint(selected);
     ex('exStatus').textContent='Added '+added.join(' / ')+' waypoints / references / sightings; '+conflicts+' conflicts skipped. Existing route order and mode preserved.';
   }
+  const saveOriginal=ex('saveSighting').onclick;
+  ex('saveSighting').onclick=()=>{const v=ex('sightingCount').value.trim();if(v&&(!Number.isInteger(Number(v))||Number(v)<1||Number(v)>99)){sMsg('Count must be a whole number from 1 to 99, or blank.');return}saveOriginal()};
   ex('exCopy').onclick=()=>copyText(agentBrief(),'Agent brief copied.');
   ex('exExport').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(exchangeData(),null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='auroa-agent-session.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
   ex('exImport').onclick=()=>ex('exFile').click();
