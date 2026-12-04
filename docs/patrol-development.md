@@ -176,6 +176,23 @@ The game may share a single owner slot across multiple encounters. Verify
 the selecting owner and its scope, then validate game-compatible ID allocation
 and container serialization on copies before preparing a deployment package.
 
+### Scratch serialization round trip
+
+The live patch DB's decompressed metadata starts with two bytes followed by
+one 14-byte row per resource. For all 61,462 resources, each row's eight-byte
+identity and four-byte framed size agree with the files stream in order.
+The final two bytes are zero in every observed row. Serialized the isolated
+owner study into private metadata and files sections and re-opened all
+61,464 resources with the pinned reader. Verified exact section consumption,
+every metadata identity and frame size, and byte-for-byte preservation of
+all unrelated existing frames, including headers and names.
+
+The two scratch sections are not a packed container. The block-check fields
+of the sampled compressed live blocks did not match the tested CRC-32 or
+Adler-32 calculations on stored or decoded bytes. Validate the outer writer
+against a known-good packed sample or existing tool before wrapping. Owner
+selection and collision-free, game-compatible ID allocation remain open.
+
 ## Parent outcome and gates
 
 DONE means a selected ambient three-soldier foot patrol produces five functioning
