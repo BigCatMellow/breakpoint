@@ -39,3 +39,22 @@ Verify it at real landmarks, including after pan and zoom, before drawing
 coordinates over the game. The existing Tweaks waypoint and world-position
 strings do not demonstrate an API. A geographic degrees display would
 also require a defined Auroa datum and projection. No overlay is installed.
+
+## Installed landmark candidates
+
+On Windows, run the read-only landmark probe with the installed game
+directory and a separately reviewed knowledgebase checkout. It uses the
+same upstream reader and Oodle DLL as the patrol collector.
+
+```powershell
+python tools/map_coordinates/landmarks.py $game $kb --province N01
+```
+
+On Steam build 25349072 the probe found seven Cape North bivouac portals
+that resolve to finite, rigid fast-travel transforms. The three values
+for each portal are game-space X, Y and Z. Keep raw probe output private.
+The fast-travel arrival point and the icon displayed on the tacmap still
+need to be matched. Thumb Cove also has a separate intel record, so its
+label cannot be treated as the bivouac icon's anchor. Verify landmark
+identity and axis orientation before using these positions as calibration
+controls.
