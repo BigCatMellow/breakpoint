@@ -155,6 +155,27 @@ no archive wrapper or deployment. Replacing either shared formation in the
 live DB would exceed the intended scope. A single verified selecting owner
 and a scoped delivery path remain required.
 
+### Offline registration and owner isolation
+
+The live base and patch DB roots each have a 17-byte prefix and a counted
+array of ten-byte entries. The little-endian count at offset 13 matches
+77,606 base and 77,659 patch entries exactly. The formation and patrol
+configuration IDs each form contiguous runs tagged `01 00`. The root
+contains additional entries beyond the set of records resolved in the
+container, so do not regenerate it from the record list.
+
+An in-memory scope study inserted two registry entries next to their
+originals, cloned the three-slot patrol configuration and connected that
+clone to the five-slot formation study. It replaced only the candidate
+`WPCS_WP_HUNTER_A` reference at payload offset 1943. A full payload comparison
+verified that only its owner and the registry changed among existing records,
+both shared originals were preserved, and the edited reference chain resolved
+to five slots. The two new IDs were scratch placeholders checked against both
+DB layers and the patch registry. This checks the record graph only.
+The game may share a single owner slot across multiple encounters. Verify
+the selecting owner and its scope, then validate game-compatible ID allocation
+and container serialization on copies before preparing a deployment package.
+
 ## Parent outcome and gates
 
 DONE means a selected ambient three-soldier foot patrol produces five functioning
