@@ -13,6 +13,22 @@ needs evidence of per-actor normal-marker visibility and a distinct retag
 event. No marker adapter or in-game test was run. Installation details are
 in the [patrol development notes](patrol-development.md).
 
+The six 25-byte marking-rule variants have identical comparison results in
+base and patch. Relative to `Default`, the named `NoSyncShot` variant differs
+only at payload offset 14 and `AutoMarked` only at offset 15. The combined
+variant differs at both. This makes eligibility and auto-marking stronger
+interpretations than a lifetime control for those bytes.
+
+`DBFloatStatDescriptor_TimeToBecomeMarkedByDrone` has a reference from
+`DBPerk_30_SensorHack`. The 30-second drone-marking stat condition references
+`DBEventFilter_Tag_Drone`, with no non-registry incoming byte match found in
+the patch DB. Neither establishes a display lifetime. The drone, binocular
+and eye billboard variants resolve to distinct scaling references and share
+the human billboard type. No incoming DB reference to
+`HumanBillboardConfig_MarkDrone` resolved outside the registry. Trace its
+consumer outside the DB or establish a supported per-actor renderer and
+retag event before preparing a marker package.
+
 ## Done condition
 
 A drone-tagged enemy's normal marker expires independently; retagging refreshes it.
