@@ -65,7 +65,12 @@ The [broader patrol study](docs/patrol-broadening.md) adds a regular Sentinel fo
 - [ ] Verify navigation, group membership, performance, other mods and rollback.
 - [ ] Investigate variable patrol sizes after the initial prototype passes.
 
-## Tacmap coordinate research
+## Tacmap coordinate readout
+
+**Current priority.** Record repeatable patrol locations from the tacmap.
+The first in-game calibration will use Cape North bivouacs and report
+Auroa grid coordinates in meters. Latitude and longitude in degrees still
+need a defined map projection.
 
 The [coordinate tools](tools/map_coordinates/README.md) include a Windows
 fixed-view overlay prototype and a read-only bivouac anchor probe. The
