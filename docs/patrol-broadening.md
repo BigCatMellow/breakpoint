@@ -64,3 +64,10 @@ groups spawn five and move together through turns and combat. Include
 the five-Wolf route, nearby smaller groups, road crews, encounter
 frequency and restore checks. Rollback for this test means restoring
 the reviewed source above, which already contains the Wolf prototype.
+
+## First gameplay observation
+
+The player encountered two squads of three after installation. The live
+archive still matched the reviewed candidate SHA-256 when checked afterward.
+The encounter locations and formation identities are unknown, so these
+observations do not establish whether the edited formation spawned.
