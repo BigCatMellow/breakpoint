@@ -40,13 +40,24 @@ record comparison found exactly one changed formation. The installed
 Wolf formation records and all existing NPC descriptors were carried
 through unchanged. Independent review reproduced the exact scope and
 verified the rollback hash against the running installation. The
-candidate is awaiting approval for a live test. After restarting Windows,
+candidate passed offline review. After restarting Windows,
 the installed forge still matched the retained rollback hash, and all three
 scratch artifacts matched the hashes above. The saved formation census
 comparison again isolated the Cascade change.
 
-After package review and specific approval, install with the game and
-archive deployment tools idle. Verify that regular Sentinel Cascade
+## Approved solo test
+
+The player approved installing this exact candidate for a solo test. The
+live archive and retained rollback both matched the source SHA-256, and
+the candidate matched the reviewed SHA-256. The installation attempt
+stopped when the managed Windows session was denied permission to create
+a staging copy in the game directory. The live archive still matches the
+source hash and the staging file is absent. The Sentinel test remains
+pending until the game directory is writable from the installation session.
+
+Install with the game and archive deployment tools idle. Stage a copy on
+the same volume, verify its hash, then replace the live archive and verify
+the installed hash. Verify that regular Sentinel Cascade
 groups spawn five and move together through turns and combat. Include
 the five-Wolf route, nearby smaller groups, road crews, encounter
 frequency and restore checks. Rollback for this test means restoring
