@@ -52,8 +52,10 @@ live archive and retained rollback both matched the source SHA-256, and
 the candidate matched the reviewed SHA-256. The installation attempt
 stopped when the managed Windows session was denied permission to create
 a staging copy in the game directory. The live archive still matches the
-source hash and the staging file is absent. The Sentinel test remains
-pending until the game directory is writable from the installation session.
+source hash and the staging file is absent. A retry with approved write access succeeded.
+The staged and installed archives both matched the reviewed candidate
+SHA-256. The retained rollback matched the pre-test hash. Solo gameplay
+verification and live rollback remain pending.
 
 Install with the game and archive deployment tools idle. Stage a copy on
 the same volume, verify its hash, then replace the live archive and verify
