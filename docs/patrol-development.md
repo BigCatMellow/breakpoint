@@ -137,6 +137,24 @@ view, inspect the existing dropdown for a target, hovered actor, AI manager
 or squad root. The configured Tweaks menu key is F11. A player-only set of
 roots would leave the squad-to-configuration link unresolved.
 
+### Offline five-slot formation study
+
+Checked 174 formation payloads with one through six resolved slots. All
+matched a 32-byte fixed contribution, a 33-byte slot stride, a little-endian
+slot count at payload offset 13, and descriptor references at offset 30
+plus the stride. Both regular Wolf formations and an existing five-slot
+Wolf Raid formation had matching framing bytes and slot tags at corresponding
+positions. Constructed two isolated payload studies from the complete
+five-slot template in ignored scratch space. Each kept its regular target
+formation identity and original three descriptor references in order, then
+used the same regular rifleman and breacher descriptors in the two added
+slots. Verified re-read bytes, count and descriptor resolution. Relative
+positions and other opaque slot fields still come from the five-slot
+template and need gameplay validation. These are standalone payloads, with
+no archive wrapper or deployment. Replacing either shared formation in the
+live DB would exceed the intended scope. A single verified selecting owner
+and a scoped delivery path remain required.
+
 ## Parent outcome and gates
 
 DONE means a selected ambient three-soldier foot patrol produces five functioning
