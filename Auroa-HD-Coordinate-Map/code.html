@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html style="--sb-bg: #1b2922;"><!------------------------------------------------------------------------------------------------
+*   HEAD
+-------------------------------------------------------------------------------------------------><head>
+    <title>Ghost Recon Breakpoint - Interactive Map by SwissGameGuides</title>
+
+    <meta charset="utf-8">
+    <meta name="description" content="Interactive Map by SwissGameGuides">
+    <meta name="keywords" content="Interactive Map,SwissGameGuides">
+    <meta name="author" content="Pascal André">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=0, minimum-scale=1.0, maximum-scale=1.0">
+
+    <link rel="shortcut icon" type="image/jpg" href="media/web/favicon.jpg">
+    <link rel="apple-touch-icon" sizes="57x57" href="media/web/apple-touch-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="media/web/apple-touch-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="media/web/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="media/web/apple-touch-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="media/web/apple-touch-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="media/web/apple-touch-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="media/web/apple-touch-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="media/web/apple-touch-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="media/web/apple-touch-icon-180x180.png">
+
+    <link rel="stylesheet" href="source/dependencies/dependencies.css">
+    <link rel="stylesheet" href="source/custom/custom.css">
+
+    <script src="source/config/config.js"></script>
+    <script src="https://swissgameguides.com/source/products/products.js"></script>
+    <script src="source/dependencies/dependencies.js"></script>
+    <script src="source/map/variables.js"></script>
+    <script src="source/map/icons.js"></script>
+    <script src="source/map/markers.js"></script>
+    <script src="source/map/polylines.js"></script>
+    <script src="source/map/polygons.js"></script>
+    <script src="source/custom/custom.js"></script>
+</head>
+
+
+<!------------------------------------------------------------------------------------------------
+*   BODY
+------------------------------------------------------------------------------------------------->
+<body class="">
+
+<div id="main" class="main">
+
+
+    <!------------------------------------------------------------------------------------------------
+    *   MAP
+    ------------------------------------------------------------------------------------------------->
+    <div class="map leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" id="map" tabindex="0" style="outline: none;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(-12px, 251px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer saturation" style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 16; transform: translate3d(-2373px, -1038px, 0px) scale(4);"></div><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 18; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" role="presentation" src="media/tiles/Default/3/3/3.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(727px, 82px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/3/4.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(727px, 338px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/2/3.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(471px, 82px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/4/3.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(983px, 82px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/2/4.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(471px, 338px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/4/4.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(983px, 338px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/3/2.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(727px, -174px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/3/5.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(727px, 594px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/2/2.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(471px, -174px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/4/2.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(983px, -174px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/2/5.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(471px, 594px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/4/5.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(983px, 594px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/1/3.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(215px, 82px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/5/3.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(1239px, 82px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/1/4.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(215px, 338px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/5/4.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(1239px, 338px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/3/1.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(727px, -430px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/1/2.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(215px, -174px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/5/2.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(1239px, -174px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/1/5.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(215px, 594px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/5/5.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(1239px, 594px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/3/6.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(727px, 850px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/2/1.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(471px, -430px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/4/1.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(983px, -430px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/2/6.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(471px, 850px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/4/6.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(983px, 850px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/0/3.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(-41px, 82px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/6/3.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(1495px, 82px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/0/4.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(-41px, 338px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/6/4.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(1495px, 338px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/1/1.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(215px, -430px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/5/1.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(1239px, -430px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/1/6.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(215px, 850px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/5/6.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(1239px, 850px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/0/2.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(-41px, -174px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/6/2.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(1495px, -174px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/0/5.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(-41px, 594px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/6/5.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(1495px, 594px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/0/1.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(-41px, -430px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/6/1.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(1495px, -430px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/0/6.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(-41px, 850px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/6/6.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(1495px, 850px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/7/3.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(1751px, 82px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/7/4.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(1751px, 338px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/7/2.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(1751px, -174px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/7/5.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(1751px, 594px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/7/1.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(1751px, -430px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/7/6.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(1751px, 850px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/2/0.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(471px, -686px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/3/0.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(727px, -686px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/1/0.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(215px, -686px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/4/0.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(983px, -686px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/0/0.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(-41px, -686px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/5/0.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(1239px, -686px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/6/0.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(1495px, -686px, 0px); opacity: 1;"><img alt="" role="presentation" src="media/tiles/Default/3/7/0.jpg" class="leaflet-tile leaflet-tile-loaded" style="width: 257px; height: 257px; transform: translate3d(1751px, -686px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-shadow-pane"></div><div class="leaflet-pane leaflet-overlay-pane"></div><div class="leaflet-pane leaflet-marker-pane"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Diamond Lake" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(772px, 40px, 0px); z-index: 40;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Harris Forest" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(730px, 123px, 0px); z-index: 123;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Precipice Falls" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(765px, 204px, 0px); z-index: 204;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Stinking Slough" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(832px, 171px, 0px); z-index: 171;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Holdwood Mangrove" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(832px, 116px, 0px); z-index: 116;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Broughton Channel" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(865px, 89px, 0px); z-index: 89;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Lake Roundabout" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(857px, 39px, 0px); z-index: 39;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Typhoon Bay" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(809px, -79px, 0px); z-index: -79;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Garden Mangrove" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(854px, -22px, 0px); z-index: -22;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Chalky Inlet" alt="" tabindex="0" org_title="Bivouac: Chalky Inlet" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(897px, -91px, 0px); z-index: -91;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Rocky Hill" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(1125px, -104px, 0px); z-index: -104;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Dusky Forest" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(1068px, -104px, 0px); z-index: -104;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Queens Hill" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(1009px, -160px, 0px); z-index: -160;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Stony Hill" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(1091px, -155px, 0px); z-index: -155;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Scrubby Wood" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(1048px, -201px, 0px); z-index: -201;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Wild Island" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(1080px, -279px, 0px); z-index: -279;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Whiteman Shelf" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(978px, -278px, 0px); z-index: -278;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Lake St. Patrick" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(978px, -188px, 0px); z-index: -188;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Thumb Cove" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(825px, -193px, 0px); z-index: -193;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Perry Forest" alt="" tabindex="0" org_title="Bivouac: Perry Forest" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(855px, -180px, 0px); z-index: -180;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Wall Mountain" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(905px, -196px, 0px); z-index: -196;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Twins Islands" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(758px, -227px, 0px); z-index: -227;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Dead Horse Swamp" alt="" tabindex="0" org_title="Bivouac: Dead Horse Swamp" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(712px, -58px, 0px); z-index: -58;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Shacks Valley" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(611px, -59px, 0px); z-index: -59;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Sunken Clipper Bay" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(615px, -125px, 0px); z-index: -125;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Galleon Cove" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(557px, -145px, 0px); z-index: -145;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Cemetery Forest" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(516px, -80px, 0px); z-index: -80;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Two Lakes Valley" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(438px, -39px, 0px); z-index: -39;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Neils Beach" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(342px, 12px, 0px); z-index: 12;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Long Valley" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(460px, 50px, 0px); z-index: 50;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Lochnagar Falls" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(439px, 109px, 0px); z-index: 109;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Mount Hodgson" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(526px, 129px, 0px); z-index: 129;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Fortune Lake" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(563px, 134px, 0px); z-index: 134;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Erewhon" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(665px, 66px, 0px); z-index: 66;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Adelaide Stream" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(608px, 60px, 0px); z-index: 60;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: White Ridge" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(554px, 11px, 0px); z-index: 11;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Fugitives Valley" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(596px, 28px, 0px); z-index: 28;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Stag Ridge" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(653px, 31px, 0px); z-index: 31;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Carrick Ridge" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(662px, 110px, 0px); z-index: 110;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Saddle Ridge" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(663px, 165px, 0px); z-index: 165;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Sween Mountain" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(618px, 216px, 0px); z-index: 216;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Duart Mountain" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(562px, 272px, 0px); z-index: 272;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Scarba Valley" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(684px, 210px, 0px); z-index: 210;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Fitzroy Cliff" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(796px, 254px, 0px); z-index: 254;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: D'Urville Cliff" alt="" tabindex="0" org_title="Bivouac: D'Urville Cliff" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(793px, 331px, 0px); z-index: 331;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Dark Wood" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(693px, 328px, 0px); z-index: 328;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Diggers Gully" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(715px, 282px, 0px); z-index: 282;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Cloud Falls" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(709px, 256px, 0px); z-index: 256;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Raincliff Falls" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(622px, 303px, 0px); z-index: 303;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Shepherd Wood" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(673px, 268px, 0px); z-index: 268;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Rocky Moor" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(610px, 358px, 0px); z-index: 358;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Royal Bridge" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(505px, 211px, 0px); z-index: 211;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Solitary Peak" alt="" tabindex="0" org_title="Bivouac: Solitary Peak" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(536px, 219px, 0px); z-index: 219;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Sceptre Peak" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(530px, 159px, 0px); z-index: 159;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Fortune Stream" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(546px, 185px, 0px); z-index: 185;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Destiny Peak" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(435px, 256px, 0px); z-index: 256;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Grey Glacier" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(375px, 230px, 0px); z-index: 230;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Ramford Mountain" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(465px, 161px, 0px); z-index: 161;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Auctions Glade" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(358px, 113px, 0px); z-index: 113;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Mizzenmast Peak" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(384px, 170px, 0px); z-index: 170;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Nor'Wester Cliff" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(313px, 167px, 0px); z-index: 167;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Small Valley" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(289px, 207px, 0px); z-index: 207;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Behemoth Passage" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(322px, 279px, 0px); z-index: 279;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Army Pass" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(379px, 306px, 0px); z-index: 306;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Silent Valley" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(479px, 298px, 0px); z-index: 298;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Misty Ridge" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(490px, 323px, 0px); z-index: 323;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Mistake Peak" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(441px, 362px, 0px); z-index: 362;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Owl Forest" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(314px, 334px, 0px); z-index: 334;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Petrel Island" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(226px, 252px, 0px); z-index: 252;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Harbour Island" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(289px, 368px, 0px); z-index: 368;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Leviathan Island" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(216px, 323px, 0px); z-index: 323;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Hunt Beach" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(148px, 449px, 0px); z-index: 449;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Harbor Cove" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(177px, 514px, 0px); z-index: 514;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Lake Browne" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(260px, 457px, 0px); z-index: 457;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Hidden Coomb" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(355px, 438px, 0px); z-index: 438;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Mount Fools" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(401px, 496px, 0px); z-index: 496;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Gold Mountain" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(447px, 475px, 0px); z-index: 475;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: No Man Highland" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(424px, 432px, 0px); z-index: 432;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Hawks Burn Creek" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(496px, 395px, 0px); z-index: 395;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Pancake Range" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(582px, 415px, 0px); z-index: 415;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Pleasant Island" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(500px, 450px, 0px); z-index: 450;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Devil Forest" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(532px, 499px, 0px); z-index: 499;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Wasp Ridge" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(582px, 562px, 0px); z-index: 562;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Lake Tiberias" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(622px, 533px, 0px); z-index: 533;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Lake Elisabeth" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(581px, 472px, 0px); z-index: 472;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Ardmore Ridge" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(672px, 387px, 0px); z-index: 387;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Murmur Delta" alt="" tabindex="0" org_title="Bivouac: Murmur Delta" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(763px, 401px, 0px); z-index: 401;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Gold Digger Pass" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(637px, 438px, 0px); z-index: 438;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Kelso Fields" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(747px, 464px, 0px); z-index: 464;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Dome Mountain" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(710px, 494px, 0px); z-index: 494;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Round Top" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(696px, 564px, 0px); z-index: 564;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Albatross Hill" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(847px, 625px, 0px); z-index: 625;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Bleak Hill" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(626px, 645px, 0px); z-index: 645;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Mount Herbert" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(512px, 593px, 0px); z-index: 593;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Small Lake" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(436px, 544px, 0px); z-index: 544;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Bird Hill" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(448px, 597px, 0px); z-index: 597;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Shelter Island" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(568px, 653px, 0px); z-index: 653;"><img src="media/icons/bivouac.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" title="Bivouac: Seal Passage" alt="" tabindex="0" style="margin-left: -12px; margin-top: -10px; width: 24px; height: 20px; transform: translate3d(437px, 664px, 0px); z-index: 664;"></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(870.5px, 640.5px, 0px) scale(4);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"></div></div></div>
+
+    <div id="controlPanel" class="controlPanel">
+        <ul>
+            <li onclick="zoomIn()" id="zoomIn"><img src="media/glyphicons/zoom-in.png"></li>
+            <li onclick="zoomOut()" id="zoomOut"><img src="media/glyphicons/zoom-out.png"></li>
+            <li onclick="centerHome()"><img src="media/glyphicons/home.png"></li>
+            <li onclick="showFullscreenToggle()" id="fullscreen"><img src="media/glyphicons/fullscreen.png"></li>
+            <li onclick="showSidebarToggle()" id="mobile-menu" class="hidden"><img src="media/glyphicons/menu-hamburger.png"></li>
+        </ul>
+    </div>
+
+    <div id="zoneLabel" class="zoneLabel hidden"></div>
+
+
+    <!------------------------------------------------------------------------------------------------
+    *   SIDEBAR
+    ------------------------------------------------------------------------------------------------->
+    <div class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <img src="media/web/logo.png" onclick="refreshPage()">
+        </div>
+
+        <div class="sidebar-content" id="sidebar-content">
+
+
+            <!------------------------------------------------------------------------------------------------
+            *   SIDEBAR // SHARE
+            ------------------------------------------------------------------------------------------------->
+
+            <div class="share">
+                <img onclick="shareFacebook()" src="media/web/facebook.png">
+                <img onclick="shareTwitter()" src="media/web/twitter.png">
+                <img onclick="shareReddit()" src="media/web/reddit.png">
+                <img onclick="shareWhatsApp()" src="media/web/whats_app.png">
+            </div>
+
+            <!------------------------------------------------------------------------------------------------
+            *   SIDEBAR // NAVIGATION
+            ------------------------------------------------------------------------------------------------->
+
+            <div id="mobile-nav" class="hidden">
+                <h1>Navigation</h1>
+                <div class="home-navigation">
+                    <img onclick="setSidebarElement('Use')" src="media/glyphicons/user.png">
+                    <img onclick="setSidebarElement('Leg')" src="media/glyphicons/list.png">
+                    <img onclick="setSidebarElement('Til')" src="media/glyphicons/layers.png">
+                    <img onclick="setSidebarElement('Che')" src="media/glyphicons/checklist.png">
+                    <img onclick="setSidebarElement('Sea')" src="media/glyphicons/search.png">
+                    <img onclick="setSidebarElement('Opt')" src="media/glyphicons/cog.png">
+                    <img onclick="setSidebarElement('Map')" src="media/glyphicons/map-marker.png">
+                    <img onclick="setSidebarElement('Cre')" src="media/glyphicons/link.png">
+                </div>
+            </div>
+
+
+            <!------------------------------------------------------------------------------------------------
+            *   SIDEBAR // HOME
+            ------------------------------------------------------------------------------------------------->
+            <div id="sbElmHom" class="hidden">
+                <h1>Home</h1>
+            </div>
+
+
+            <!------------------------------------------------------------------------------------------------
+            *   SIDEBAR // MAP LEGEND
+            ------------------------------------------------------------------------------------------------->
+            <div id="sbElmLeg" class="">
+                <div class="legend">
+                    <h1>Map Legend</h1>
+
+                    <div id="mapLegend"><h2 id="block0" onclick="blockToggle(0)" class="unchecked">Missions</h2><table><tbody><tr id="mlLayer0" class="deselected" onclick="markerLayerToggle(0)"><td><img src="media/icons/main_mission.png"></td><td>Main Missions</td><td id="mlProg0" class="incomplete">0</td><td>/</td><td>3</td></tr><tr id="mlLayer1" class="deselected" onclick="markerLayerToggle(1)"><td><img src="media/icons/side_mission.png"></td><td>Side Missions</td><td id="mlProg1" class="incomplete completed">0</td><td>/</td><td>0</td></tr></tbody></table><h2 id="block1" onclick="blockToggle(1)" class="unchecked">Collectibles</h2><table><tbody><tr id="mlLayer2" class="deselected" onclick="markerLayerToggle(2)"><td><img src="media/icons/vip_profile.png"></td><td>VIP Profiles</td><td id="mlProg2" class="incomplete">0</td><td>/</td><td>49</td></tr><tr id="mlLayer3" class="deselected" onclick="markerLayerToggle(3)"><td><img src="media/icons/world_lore.png"></td><td>World Lores</td><td id="mlProg3" class="incomplete">0</td><td>/</td><td>40</td></tr><tr id="mlLayer4" class="deselected" onclick="markerLayerToggle(4)"><td><img src="media/icons/stash.png"></td><td>Stashes</td><td id="mlProg4" class="incomplete">0</td><td>/</td><td>49</td></tr></tbody></table><h2 id="block2" onclick="blockToggle(2)" class="">World</h2><table><tbody><tr id="mlLayer5" class="deselected" onclick="markerLayerToggle(5)"><td><img src="media/icons/location.png"></td><td>Locations</td><td id="mlProg5" class="incomplete">0</td><td>/</td><td>812</td></tr><tr id="mlLayer6" class="selected" onclick="markerLayerToggle(6)"><td><img src="media/icons/bivouac.png"></td><td>Bivouacs</td><td id="mlProg6" class="incomplete">0</td><td>/</td><td>98</td></tr><tr id="mlLayer7" class="deselected" onclick="markerLayerToggle(7)"><td><img src="media/icons/behemoth.png"></td><td>Drones</td><td id="mlProg7" class="incomplete">0</td><td>/</td><td>101</td></tr><tr id="mlLayer8" class="deselected" onclick="markerLayerToggle(8)"><td><img src="media/icons/wolves.png" org_title="" title=""></td><td>Wolves</td><td id="mlProg8" class="incomplete">0</td><td>/</td><td>13</td></tr></tbody></table><h2 id="block3" onclick="blockToggle(3)" class="unchecked">Loot</h2><table><tbody><tr id="mlLayer9" class="deselected" onclick="markerLayerToggle(9)"><td><img src="media/icons/chest.png"></td><td>Chests</td><td id="mlProg9" class="incomplete">0</td><td>/</td><td>1150</td></tr></tbody></table><h2 id="block4" onclick="blockToggle(4)" class="unchecked">Unique Plunders</h2><table><tbody><tr id="mlLayer10" class="deselected" onclick="markerLayerToggle(10)"><td><img src="media/icons/blueprint.png"></td><td>Blueprints</td><td id="mlProg10" class="incomplete">0</td><td>/</td><td>48</td></tr><tr id="mlLayer11" class="deselected" onclick="markerLayerToggle(11)"><td><img src="media/icons/attachment.png"></td><td>Attachments</td><td id="mlProg11" class="incomplete">0</td><td>/</td><td>27</td></tr><tr id="mlLayer12" class="deselected" onclick="markerLayerToggle(12)"><td><img src="media/icons/equipment.png"></td><td>Equipment</td><td id="mlProg12" class="incomplete">0</td><td>/</td><td>25</td></tr><tr id="mlLayer13" class="deselected" onclick="markerLayerToggle(13)"><td><img src="media/icons/skill_point.png"></td><td>Skill Points</td><td id="mlProg13" class="incomplete">0</td><td>/</td><td>47</td></tr><tr id="mlLayer14" class="deselected" onclick="markerLayerToggle(14)"><td><img src="media/icons/skell_credit.png"></td><td>Skell Credits</td><td id="mlProg14" class="incomplete">0</td><td>/</td><td>372</td></tr></tbody></table><h2 id="block5" onclick="blockToggle(5)" class="unchecked">Miscellaneous</h2><table><tbody><tr id="mlLayer15" class="deselected" onclick="markerLayerToggle(15)"><td><img src="media/icons/clue.png"></td><td>Clues</td><td id="mlProg15" class="incomplete">0</td><td>/</td><td>18</td></tr></tbody></table></div>
+
+                    <button onclick="allMarkerLayerTrue()">Show All</button>
+                    <button onclick="allMarkerLayerFalse()">Hide All</button>
+                </div>
+            </div>
+
+
+            <!------------------------------------------------------------------------------------------------
+            *   SIDEBAR // TILE LAYERS
+            ------------------------------------------------------------------------------------------------->
+            <div id="sbElmTil" class="hidden">
+                <h1>Tile Layers</h1>
+
+                <div id="tileLayers" class="tileLayers"><div class="box"><div class="deselected selected" id="tile0" onclick="setTileLayer(0)"><h2>Default</h2><img src="media/layers/0.png"></div></div></div>
+            </div>
+
+
+            <!------------------------------------------------------------------------------------------------
+            *   SIDEBAR // CHECKLIST
+            ------------------------------------------------------------------------------------------------->
+            <div id="sbElmChe" class="hidden">
+                <h1>Checklist</h1>
+
+                <div class="checklist">
+                    <div id="checklistSelection"><select id="checklistMenu" onchange="updateChecklist()"><option disabled="" selected="" value="unselectable">-- select category --</option><optgroup label="Missions"><option value="0">Main Missions</option><option value="1">Side Missions</option></optgroup><optgroup label="Collectibles"><option value="2">VIP Profiles</option><option value="3">World Lores</option><option value="4">Stashes</option></optgroup><optgroup label="World"><option value="5">Locations</option><option value="6">Bivouacs</option><option value="7">Drones</option><option value="8">Wolves</option></optgroup><optgroup label="Loot"><option value="9">Chests</option></optgroup><optgroup label="Unique Plunders"><option value="10">Blueprints</option><option value="11">Attachments</option><option value="12">Equipment</option><option value="13">Skill Points</option><option value="14">Skell Credits</option></optgroup><optgroup label="Miscellaneous"><option value="15">Clues</option></optgroup></select></div>
+
+                    <div id="checklistSummary" class="summary legend"></div>
+
+                    <div id="checklistList" class="list"></div>
+                </div>
+            </div>
+
+
+            <!------------------------------------------------------------------------------------------------
+            *   SIDEBAR // USER
+            ------------------------------------------------------------------------------------------------->
+            <div id="sbElmUse" class="hidden">
+                <div class="user">
+                    <div id="user-login" class="user-login">
+                        <h1>Login</h1>
+
+                        <form id="user-login-form" onsubmit="fb_login(); return false" autocomplete="on">
+                            <p>E-Mail</p>
+                            <input required="" type="email" id="login-email" placeholder="E-Mail" spellcheck="false">
+                            <p>Password</p>
+                            <input required="" type="password" id="login-pw" placeholder="Password" spellcheck="false">
+                            <button onclick="fb_login(); return false">Login</button>
+                            <button onclick="loadUserElement('user-forgot-password'); return false">Forgot Password</button>
+                        </form>
+
+                        <div id="login-feedback">New here? <a onclick="loadUserElement('user-register')">Create an account</a></div>
+                    </div>
+
+                    <div id="user-register" class="user-register hidden">
+                        <h1>Register</h1>
+
+                        <form id="user-register-form" onsubmit="fb_register(); return false" autocomplete="off">
+                            <p>User Name</p>
+                            <input required="" type="text" id="register-username" placeholder="User Name" spellcheck="false">
+                            <p>E-Mail</p>
+                            <input required="" type="email" id="register-email" placeholder="E-Mail" spellcheck="false">
+                            <p>Password</p>
+                            <input required="" type="password" id="register-password" placeholder="Password" spellcheck="false">
+                            <p>Confirm Password</p>
+                            <input required="" type="password" id="register-password-confirm" placeholder="Confirm Password" spellcheck="false">
+                            <div class="termsAndConditions">
+                                <div class="item checkbox">
+                                <span class="title">
+                                    Approve <a onclick="openLinkNewTab('https://swissgameguides.com/documents/terms_and_conditions.pdf')">Terms and Conditions</a>
+                                </span>
+                                <span class="box" onclick="termsAndConditionsToggle()">
+                                    <img id="termsAndConditions" src="media/glyphicons/box_empty.png">
+                                </span>
+                                </div>
+                            </div>
+                            <button onclick="fb_register(); return false">Register</button>
+                            <button onclick="loadUserElement('user-login'); return false">Cancel</button>
+                        </form>
+                    </div>
+
+                    <div id="user-status" class="hidden">
+                        <h1>User Status</h1>
+                        <div id="user-status-text">You are logged out</div>
+                        <button onclick="fb_logout()">Logout</button>
+                        <button onclick="loadUserElement('user-change-password')">Change Password</button>
+                    </div>
+
+                    <div id="user-change-password" class="hidden">
+                        <h1>Change Password</h1>
+
+                        <form id="user-change-password-form" onsubmit="fb_changePassword(); return false" autocomplete="off">
+                            <p>Old Password</p>
+                            <input required="" type="password" id="change-password-old" placeholder="Old Password">
+                            <p>New Password</p>
+                            <input required="" type="password" id="change-password-new" placeholder="New Password">
+                            <p>Confirm New Password</p>
+                            <input required="" type="password" id="change-password-new-confirm" placeholder="Confirm New Password">
+                            <button onclick="fb_changePassword(); return false">Change Password</button>
+                            <button onclick="loadUserElement('user-status'); return false">Cancel</button>
+                        </form>
+                    </div>
+
+                    <div id="user-forgot-password" class="hidden">
+                        <h1>Forgot Password</h1>
+
+                        <form id="user-forgot-password-form" onsubmit="fb_resetPassword(); return false" autocomplete="on">
+                            <p>E-Mail</p>
+                            <input required="" type="email" id="forgot-password-email" placeholder="E-Mail">
+                            <button onclick="fb_resetPassword(); return false">Reset Password</button>
+                            <button onclick="loadUserElement('user-login'); return false">Cancel</button>
+                        </form>
+                    </div>
+
+
+                    <div id="user-benefits">
+                        <h1>Get More Features</h1>
+
+                        <div class="offer" id="benefits-registered">
+                            <h2>Registered Users</h2>
+                            <ul>
+                                <li>See Popup Content</li>
+                                <li>Save Map Settings</li>
+                                <li>No Ads</li>
+                            </ul>
+                            <button class="wide" onclick="loadUserElement('user-register')">Register for FREE</button>
+                        </div>
+
+
+                        <div class="offer" id="benefits-pro">
+                            <h2>PRO Users</h2>
+                            <ul>
+                                <li>Track your personal progress</li>
+                                <li>Right click on marker to hide it</li>
+                                <li>Useful checklist per category</li>
+                                <li>More options to adjust PRO-Features</li>
+                            </ul>
+                            <button class="wide" id="start-stripe-checkout">Purchase PRO for $4.99</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!------------------------------------------------------------------------------------------------
+            *   SIDEBAR // OPTIONS
+            ------------------------------------------------------------------------------------------------->
+            <div id="sbElmOpt" class="option hidden">
+                <h1>Markers</h1>
+
+                <div class="block">
+                    <div class="item checkbox" onclick="showTooltipToggle()">
+                        <span class="title">
+                            Tooltips
+                        </span>
+                        <span class="box">
+                            <img id="showTooltip" src="media/glyphicons/box_checked.png">
+                        </span>
+                    </div>
+                    <div class="item range">
+                        <span class="title">
+                            Icon Size
+                        </span>
+                        <span class="slider">
+                            <input type="range" id="markerIconSize" min="0.5" max="2" step="0.1" value="1" oninput="updateIconSize(this.value)" onchange="fb_iconSize(this.value)">
+                        </span>
+                    </div>
+                    <div class="item range">
+                        <span class="title">
+                            Popup Width
+                        </span>
+                        <span class="slider">
+                            <input type="range" id="markerPopupWidth" min="200" max="1000" step="5" value="580" oninput="updatePopupWidth(this.value)" onchange="fb_popupWidth()">
+                        </span>
+                    </div>
+                    <div class="item range">
+                        <span class="title">
+                            Popup Height
+                        </span>
+                        <span class="slider">
+                            <input type="range" id="markerPopupHeight" min="400" max="1000" step="5" value="685" oninput="updatePopupHeight(this.value)" onchange="fb_popupHeight()">
+                        </span>
+                    </div>
+                </div>
+
+                <h1>Completed Markers</h1>
+
+                <div class="block">
+                    <div class="item checkbox" onclick="showCompletedMapToggle()">
+                        <span class="title">
+                            Hide on Map
+                        </span>
+                        <span class="box">
+                            <img id="showCompletedMap" src="media/glyphicons/box_checked.png">
+                        </span>
+                    </div>
+                    <div class="item checkbox" onclick="showCompletedChecklistToggle()">
+                        <span class="title">
+                            Hide in Checklist
+                        </span>
+                        <span class="box">
+                            <img id="showCompletedChecklist" src="media/glyphicons/box_empty.png">
+                        </span>
+                    </div>
+                    <div class="item range">
+                        <span class="title">
+                            Opacity
+                        </span>
+                        <span class="slider">
+                            <input type="range" id="completedOpacity" min="0" max="1" step="0.01" value="0.2" oninput="updateCompletedMarkerOpacity(this.value)" onchange="fb_completedOpacity()">
+                        </span>
+                    </div>
+                </div>
+
+                <h1>Tile Layers</h1>
+
+                <div class="block">
+                    <div class="item range">
+                        <span class="title">
+                            Opacity
+                        </span>
+                        <span class="slider">
+                            <input type="range" id="tileOpacity" min="0.1" max="1" step="0.01" value="1" oninput="updateOpacity(this.value)" onchange="fb_tileOpacity(this.value)">
+                        </span>
+                    </div>
+                    <div class="item range">
+                        <span class="title">
+                            Saturation
+                        </span>
+                        <span class="slider">
+                            <input type="range" id="tileSaturation" min="0" max="1" step="0.01" value="1" oninput="updateSaturation(this.value)" onchange="fb_tileSaturation(this.value)">
+                        </span>
+                    </div>
+                </div>
+
+                <h1>Ease of Use</h1>
+
+                <div class="block">
+                    <div class="item checkbox" onclick="autoOpenPopupToggle()">
+                        <span class="title">
+                            Open Popup after Fly To
+                        </span>
+                        <span class="box">
+                            <img id="autoOpenPopup" src="media/glyphicons/box_checked.png">
+                        </span>
+                    </div>
+                    <div class="item checkbox" onclick="autoFlyMarkerToggle()">
+                        <span class="title">
+                            Auto Fly To Next Marker
+                        </span>
+                        <span class="box">
+                            <img id="autoFlyMarker" src="media/glyphicons/box_empty.png">
+                        </span>
+                    </div>
+                </div>
+
+                <h1>User Interface</h1>
+
+                <div class="block">
+                    <div class="item checkbox hidden" onclick="showPolylinesHoverToggle()" id="plH_Box">
+                        <span class="title" id="plH_Label">
+                            Polylines [on Hover]
+                        </span>
+                        <span class="box">
+                            <img id="showPolylinesHover" src="media/glyphicons/box_empty.png">
+                        </span>
+                    </div>
+                    <div class="item checkbox hidden" onclick="showPolylinesToggleToggle()" id="plT_Box">
+                        <span class="title" id="plT_Label">
+                            Polylines [on Toggle]
+                        </span>
+                        <span class="box">
+                            <img id="showPolylinesToggle" src="media/glyphicons/box_empty.png">
+                        </span>
+                    </div>
+                    <div class="item checkbox hidden" onclick="showPolygonsHoverToggle()" id="pgH_Box">
+                        <span class="title" id="pgH_Label">
+                            Polygons [on Hover]
+                        </span>
+                        <span class="box">
+                            <img id="showPolygonsHover" src="media/glyphicons/box_empty.png">
+                        </span>
+                    </div>
+                    <div class="item checkbox hidden" onclick="showPolygonsToggleToggle()" id="pgT_Box">
+                        <span class="title" id="pgT_Label">
+                            Polygons [on Toggle]
+                        </span>
+                        <span class="box">
+                            <img id="showPolygonsToggle" src="media/glyphicons/box_empty.png">
+                        </span>
+                    </div>
+                    <div class="item checkbox hidden" onclick="showZoneLabelToggle()" id="szl_Box">
+                        <span class="title">
+                            Zone Label
+                        </span>
+                        <span class="box">
+                            <img id="showZoneLabel" src="media/glyphicons/box_checked.png">
+                        </span>
+                    </div>
+                    <div class="item checkbox hidden" onclick="showControlPanelToggle()">
+                        <span class="title">
+                            Control Panel
+                        </span>
+                        <span class="box">
+                            <img id="showControlPanel" src="media/glyphicons/box_checked.png">
+                        </span>
+                    </div>
+                    <div class="item checkbox hidden">
+                        <span class="title">
+                            Notes
+                        </span>
+                        <span class="box" id="showNotes">
+                            <img src="media/glyphicons/box_checked.png">
+                        </span>
+                    </div>
+                    <div class="item range">
+                        <span class="title">
+                            Button Size
+                        </span>
+                        <span class="slider">
+                            <input type="range" id="sidebarButtonSize" min="0.5" max="1.5" step="0.01" value="1" oninput="updateButtonSize(this.value)" onchange="fb_sidebarButtonSize(this.value)">
+                        </span>
+                    </div>
+                </div>
+
+                <h1 class="hidden">User Data</h1>
+
+                <div class="hidden">
+                    <button onclick="loadOptionElement('settings')">Reset Settings</button>
+                    <button onclick="loadOptionElement('progress')">Reset Progress</button>
+                    <div>
+                        <div id="user-data-confirm-empty" class="hidden"></div>
+
+                        <div id="user-data-confirm-settings" class="confirmation-box hidden">
+                            <img src="media/glyphicons/exclamation-sign.png"><br>
+                            Do you want to reset all above settings?<br>
+                            (Progress not affected)<br>
+                            <button onclick="resetSettings()">Yes</button>
+                            <button onclick="loadOptionElement('empty')">No</button>
+                        </div>
+
+                        <div id="user-data-confirm-progress" class="confirmation-box hidden"></div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!------------------------------------------------------------------------------------------------
+            *   SIDEBAR // NOTES
+            ------------------------------------------------------------------------------------------------->
+            <div id="sbElmNot" class="note hidden">
+                <div id="notes">
+                    <h1>Notes</h1>
+
+                    <div id="note-list" class="list"></div>
+
+                    <div id="addNote">
+                        <button onclick="addNote()">Add Note</button>
+                    </div>
+                    <div id="addNote-cancel" class="hidden">
+                        <button onclick="cancelNote()">Cancel</button>
+                    </div>
+                </div>
+
+                <div id="create-note" class="hidden">
+                    <h1>Create Note</h1>
+
+                    Title
+                    <input id="create-note-title" type="text" placeholder="Title" spellcheck="false">
+
+                    Description
+                    <textarea id="create-note-description" rows="7" placeholder="Description" spellcheck="false"></textarea>
+
+                    Icon
+                    <div id="create-note-icons" class="icons">
+                        <img id="create-note-blue" src="media/icons/note_blue.png" onclick="updateNoteIcons('create', 'blue')" class="selected">
+                        <img id="create-note-red" src="media/icons/note_red.png" onclick="updateNoteIcons('create', 'red')">
+                        <img id="create-note-orange" src="media/icons/note_orange.png" onclick="updateNoteIcons('create', 'orange')">
+                        <img id="create-note-yellow" src="media/icons/note_yellow.png" onclick="updateNoteIcons('create', 'yellow')">
+                        <img id="create-note-green" src="media/icons/note_green.png" onclick="updateNoteIcons('create', 'green')">
+                        <img id="create-note-white" src="media/icons/note_white.png" onclick="updateNoteIcons('create', 'white')">
+                    </div>
+
+                    <button onclick="createNote()">Create</button>
+                    <button onclick="cancelNote()">Cancel</button>
+                </div>
+
+                <div id="edit-note" class="hidden">
+                    <h1>Edit Note</h1>
+
+                    Title
+                    <input id="edit-note-title" type="text" placeholder="Title" spellcheck="false">
+
+                    Description
+                    <textarea id="edit-note-description" rows="7" placeholder="Description" spellcheck="false"></textarea>
+
+                    Icon
+                    <div id="edit-note-icons" class="icons">
+                        <img id="edit-note-blue" src="media/icons/note_blue.png" onclick="updateNoteIcons('edit', 'blue')">
+                        <img id="edit-note-red" src="media/icons/note_red.png" onclick="updateNoteIcons('edit', 'red')">
+                        <img id="edit-note-orange" src="media/icons/note_orange.png" onclick="updateNoteIcons('edit', 'orange')">
+                        <img id="edit-note-yellow" src="media/icons/note_yellow.png" onclick="updateNoteIcons('edit', 'yellow')">
+                        <img id="edit-note-green" src="media/icons/note_green.png" onclick="updateNoteIcons('edit', 'green')">
+                        <img id="edit-note-white" src="media/icons/note_white.png" onclick="updateNoteIcons('edit', 'white')">
+                    </div>
+
+                    <button onclick="updateNote()">Update</button>
+                    <button onclick="cancelNote()">Cancel</button>
+                </div>
+            </div>
+
+
+            <!------------------------------------------------------------------------------------------------
+            *   SIDEBAR // INTERACTIVE MAPS
+            ------------------------------------------------------------------------------------------------->
+            <div id="sbElmMap" class="hidden">
+                <h1>Interactive Maps</h1>
+
+                <form id="interactiveMaps-search" onsubmit="searchMaps(getEl('searchMapsField').value); return false" autocomplete="off">
+                    <input id="searchMapsField" type="text" placeholder="Search for Games, Publishers, Genres, Years..." spellcheck="false">
+                    <button onclick="searchMaps(getEl('searchMapsField').value); return false">Search</button>
+                    <button onclick="searchMaps(''); return false">Cancel</button>
+                </form>
+
+                <div id="interactiveMaps"><div id="map-PRODUCT_2" class="mapsList" onclick="openLinkNewTab(&quot;https://swissgameguides.com/maps/need_for_speed_heat/palm_city/interactive_map.html&quot;)"><span class="title">Need for Speed Heat</span><span class="preview"><img src="https://swissgameguides.com/source/products/images/NFSH.jpg"></span><div id="shop-PRODUCT_2"></div></div><div id="map-PRODUCT_1" class="mapsList" onclick="openLinkNewTab(&quot;https://swissgameguides.com/maps/ghost_recon_breakpoint/auroa/interactive_map.html&quot;)"><span class="title">Ghost Recon Breakpoint</span><span class="preview"><img src="https://swissgameguides.com/source/products/images/GRB.jpg"></span><div id="shop-PRODUCT_1"></div></div></div>
+            </div>
+
+
+            <!------------------------------------------------------------------------------------------------
+            *   SIDEBAR // CREDITS
+            ------------------------------------------------------------------------------------------------->
+            <div id="sbElmCre" class="hidden">
+                <h1>Updates</h1>
+
+                <div id="updateHistory"><details class="update"><summary><span class="version">Version 0.15</span><span class="date">30 Nov, 2019</span></summary><p>Content Update</p><ul><li>All markers/categories for: </li><ul><li>Liberty</li><li>Added missing chests</li></ul></ul></details><details class="update"><summary><span class="version">Version 0.14</span><span class="date">16 Nov, 2019</span></summary><p>Content Update</p><ul><li>All markers/categories for: </li><ul><li>Egg Island</li><li>Added missing chests</li></ul></ul></details><details class="update"><summary><span class="version">Version 0.13</span><span class="date">16 Nov, 2019</span></summary><p>Content Update</p><ul><li>All markers/categories for: </li><ul><li>New Stirling</li></ul></ul></details><details class="update"><summary><span class="version">Version 0.12</span><span class="date">3 Nov, 2019</span></summary><p>Content Update</p><ul><li>All markers/categories for: </li><ul><li>Restricted Area 01</li></ul></ul></details><details class="update"><summary><span class="version">Version 0.11</span><span class="date">27 Oct, 2019</span></summary><p>Content Update</p><ul><li>All markers/categories for: </li><ul><li>Channels</li></ul></ul></details><details class="update"><summary><span class="version">Version 0.10</span><span class="date">26 Oct, 2019</span></summary><p>Content Update</p><ul><li>All markers/categories for: </li><ul><li>Good Hope Mountain</li></ul></ul></details><details class="update"><summary><span class="version">Version 0.9</span><span class="date">20 Oct, 2019</span></summary><p>Content Update</p><ul><li>All markers/categories for: </li><ul><li>Whalers Bay</li></ul></ul></details><details class="update"><summary><span class="version">Version 0.8</span><span class="date">19 Oct, 2019</span></summary><p>Content Update</p><ul><li>All markers/categories for: </li><ul><li>Silent Mountain</li></ul></ul></details><details class="update"><summary><span class="version">Version 0.7</span><span class="date">18 Oct, 2019</span></summary><p>Content Update</p><ul><li>All markers/categories for: </li><ul><li>Lake Country</li></ul></ul></details><details class="update"><summary><span class="version">Version 0.6</span><span class="date">14 Oct, 2019</span></summary><p>Content Update</p><ul><li>All markers/categories for: </li><ul><li>New Argyll</li><li>Infinity</li></ul></ul></details><details class="update"><summary><span class="version">Version 0.5</span><span class="date">13 Oct, 2019</span></summary><p>Content Update</p><ul><li>All markers/categories for: </li><ul><li>Mount Hodgson</li></ul></ul></details><details class="update"><summary><span class="version">Version 0.4</span><span class="date">12 Oct, 2019</span></summary><p>Content Update</p><ul><li>All markers/categories for: </li><ul><li>Wild Coast</li></ul></ul></details><details class="update"><summary><span class="version">Version 0.3</span><span class="date">10 Oct, 2019</span></summary><p>Content Update</p><ul><li>All markers/categories for: </li><ul><li>Smuggler Coves</li></ul></ul></details><details class="update"><summary><span class="version">Version 0.2</span><span class="date">7 Oct, 2019</span></summary><p>Content Update</p><ul><li>All markers/categories for: </li><ul><li>Driftwood Islets</li><li>Cape North</li></ul></ul></details><details class="update"><summary><span class="version">Version 0.1</span><span class="date">5 Oct, 2019</span></summary><p>Release Version</p><ul><li>Basic Map Setup (Tiles, Legend, Icons etc.)</li><li>All markers/categories for: Fen Bog, Sinking Country</li></ul><p>Software: v 1.0</p></details></div>
+
+                <h1>Credits</h1>
+
+                <div class="credits">
+                    <p>
+                        The resources used for the interactive map (including game logo, map, icons etc.) are the property of their respective owners.
+
+<!--                        <br><br>The interactive map uses the open-source Javascript library <a href="https://leafletjs.com/">Leaflet</a>. Used plugins:-->
+<!--                        <br>- <a href="https://github.com/TolonUK/Leaflet.EdgeBuffer">Leaflet.EdgeBuffer</a>,-->
+<!--                        <br>- <a href="https://fontawesome.com/">Font Awesome</a>.-->
+
+                        <br><br>For any inquiries regarding questions about the map, suggestions for new features, submitting missing or incorrect map data etc.,
+                        you can contact me via the following email address: <a href="mailto:info@swissgameguides.com">info@swissgameguides.com</a>
+                    </p>
+                </div>
+            </div>
+
+
+            <!------------------------------------------------------------------------------------------------
+            *   SIDEBAR // SEARCH
+            ------------------------------------------------------------------------------------------------->
+            <div id="sbElmSea" class="hidden">
+                <h1>Search</h1>
+
+                <form id="markersSearch" onsubmit="searchMarkers(getEl('searchMarkerField').value); return false" autocomplete="off">
+                    <input id="searchMarkerField" type="text" placeholder="Search Term" spellcheck="false">
+                    <button onclick="searchMarkers(getEl('searchMarkerField').value); return false">Search</button>
+                    <button onclick="cancelSearchMarkers(); return false">Cancel</button>
+                </form>
+
+                <div id="searchMarkerResults" class="searchMarkers"></div>
+            </div>
+
+
+            <!------------------------------------------------------------------------------------------------
+            *   SIDEBAR // DEVELOPER
+            ------------------------------------------------------------------------------------------------->
+            <div id="sbElmDev" class="hidden developer">
+                <h1>Developer</h1>
+
+                <div class="block">
+                    <div class="item checkbox" onclick="devMarkerToggle()">
+                        <span class="label">
+                            Draggable Marker
+                        </span>
+                        <span class="box">
+                            <img id="devMarker" src="media/glyphicons/box_empty.png">
+                        </span>
+                    </div>
+                </div>
+
+                <hr>
+
+                <h2>
+                    Polyline
+                    <button id="polylineDraw" onclick="startDrawing('polyline')">Draw</button>
+                    <button id="polylineEnd" class="hidden" onclick="endDrawing('polyline')">End</button>
+                </h2>
+                <input id="plCoord" type="text" placeholder="Polyline Coordinates" spellcheck="false">
+
+                <hr>
+
+                <h2>
+                    Polygon
+                    <button id="polygonDraw" onclick="startDrawing('polygon')">Draw</button>
+                    <button id="polygonEnd" class="hidden" onclick="endDrawing('polygon')">End</button>
+                </h2>
+                <input id="pgCoord" type="text" placeholder="Polygon Coordinates" spellcheck="false">
+            </div>
+
+            <div class="safeBox"></div>
+        </div>
+
+
+        <!------------------------------------------------------------------------------------------------
+        *   SIDEBAR // BUTTONS
+        ------------------------------------------------------------------------------------------------->
+        <div class="buttons" id="sbBtn">
+            <ul>
+                <li class="deselected" onclick="showSidebarToggle()" id="toggleSidebar"><img src="media/glyphicons/triangle-left.png"></li>
+                <li id="sbBtnHom" class="deselected hidden" onclick="setSidebarElement('Hom')"><img src="media/glyphicons/home.png"></li>
+                <li id="sbBtnUse" class="deselected" onclick="setSidebarElement('Use')"><img src="media/glyphicons/user_offline.png" id="user-logo"></li>
+                <li id="sbBtnLeg" class="deselected selected" onclick="setSidebarElement('Leg')"><img src="media/glyphicons/list.png" org_title="" title=""></li>
+                <li id="sbBtnTil" class="deselected" onclick="setSidebarElement('Til')"><img src="media/glyphicons/layers.png" org_title="" title=""></li>
+                <li id="sbBtnChe" class="deselected" onclick="setSidebarElement('Che')"><img src="media/glyphicons/checklist.png" org_title="" title=""></li>
+                <li id="sbBtnSea" class="deselected" onclick="setSidebarElement('Sea')"><img src="media/glyphicons/search.png" org_title="" title=""></li>
+                <li id="sbBtnOpt" class="deselected" onclick="setSidebarElement('Opt')"><img src="media/glyphicons/cog.png" org_title="" title=""></li>
+                <li id="sbBtnNot" class="deselected hidden" onclick="setSidebarElement('Not')"><img src="media/glyphicons/pencil.png"></li>
+                <li id="sbBtnMap" class="deselected" onclick="setSidebarElement('Map')"><img src="media/glyphicons/map-marker.png" org_title="" title=""></li>
+                <li id="sbBtnCre" class="deselected" onclick="setSidebarElement('Cre')"><img src="media/glyphicons/link.png"></li>
+                <li id="sbBtnDev" class="deselected hidden" onclick="setSidebarElement('Dev')"><img src="media/glyphicons/console.png"></li>
+            </ul>
+        </div>
+    </div>
+</div>
+<script>
+    launch();
+</script>
+
+<div id="lightboxOverlay" class="lightboxOverlay" style="display: none;"></div><div id="lightbox" class="lightbox" style="display: none;"><div class="lb-outerContainer"><div class="lb-container"><img class="lb-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" alt=""><div class="lb-nav"><a class="lb-prev" aria-label="Previous image" href=""></a><a class="lb-next" aria-label="Next image" href=""></a></div><div class="lb-loader"><a class="lb-cancel"></a></div></div></div><div class="lb-dataContainer"><div class="lb-data"><div class="lb-details"><span class="lb-caption"></span><span class="lb-number"></span></div><div class="lb-closeContainer"><a class="lb-close"></a></div></div></div></div><iframe frameborder="0" allowtransparency="true" src="https://checkout.stripe.com/v3/0kKGyE0gdh2c0ou2fBLBBQ.html?distinct_id=80608e6c-0d48-7e49-be19-eab6cfdfda55" name="stripe_checkout_app" class="stripe_checkout_app" style="z-index: 2147483647; display: none; background: rgba(0, 0, 0, 0.004); border: 0px transparent; overflow: hidden auto; visibility: visible; margin: 0px; padding: 0px; -webkit-tap-highlight-color: transparent; position: fixed; left: 0px; top: 0px; width: 100%; height: 100%;"></iframe></body></html>
