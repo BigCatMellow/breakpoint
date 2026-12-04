@@ -271,6 +271,13 @@ movement, reversal, combat and despawn, the two comparison encounters,
 normal encounter frequency and other mods. Restore the exact rollback
 archive and verify its hash and baseline behavior. No live test has run.
 
+The user then approved installing this package. Breakpoint and ATK were
+closed and no Breakpoint Steam update staging directory was present. The
+live source, candidate and rollback hashes matched the reviewed values.
+Replaced only the named live forge via a staged atomic file replacement,
+then verified the installed candidate and both original copies by SHA-256.
+The game has not yet been relaunched or tested with this package.
+
 ## Parent outcome and gates
 
 DONE means a selected ambient three-soldier foot patrol produces five functioning
