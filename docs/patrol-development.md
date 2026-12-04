@@ -117,6 +117,17 @@ for repeatable gameplay checks. The annotation establishes a location for
 testing, while the selecting settings owner remains unresolved. No patch
 was prepared.
 
+Read-only follow-up decoded the shared `TGT_WorldMap` entry in both
+Bootstrap layers and 2,979 base plus 45 patch DarkWood cell/grid entries.
+Neither decompressed section of the selected entries contained exact
+little-endian ClassID matches for the two Wolf settings, the two candidate
+patrol configurations or `DBWildPatrolConfigSettings`. This rules out those
+literal IDs only in the scanned entries. Indirect selectors and other world
+containers remain possible. The installed Tweaks log shows an on-demand
+read-only object walker is available, with no evidence that it can tie a
+live squad to its source configuration. Establish that capability or decode
+the indirect world selector before choosing a scope-preserving edit.
+
 ## Parent outcome and gates
 
 DONE means a selected ambient three-soldier foot patrol produces five functioning
