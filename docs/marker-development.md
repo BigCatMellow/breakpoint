@@ -69,6 +69,21 @@ The tool reports names, identifiers, sizes and supported dependency edges.
 Keep the resulting report private. It only reads the two UI forges and
 does not map or modify game-process memory.
 
+A reverse scan across 4,975 Phoenix resources in both UI layers found
+118 trailer references to this timer and 443 to the tweener, including
+tacmap, tooltips, crosshair and unrelated HUD assets. Counts include any
+base/patch copies and are dependency byte matches, not runtime instances.
+This rules out treating either shared object as the enemy marker's lifetime
+setting. The normal NPC marker widget lists detection state and archetype
+alongside the tweener. The enemy feedback object separately links to a
+sync-shot info object and a feedback controller. That controller lists
+`UpdateInfo`, display type, distance, out-of-view and accessibility
+dependencies. The tacmap has a separate feedback game context and
+container. The runtime provider behind `UpdateInfo` and the drone
+tag/retag event are still unverified. A read-only ASCII name check of the
+installed Vulkan executable exposed no matching acquisition or marker
+binding symbols.
+
 ## Done condition
 
 A drone-tagged enemy's normal marker expires independently; retagging refreshes it.
