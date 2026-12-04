@@ -125,7 +125,8 @@ class PatrolTests(unittest.TestCase):
                     forge_lookup=lambda *_: [(1, 'DB', b'x')],
                     read_container_bytes=lambda *_: (None, b'x'),
                     walk=lambda _: ([record(1, 'Patrol')], 1))
-            with patch('collect.subprocess.check_output', side_effect=['revision', '']), patch(
+            with patch('collect.platform.system', return_value='TestOS'), patch(
+                    'collect.subprocess.check_output', side_effect=['revision', '']), patch(
                     'collect.importlib.import_module', side_effect=[fi, di]):
                 result = collect(game, kb, index_all_forges=True)
             self.assertEqual(result['database']['effective_count'], 1)

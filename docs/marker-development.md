@@ -84,6 +84,14 @@ tag/retag event are still unverified. A read-only ASCII name check of the
 installed Vulkan executable exposed no matching acquisition or marker
 binding symbols.
 
+The next pass resolved `UpdateInfo` as a Phoenix game object with no
+outgoing archive dependency matches. Both the enemy HUD and the tacmap
+feedback icon use the same generic feedback controller. The separate
+sync-shot info object links tag ID, state and type. The generic controller
+and its `UpdateInfo` object therefore remain insufficient to identify a
+normal-marker-only or drone-retag binding. A live per-actor event and
+visibility source are still required before any timed-marker install.
+
 ## Done condition
 
 A drone-tagged enemy's normal marker expires independently; retagging refreshes it.

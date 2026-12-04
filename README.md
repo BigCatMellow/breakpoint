@@ -25,7 +25,7 @@ Target: solo PvE. No competitive multiplayer functionality or anti-cheat circumv
 
 ## Development status
 
-**Development — standalone C++17 timer core and discovery probes implemented; game integration blocked on local evidence.** No marker lifetime parameter, runtime interface, or compatible game build has been confirmed through direct inspection. See [investigation 01 and read-only probe instructions](docs/marker-investigation-01.md). See the [timer core and adapter contract](src/markers/README.md) and [current development state](docs/marker-development.md). The core passes 54 offline checks; nine Python marker-probe tests also pass offline; no in-game verification or independent review of marker integration yet. See [marker investigation 04](docs/marker-investigation-04.md) for newer runtime precedents and unresolved interfaces.
+**Development — standalone C++17 timer core and read-only probes.** Inspection of Steam build `25349072` identified the enemy-marker HUD graph, its shared timer and its separate sync-shot dependencies. The per-actor visibility control and drone retag event remain unresolved. The timer core passed 54 offline checks. No timed-marker package has been installed. See the [timer core and adapter contract](src/markers/README.md) and [current marker findings](docs/marker-development.md).
 
 ## Research leads
 
@@ -55,13 +55,19 @@ The reported disappearance of cloaked enemy markers does not establish that the 
 
 **Goal:** Increase the size of selected roaming enemy foot patrols from three to five soldiers as a first prototype, with variable groups of 5–8 as a later target. Retain smaller encounters and vanilla individual enemy attributes.
 
-**Status:** Read-only evidence collector implemented; prototype blocked on target installation evidence. No validated foot-patrol count or playable implementation. See [development state and roadmap](docs/patrol-development.md) and [collector instructions](tools/patrol_probe/README.md). See [patrol investigation 01](docs/patrol-investigation-01.md) for upstream record candidates, mod precedents, technical routes, evidence requirements and acceptance tests.
+**Status:** The reviewed solo-Story prototype was installed after approval. It expands two shared regular Wolf formations. The player observed five Wolves spawn and patrol normally near Thumb Cove. Repeatability, encounter frequency, comparison groups and live rollback still need verification. See the [development notes](docs/patrol-development.md) and [collector instructions](tools/patrol_probe/README.md).
 
 - [x] Research delivery routes, world-level leads and runtime-interface limits; see [patrol investigation 02](docs/patrol-investigation-02.md).
 - [ ] Identify active ambient foot-patrol group records on the installed build.
 - [ ] Demonstrate a reversible 3-to-5 change in solo PvE.
 - [ ] Verify navigation, group membership, performance, other mods and rollback.
 - [ ] Investigate variable patrol sizes after the initial prototype passes.
+
+## Tacmap coordinate research
+
+The [coordinate tools](tools/map_coordinates/README.md) include fixed-view
+calibration and a read-only bivouac anchor probe. A live tacmap overlay has
+not been integrated.
 
 ## Repository conventions
 
