@@ -57,7 +57,7 @@ The reported disappearance of cloaked enemy markers does not establish that the 
 
 **Status:** The reviewed solo-Story prototype was installed after approval. It expands two shared regular Wolf formations. The player observed five Wolves spawn and patrol normally near Thumb Cove. Repeatability, encounter frequency, comparison groups and live rollback still need verification. See the [development notes](docs/patrol-development.md) and [collector instructions](tools/patrol_probe/README.md).
 
-The [broader patrol study](docs/patrol-broadening.md) adds a regular Sentinel formation on a verified scratch copy while retaining the installed Wolf changes.
+The [broader patrol study](docs/patrol-broadening.md) records installation of the reviewed Sentinel expansion retaining the Wolf changes. Two three-person squads were observed afterward; their formation identities and locations are unknown. This does not establish whether the edited Sentinel formation was selected. Gameplay acceptance and live rollback remain pending.
 
 - [x] Research delivery routes, world-level leads and runtime-interface limits; see [patrol investigation 02](docs/patrol-investigation-02.md).
 - [ ] Identify active ambient foot-patrol group records on the installed build.
@@ -82,6 +82,10 @@ calibration and a live check.
 Keep research findings, reproducible evidence, original source code, tests, and installation documentation here as they become available. Clearly distinguish observed behavior from hypotheses. Record game/tool versions for tests and do not label a mod working until it has been tested in-game.
 
 Do not commit game binaries, extracted proprietary assets, third-party mod packages, credentials, or personal machine paths. Link to upstream sources and honor their licenses and permissions. No local installation changes are authorized merely by creating this repository.
+
+## Game-systems knowledgebase
+
+The [technical knowledgebase](knowledgebase/README.md) maps the engine data, encounter selection, actor presets, HUD relationships and research agenda. It separates static evidence, player observations and unresolved runtime behavior; the development logs remain the source of truth for mod progress.
 
 ## Development references
 
