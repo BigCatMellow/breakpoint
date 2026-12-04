@@ -198,6 +198,37 @@ every block checksum and boundary. The edited container re-opened as
 Game-compatible ID allocation and evidence of selecting-owner scope
 remain prerequisites for a reviewable live package.
 
+### Compressed scratch forge and rollback
+
+Confirmed that the metadata prefix is the resource count and corrected the
+earlier scratch writer to emit 61,464. The pinned upstream Mermaid
+SuperFast encoder with the installed Oodle DLL reproduced the live 13,908,044
+byte DB container byte for byte. It then encoded and re-opened the edited
+container, including its updated metadata count and 61,464 unique resource
+IDs. The candidate IDs use the upstream proposed bit-46 tag on plain IDs.
+Neither ID appeared in a census of 413,562 forge entries and 3,921,955
+resource metadata rows across all 27 installed forges. The 54 entries without
+readable resource metadata were forge sidecars (IDs 16 or 145). Collision
+checks establish on-disk uniqueness, while runtime acceptance is untested.
+
+Built a scratch copy of `DataPC_patch_01.forge` by preserving the live archive
+and changing the target index row to point to the appended compressed
+container. Re-opened all 2,409 index entries and confirmed only the DB index
+row changed. Compared the entire original-length range outside that row
+byte for byte, extracted the compressed DB back through the forge index,
+and verified scratch rollback by restoring the row and truncating the
+append. The reverted copy's full SHA-256 matches the current live source.
+The archive and all scratch payloads stay private. No loader or game tested
+the append-based scratch forge.
+
+The two baseline Wolf settings resolve from the shared
+`DBWildPatrolConfigSettings` record and have no other direct DB owners
+outside registry metadata. The proposed A-slot edit can therefore still
+affect multiple encounters selected by that global settings record. A
+runtime diagnostic tying the marked patrol to a route-specific owner or
+equivalent scope control is the remaining dependency. The scratch forge
+exists for file-format verification and is not approved for deployment.
+
 ## Parent outcome and gates
 
 DONE means a selected ambient three-soldier foot patrol produces five functioning
