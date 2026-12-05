@@ -492,3 +492,15 @@ or the 35 wrapper IDs whose offset-101 handles resolve to those paths.
 This leaves other path representations and indirect references open,
 while ruling out direct use of the catalogued fixed-path format in
 the surveyed event containers. No game files changed.
+
+### Region layout section counts
+
+In all 22 patched world-map records of type `0x17fb5aa8`, the
+little-endian U32 at byte 17 matches the number of section signatures
+`f8000000001fd9ce19`. The counts include 31 for WorldProvinces,
+12 for Traffic, and one each for InsideCamps and the two RoadEvents
+layouts. The same framing is present for weather, reverb, and biomes.
+These are counts of region layout sections. A count of one in the
+mainland road-event layout gives no evidence of one patrol or one
+checkpoint. The contents of that region section remain undecoded.
+No game files changed.
