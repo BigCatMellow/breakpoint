@@ -676,3 +676,19 @@ placement entities at offsets 279, 497, and 715. These handles
 are therefore placement links and do not resolve to route records.
 The W161 cell itself has no object with this component signature.
 No game files changed.
+
+### W161 population markers and patched cell census
+
+The W161 cell has two parking entities that reference the shared
+ground vehicle spawn descriptor list. Its four `ACT_W16-11_`
+entities have empty component arrays and no resolved gameplay DB
+handles. The camp's location entity resolves to the generic small
+world location setting. None of these records exposes an infantry
+route-to-activation binding.
+
+A name-filtered survey of all 607 patched Maunga Nui cell containers
+found two matching record families: 27 searchlight route entities
+and 22 mission ambush spawner groups with the component identified
+at Ruined Farm. This result only covers the names in the filter.
+The broader comparison against the base terrain archive is still
+running. No game files changed.
