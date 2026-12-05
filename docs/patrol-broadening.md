@@ -78,3 +78,19 @@ The in-game coordinate overlay is paused. Record each foot patrol in Auroa
 Agent Toolkit on map `AUROA-HD-99cd5b07be5c`. Save the observed squad size,
 Toolkit X/Y, direction of travel, and faction if identified. Keep the two
 three-soldier observations separate until their positions can be identified.
+
+### Cape North sightings
+
+Player-reported encounter locations on Toolkit map
+`AUROA-HD-99cd5b07be5c`.
+
+| Observed group | X | Y |
+| --- | ---: | ---: |
+| 5 Patrol Wolves | 445.129 | 250.589 |
+| 2 Wolves + Andras | 444.907 | 250.755 |
+| 3 Riflemen + Commander | 444.022 | 249.412 |
+
+The Toolkit places the five-Wolf and rifleman-plus-commander sightings
+nearest to Skell Technology Location `LO_141` in Cape North. These are
+observed positions. Spawn origins, game record identities, and whether
+any group uses the modified Sentinel Cascade formation remain unverified.
