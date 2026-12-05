@@ -299,3 +299,21 @@ enemy tweener share the same five bytes immediately before the GUID.
 Independent evidence of the local binding targets and event dispatch is
 still needed. No resource edit, scratch forge, or live deployment was
 performed.
+
+### Enemy HUD local instance references
+
+The two tweener resource references have distinct 16-byte local
+identifiers 27 bytes later, at body offsets 4283 and 4626. Those
+identifiers recur at offsets 9118 and 9160 in a 42-byte-stride table.
+Adjacent records likewise point back to the local instances for
+`FeedbackPreMark`, `MarkerDetectionNpc`, `FeedbackIconDistance`, and
+other widget children. This is evidence of a local instance table,
+independent of the outer dependency catalog. No sync-shot instance
+was identified among the twelve entries examined.
+
+The corresponding tweener instance records contain floats 0.0 and
+10.0 at the same relative offset (+56 from the resource GUID).
+No field name, unit, trigger, or presentation target was established
+for the scalar. Resolve the local property identifiers and event
+connections before treating it as a fade or lifetime value. The
+inspection was read-only.
