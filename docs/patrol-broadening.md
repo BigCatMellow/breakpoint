@@ -174,6 +174,8 @@ expansions. The prior archive matches the live game and is the rollback.
 - Rollback SHA-256 `4580a45c658978da50e6efaed5ee593cd2c422da0aa2839d04f73ac77a4aab94`
 - Candidate SHA-256 `1c83e2d31be0db0151f18c727cb068e92f481d375bac5177f9c560502bb505bb`
 
-This is an offline-verified package awaiting live-test approval.
-Verify that added Wolves move with their existing drone in solo play.
-The recorded Cape North Wolves-plus-Andras sighting is a test lead.
+The player approved the package and it was installed with the game and
+Vortex closed. The staged and installed archive matched the candidate
+hash, and the rollback and original UI archives matched their expected
+hashes. Gameplay verification remains open. At the recorded Cape North
+Wolves-plus-Andras sighting, look for four Wolves moving with one Andras.
