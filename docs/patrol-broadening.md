@@ -327,3 +327,16 @@ event, its spawn descriptor, or the matching event-group ID. Keep the
 world-wide region layouts intact while tracing the event-specific
 selector. A filtered exact CRC32 name check in both executables also
 found no label for the unidentified inline component types.
+
+### Camp Tiger locality
+
+The patched world map links `GQ150_Camp_Tiger_Respawn` to a concrete
+transform entity at approximately game-space (1553.54, 3876.53, 74.87).
+A full Darkwood cell scan found a Camp Tiger decal entity in
+`Cell48027_DataBlock`. The cell and eight candidate neighbors had
+no named patrol, guard, or route resources. A literal scan of 2,979
+base and 45 patch cell/grid containers found no match for the Camp
+Tiger location ID or the specific Bodark road-control event,
+descriptor, and group IDs. The respawn transform and decal are
+geographic evidence only. No guard roster, ambient route, or second
+spawn activation was found in those containers.
