@@ -356,3 +356,17 @@ the surveyed patched world map, Bodark Road Control group, Faction
 Fight groups, or Camp Tiger quest container. No site-specific guard
 roster or ambient second-patrol activation was found in this pass.
 No game files changed.
+
+### Bootstrap spawn manager
+
+Both Game Bootstrap Settings containers decode 55,020 resources.
+The patched Universe object directly references `GR_mSpawnerManager`
+and `SpawningDebug`. The manager has a 13-byte identity-only
+payload and the debug record has a 17-byte payload. Neither exposes
+a serialized patrol route or a local spawn entry. The similarly
+named `TST_Spawner_Debug` is referenced by the test registry.
+No literal reference to the wild-patrol root, camp budget or
+event performance preset occurs in the surveyed bootstrap
+resources. The manager registration identifies a runtime boundary,
+but the data does not expose a callable spawn-and-route interface.
+No game files were changed.
