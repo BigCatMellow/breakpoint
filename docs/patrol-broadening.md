@@ -481,3 +481,14 @@ gameplay database examples. This confirms that terrain cells can own
 path records, and that the surveyed paths are associated with a different
 game mode. No solo checkpoint route of this type was found in the scan.
 No game files changed.
+
+### Event group waypoint reference survey
+
+Searched the decompressed contents of 637 base and 72 patch
+`EVTGRP_` containers, including the Bodark Road Control and Faction
+Fight groups. None contains the little-endian tag for fixed path type
+`0x0929fb05`. None contains any of the 35 patched gameplay DB path IDs
+or the 35 wrapper IDs whose offset-101 handles resolve to those paths.
+This leaves other path representations and indirect references open,
+while ruling out direct use of the catalogued fixed-path format in
+the surveyed event containers. No game files changed.
