@@ -370,3 +370,20 @@ event performance preset occurs in the surveyed bootstrap
 resources. The manager registration identifies a runtime boundary,
 but the data does not expose a callable spawn-and-route interface.
 No game files were changed.
+
+### Wild patrol options versus activation
+
+All 50 patrol settings with tagged formation-option handles have an
+array count 18 bytes before the first handle. The count exactly
+matches the number of handles found; consecutive entries use a
+30-byte stride in the checked Sentinel, Wolf, and Bodark settings.
+The lists have between one and 13 options. This validates the option
+list framing but does not establish a concurrent group count.
+
+The settings separately refer to provinces and zone-event records.
+Sinking Country is referenced from nine settings, including several
+Bodark and Outcast variants; onboarding is referenced from 38.
+No Camp Tiger or checkpoint-specific zone-event record was identified
+among the 13 named zone-event records. Changing these shared lists
+would not establish a second patrol on its own route at one site.
+No package or game file was changed.
