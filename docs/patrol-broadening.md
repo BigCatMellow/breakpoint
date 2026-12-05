@@ -646,3 +646,21 @@ This tests the files stream and cell registration only. It leaves
 container metadata, compression, forge packaging, and the local
 spawn binding unverified. The scratch stream was held in memory.
 No game files changed.
+
+### Ruined Farm infantry spawner records
+
+Cell 22623 contains two 940-byte EntityGroups named for the
+Y1L2MM30 Outcast and Sentinel NPC ambush spawners. They are at
+indexes 138 and 139 of the same 145-entry active prefix that
+contains the two PMC route registrations. Both have component
+type `0x210ad56d` at offset 91. The stock reader reaches that
+unsupported type. The Sentinel group contains three embedded
+Entity records whose transforms are tightly clustered at
+approximately (−4224, −5029, 114).
+
+Neither group has a direct literal handle to either PMC route
+wrapper, and neither resolves a direct handle into the surveyed
+gameplay DB. The same-cell records are a concrete infantry spawn
+structure to compare with the route wrappers. Their quest naming
+and absent direct route links leave ambient activation and movement
+unverified. No game files changed.
