@@ -189,3 +189,29 @@ binary expiry callers retain their original behavior. The Python probes
 passed all 11 tests. The new C++ fade scenario awaits a C++17 compiler.
 A live implementation still needs a verified drone tag/retag event and a
 normal-enemy-marker alpha control that preserves sync-shot and recon rewards.
+
+## Spotting and native highlight comparison
+
+The installed gameplay database contains a 119-byte
+`XCurve_PlayerGameplayModifier_SpottingTimeLimits` record. It is identical
+in base and patch and appears in `DBPlayer` at payload offset 6494.
+The same player record references `SpottingVisibility` at 6268 and
+`SpottingKeepRange` at 6378. The time-limits and keep-range curves have
+the same type and size and differ at 17 offsets after their identities.
+This establishes a spotting-related data lead. The consuming state,
+curve inputs and outputs, and the difference between acquisition time
+and already-tagged marker lifetime remain unresolved.
+
+The ordinary `Feedback_Mark` record resolves from `HUDConfig` and links
+to focus zoom and default interaction feedback. `Feedback_LosingMark`
+has no incoming non-registry ID byte match in the scanned gameplay DB
+and no resolved outgoing DB links. The sensor-grenade duration label
+resolves through the gadget's buff UI tree, while its behavior variants
+link to grenade FX and mode-specific settings. Neither path produced a
+verified connection to the ordinary drone-tagged enemy icon.
+
+Next compare the spotting curves against same-type curves with known
+inputs and test vanilla reacquisition separately from temporary gadget
+highlight. A scratch change becomes meaningful once a specific field
+can be tied to a tagged actor's lifetime or opacity. This pass used
+read-only game inputs and produced no candidate archive.
