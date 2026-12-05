@@ -11,9 +11,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("bivouacs", type=Path, help="Toolkit auroa-bivouacs-named.json")
     parser.add_argument("controls", type=Path, help="JSON object mapping three bivouac names to screenshot pixels")
-    parser.add_argument("x", type=float)
-    parser.add_argument("y", type=float)
+    parser.add_argument("x", type=float, nargs="?")
+    parser.add_argument("y", type=float, nargs="?")
+    parser.add_argument("--overlay-config", type=Path, metavar="FINGERPRINT")
     args = parser.parse_args()
+    has_pixels = args.x is not None or args.y is not None
+    if args.overlay_config and has_pixels:
+        parser.error("Use --overlay-config without pixel coordinates")
+    if not args.overlay_config and (args.x is None or args.y is None):
+        parser.error("Provide both pixel coordinates or --overlay-config")
 
     try:
         catalog = json.loads(args.bivouacs.read_text(encoding="utf-8-sig"))
@@ -30,6 +36,15 @@ def main():
             landmark, = matches
             controls.append(Control(Point(*pixel), Point(landmark["x"], landmark["y"])))
         calibration = Calibration.from_controls(*controls)
+        if args.overlay_config:
+            fingerprint = json.loads(args.overlay_config.read_text(encoding="utf-8-sig"))
+            left, top, width, height = fingerprint["map"]
+            if any(not (left <= c.screen.x < left + width and top <= c.screen.y < top + height)
+                   for c in controls):
+                raise ValueError("All three controls must be within the fingerprinted map rectangle")
+            result = {**fingerprint, "map_id": catalog["map_id"], "transform": calibration.affine()}
+            print(json.dumps(result, allow_nan=False))
+            return
         grid = calibration.grid_at(Point(args.x, args.y))
         if not (0 <= grid.x <= 1000 and 0 <= grid.y <= 1000):
             raise ValueError("Point falls outside the Toolkit map grid")
