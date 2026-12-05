@@ -692,3 +692,15 @@ and 22 mission ambush spawner groups with the component identified
 at Ruined Farm. This result only covers the names in the filter.
 The broader comparison against the base terrain archive is still
 running. No game files changed.
+
+### W161 active object ownership
+
+All 44 IDs in the active object prefix resolve to records in the
+W161 cell or the loaded gameplay DB. The prefix contains the
+guard route, the GL041 mission route, camp and activity markers,
+two parking entries, and prop, light, sound, and ambient-object
+records. No active ID remains unresolved as a candidate extra
+infantry spawn object. This narrows attribution within the active
+object list. It leaves the opaque group and generated navigation
+data and indirect runtime selection open. The base terrain
+name scan was queried and was still running. No game files changed.
