@@ -26,6 +26,13 @@ class WidgetGraphTests(unittest.TestCase):
         self.assertEqual(body_guid_offsets(body, f"Child_{GUID}"), [5, 37])
         self.assertEqual(body_guid_offsets(body, "Unnamed child"), [])
 
+    def test_enum_trailer_requires_enum_header(self):
+        data = widget_payload(72, [TARGET], header=b"\x00\x10", body=b"PHXEN")
+        self.assertEqual(widget_info(data, f"Enum_{GUID}"), (5, [TARGET]))
+        wrong = widget_payload(72, [TARGET], body=b"PHXEN")
+        with self.assertRaisesRegex(ValueError, "dependency header"):
+            widget_info(wrong, f"Enum_{GUID}")
+
     def test_truncated_trailer_does_not_expose_verified_dependencies(self):
         data = widget_payload(72, [TARGET])[:-1]
         with self.assertRaisesRegex(ValueError, "dependency count"):
