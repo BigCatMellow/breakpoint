@@ -613,3 +613,18 @@ the streamed world cell and grid containers found each handle only
 in its original wrapper's cell. The separately named local spawn
 binding and the waypoint payloads for these particular patrols
 remain to be identified. No game files changed.
+
+### Camp and zone binding comparison
+
+The W161 and Ruined Farm camp entities and their surveyed nearby
+`AZONE_` records decode with empty component lists, null hierarchy
+pointers, and no resolved gameplay DB references. Within their cells
+the IDs appear directly in the active object lists, with no other
+literal inbound references. In both bootstrap layers the Ruined Farm
+camp ID occurs in the MM30 attack and defend evidence records, owned
+by the Y1L2MM30 investigation. Those evidence records reference secure
+and defend quest feedback actions. Neither references the two local
+patrol IDs or their path handles. W161's camp and route IDs did not
+match either world-map bootstrap. This identifies a quest use for the
+farm camp marker, while its ambient population binding remains open.
+No game files changed.
