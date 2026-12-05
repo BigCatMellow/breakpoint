@@ -11,6 +11,8 @@ This core supplies reusable behavior if an appropriate adapter becomes necessary
 - Accepted drone acquisition starts an independent timer for one actor.
 - Active or expired retagging resets that actor's timer without creating duplicates.
 - At `elapsed >= lifetime`, suppress only the normal enemy marker channel.
+- An optional fade duration linearly reduces normal-marker opacity before expiry.
+  A zero duration preserves instant expiry for existing callers.
 - Sync-shot and other channels always defer to vanilla.
 - Unknown actors and other detection sources are left unchanged.
 - Death/despawn removes only the exact actor generation.
@@ -40,7 +42,7 @@ expired suppression.
 | Session | Call `begin_session` with a strictly increasing nonzero identifier after every load/world reset. Drain/ignore old events; never reuse a session ID. |
 | Acquisition | Call `identify` once for an actual drone acquisition/reacquisition. A persistent identified bit or repeated render query is insufficient. Other sources cannot create or renew timers. |
 | Time | Supply nondecreasing `uint64_t` milliseconds on accepted operations within each session. Compute elapsed time in the adapter; the core does not choose wall time vs active gameplay time. Pause behavior remains a future integration decision. Never use the system date/time clock. |
-| Presentation | For a live actor's normal marker, combine the result as `vanilla_visible && !core.suppress(...)`. False means defer to vanilla, never force a marker to appear. Check channel provenance before gating. |
+| Presentation | For a live actor's normal marker, multiply existing alpha by `core.opacity_multiplier(...)` where the native surface exposes alpha. For binary visibility use `vanilla_visible && !core.suppress(...)`. Preserve the game's decision to show the marker. Check channel provenance before gating. |
 | Cleanup | On death/despawn call `remove` for the exact triple. Do not send only an address/index which could now belong to a different actor. Vanilla remains responsible for removing corpse markers. |
 | Threading | Serialize acquisition, cleanup, query, toggle and reset calls on one owner thread. The core is not thread safe. A future event queue must preserve actor/session provenance and delivery order. |
 | Errors | Catch invalid-clock/session exceptions at the adapter boundary, report the problem and disable/restore the adapter's visibility override. Capacity exhaustion must be logged; do not silently claim all actors are managed. |
@@ -63,6 +65,10 @@ session by reporting a far-future timestamp. Accepted operations and normal-chan
 queries reject clock regressions before changing timer state.
 
 ## Offline verification
+
+The gradual-fade scenario checks the fade boundary, midpoint, expiry, staggered
+actors, retagging, and sync-shot isolation. The revised C++ suite still needs
+a run on a host with a C++17 compiler.
 
 From repository root, using Python 3 and an already available `g++` with C++17
 support. The runner compiles into a temporary directory and removes it afterwards:
