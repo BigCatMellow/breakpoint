@@ -577,3 +577,20 @@ at a military site with a direct cell registration. Next
 verify that subtype, the camp relationship, and the active
 object-list boundary before attempting a private clone.
 No game files changed.
+
+### Active cell registration and a paired patrol precedent
+
+Decoded the W161 cell root as 59 ordered object references with
+`NumberOfObjectsToActivate` equal to 44. Both the camp and its
+guard patrol are in the prefix, at indexes zero and one. The guard
+entity has component type `0x688fc2f9` at offset 91 and a distinct
+handle at offset 101. That handle did not resolve in the immediate
+25-cell neighborhood or the top-level forge indexes.
+
+The component also appears in named drone and searchlight paths in
+neighboring cells. A promising infantry comparison is Maunga Nui
+cell 22623, which contains both `PATROL_W13-20_PMC_001` and
+`PATROL_W13-20_PMC_002` at the Ruined Farm. Both have the same
+245-byte entity layout and different offset-101 handles. This is a
+placed-pair precedent; the handle targets and live concurrent
+infantry spawning have yet to be verified. No game files changed.
