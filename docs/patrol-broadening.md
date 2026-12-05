@@ -664,3 +664,15 @@ gameplay DB. The same-cell records are a concrete infantry spawn
 structure to compare with the route wrappers. Their quest naming
 and absent direct route links leave ambient activation and movement
 unverified. No game files changed.
+
+### Infantry spawner placement references
+
+A signature scan of 186 base and 19 patched cells around W161 and
+Ruined Farm found eight records with component `0x210ad56d`.
+All eight are named mission ambush spawners in the Y1L2MM30 or
+Y1E3MM06 families. In each, the U32 at offset 108 is three. The
+three IDs at offsets 113, 122, and 131 identify the embedded
+placement entities at offsets 279, 497, and 715. These handles
+are therefore placement links and do not resolve to route records.
+The W161 cell itself has no object with this component signature.
+No game files changed.
