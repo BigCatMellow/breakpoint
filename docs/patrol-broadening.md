@@ -340,3 +340,19 @@ Tiger location ID or the specific Bodark road-control event,
 descriptor, and group IDs. The respawn transform and decal are
 geographic evidence only. No guard roster, ambient route, or second
 spawn activation was found in those containers.
+
+### Camp Tiger mission and camp templates
+
+The `GQ150_Episode05` mission resource at Camp Tiger links an on-foot
+backup setting and an air backup setting at separate offsets. The
+on-foot setting contains both a ground hunt and an air backup entry.
+The air setting contains only the air entry. This establishes a
+site-specific scripted reinforcement mechanism. It does not establish
+an ambient patrol or a separate route outside that mission.
+
+The Warfare camp template IDs resolve from `Kill_LE01_Warfare*`
+gameplay records. The camp budget and template IDs did not occur in
+the surveyed patched world map, Bodark Road Control group, Faction
+Fight groups, or Camp Tiger quest container. No site-specific guard
+roster or ambient second-patrol activation was found in this pass.
+No game files changed.
