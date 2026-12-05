@@ -222,6 +222,29 @@ garrisons, checkpoints and scripted groups need separate coverage.
 - Rollback SHA-256 `681e737d50066afc6c1034d263956f71072200d7db71f6fb79947df5f0341c6e`
 - Candidate SHA-256 `b8abeecc3e0544273c4378611a42e1eb3637a46781474c7a42ed47869bde16eb`
 
-The candidate awaits approval for a solo Conquest test. Camp Tiger
+The initial plus-one candidate was superseded before installation. Camp Tiger
 index entries identify location, knowledge, loot, image and indoor
 volume records. The scan did not identify the guard roster.
+
+### Revised Bodark counts
+
+The player requested six pairs to become four and five groups of four
+to become seven. This replaces the earlier uninstalled plus-one
+candidate. The revised candidate starts from the currently installed
+Sentinel pairs archive and preserves the eleven formations' original
+descriptors, order, and position vectors. The additional slots use
+existing rifleman or breacher descriptors from each original roster,
+with added positions behind the existing formation.
+
+The inspected gameplay census contains native formations up to six
+slots. The seven-slot records extend the observed slot framing and
+terminal sequence. This is experimental until the engine spawns seven
+functional soldiers in solo Conquest. A separate extraction verified
+all 61,462 gameplay records, with exactly six 2-to-4 and five 4-to-7
+changes and unchanged original member positions. The candidate
+reopened successfully; gameplay and rollback remain to be tested.
+
+- Rollback SHA-256 `681e737d50066afc6c1034d263956f71072200d7db71f6fb79947df5f0341c6e`
+- Revised candidate SHA-256 `52258e0b82fecc051f993de660e2a198663503feb2f4f8602d3f6f42a99554cc`
+
+Awaiting approval for this exact revised candidate.
