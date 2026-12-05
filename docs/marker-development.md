@@ -442,3 +442,21 @@ The player approved the test. After the game and Vortex exited, the UI
 candidate was installed and verified by hash. The expanded patrol forge
 matched its expected hash both before and after. The exact original UI
 archive remains available for rollback. Solo visual verification is pending.
+
+### Drone versus binocular filter discriminator
+
+The Story reward filter for drone or binocular tagging and the
+drone-only stat filter are byte-identical after the ClassID except for a
+length-prefixed source list. At payload offset 188, the drone-only
+record has one 32-bit entry (4) and the combined record has two
+(4 and 3). Drone-specific Recon Mastery filters repeat the single-entry
+list despite their extra criteria. This supports interpreting 4 as
+drone and 3 as binoculars within this filter layout.
+
+The object framing identifier at offset 21 is shared by all
+1,314 gameplay event filters. Its literal appears in both executables
+and is not a usable signature for the tag dispatcher. The source
+lists discriminate accepted events in data. They do not establish
+where the events are emitted, whether retags emit them, or what
+identity the payload carries. No reward records were edited. The
+installed static HUD test is still awaiting a gameplay observation.
