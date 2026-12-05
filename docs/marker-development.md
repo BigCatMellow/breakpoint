@@ -491,3 +491,8 @@ field produced no visible effect in either observed view and is no longer
 a candidate for the normal icon fade. No matched on-foot image pair was
 available. The rollback copy rehashed correctly and the game and Vortex
 were still running at the rollback preflight, so restoration is pending.
+
+After Breakpoint and Vortex exited, the original UI archive was restored.
+The restored UI and active expanded patrol archive both matched their
+expected hashes. Further icon work is deferred while patrol expansion
+is the focus.
