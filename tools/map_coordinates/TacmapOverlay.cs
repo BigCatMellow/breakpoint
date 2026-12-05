@@ -178,6 +178,7 @@ internal sealed class Overlay : Form
     private bool closeKeyRegistered;
     private IntPtr previousWindow;
     private bool previousSampleMatches;
+    private string status;
 
     protected override bool ShowWithoutActivation { get { return true; } }
 
@@ -278,8 +279,18 @@ internal sealed class Overlay : Form
     {
         IntPtr window;
         Rectangle client;
-        if (!TryGetGameClient(out window, out client) || client.Size != view.ClientSize)
+        if (!TryGetGameClient(out window, out client))
         {
+            ReportStatus("Waiting for an accessible foreground Breakpoint client.");
+            previousSampleMatches = false;
+            Hide();
+            return;
+        }
+
+        if (client.Size != view.ClientSize)
+        {
+            ReportStatus(String.Format("Client size {0}x{1}; expected {2}x{3}.",
+                client.Width, client.Height, view.ClientSize.Width, view.ClientSize.Height));
             previousSampleMatches = false;
             Hide();
             return;
@@ -289,27 +300,45 @@ internal sealed class Overlay : Form
         var readoutBounds = Viewport.ReadoutBounds(view.ClientSize);
         if (!view.Map.Contains(pixel) || readoutBounds.Contains(pixel))
         {
+            ReportStatus("Cursor is outside the calibrated map rectangle.");
             previousSampleMatches = false;
             Hide();
             return;
         }
 
         bool matches;
+        string waiting = "Map pixels differ from the saved profile.";
         try
         {
             capturer.CopyFromScreen(client.X + view.Map.X, client.Y + view.Map.Y, 0, 0, view.Map.Size);
             matches = view.Matches(capture);
         }
-        catch (System.ComponentModel.Win32Exception) { matches = false; }
+        catch (System.ComponentModel.Win32Exception)
+        {
+            matches = false;
+            waiting = "Windows could not capture the game client.";
+        }
         if (matches && previousSampleMatches && previousWindow == window)
         {
             readout.Text = view.Readout(pixel);
             Location = new Point(client.X + readoutBounds.X, client.Y + readoutBounds.Y);
             if (!Visible) Show();
+            ReportStatus("Showing Toolkit or grid coordinates.");
         }
-        else Hide();
+        else
+        {
+            Hide();
+            ReportStatus(matches ? "Checking a second map sample." : waiting);
+        }
         previousWindow = window;
         previousSampleMatches = matches;
+    }
+
+    private void ReportStatus(string message)
+    {
+        if (status == message) return;
+        status = message;
+        Console.WriteLine("{0:HH:mm:ss} {1}", DateTime.Now, message);
     }
 }
 
