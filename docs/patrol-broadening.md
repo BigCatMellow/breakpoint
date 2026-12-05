@@ -271,3 +271,23 @@ activation slot or prove that the group's copy would spawn a single
 additional patrol. The next comparison is with an event group that
 already has two independently placed units or groups, then trace the
 route references and activation fields. No game files changed.
+
+### Faction Fight placement comparison
+
+The Conquest Faction Fight S, M and L event rows each resolve through
+their own spawn descriptor to a distinct exported EntityGroup. In
+those three groups the embedded entity counts are 5, 9 and 11.
+After the first specialized entity, the common componentless
+entities occupy 217-byte records plus a one-byte wrapper. The small
+fight has two ground-level positions on opposite sides, the medium
+fight has three per side, and the large fight has four per side.
+Each also has an elevated componentless placement and special
+entities. The checkpoint has the same componentless entity framing.
+
+This verifies a way the world group stores separate positions for
+multiple actors or markers. It does not establish a second independently
+scheduled patrol. The decoder stops at a shared, unidentified
+component before the placements, and the positional ClassIDs have
+no matching direct back-references in their parent records. Determine
+how the event assigns sides and starts groups before adding an
+activation or copying a route. No game files changed.
