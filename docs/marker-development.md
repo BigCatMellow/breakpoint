@@ -334,5 +334,8 @@ startup, rendering and camera activity. No entry attributable to a
 tag, retag, ordinary marker visibility, or marker opacity appeared in
 the captured interval. This establishes the limits of this log as a
 trace source. It provides no evidence about whether the game dispatched
-a retag event internally. The player's visual result was still pending
-when the log was reviewed. Private logs and addresses stay local.
+a retag event internally. The player confirmed that the ordinary icon remained visible on aiming
+at the same enemy again after the approximately 15-second interval. This
+establishes visual persistence over that interval. Whether the game
+registered another acquisition, replayed a cue, or granted recon credit
+remains unknown. Private logs and addresses stay local.
