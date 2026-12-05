@@ -152,3 +152,13 @@ three controls. The first profile reproduced X 426.511 / Y 292.823 for
 the screenshot cursor and rejected a panned capture. Live visibility,
 independent location accuracy, and tracking pan and zoom remain to be
 verified or implemented.
+
+### Live visibility finding
+
+The overlay saw the foreground game and could capture its client. Two
+captures labeled 4× showed different landmark positions and spacing. The
+fixed-view profile rejected the changed view as designed. A new profile
+verified against the second screenshot also failed to match the live
+view after launch. This leaves live display unverified. Track landmark
+position and scale in the live client, and verify a separate landmark
+before using the display for patrol locations.
