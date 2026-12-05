@@ -325,3 +325,14 @@ instances across base UI widgets. Values included -13, -10, -4, 0,
 sync-shot and unrelated feedback widgets. This range and distribution
 give no basis for interpreting the enemy instance's 10 as seconds.
 Do not use that scalar as the marker lifetime.
+
+### Live Story-mode log observation
+
+A read-only watcher captured new GRB Tweaks log entries during a Vulkan
+launch and a player-run Story-mode drone tag and retag. It recorded
+startup, rendering and camera activity. No entry attributable to a
+tag, retag, ordinary marker visibility, or marker opacity appeared in
+the captured interval. This establishes the limits of this log as a
+trace source. It provides no evidence about whether the game dispatched
+a retag event internally. The player's visual result was still pending
+when the log was reviewed. Private logs and addresses stay local.
