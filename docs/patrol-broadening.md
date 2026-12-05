@@ -179,3 +179,23 @@ Vortex closed. The staged and installed archive matched the candidate
 hash, and the rollback and original UI archives matched their expected
 hashes. Gameplay verification remains open. At the recorded Cape North
 Wolves-plus-Andras sighting, look for four Wolves moving with one Andras.
+
+## Two-person Sentinel patrols and base scope
+
+Prepared a separate scratch candidate for the four rooted, non-Raid
+two-human Sentinel formations. Three add a regular rifleman and one
+adds a regular breacher already present in that formation. Each
+original descriptor is retained in its original order. The donor
+supplies the three-slot spacing. A second extraction compared all
+61,462 records and found only the four planned 2-to-3 changes.
+Existing five-person expansions and global spawn settings are retained.
+
+- Rollback SHA-256 `1c83e2d31be0db0151f18c727cb068e92f481d375bac5177f9c560502bb505bb`
+- Candidate SHA-256 `681e737d50066afc6c1034d263956f71072200d7db71f6fb79947df5f0341c6e`
+
+The candidate awaits approval for solo testing. No base guard or
+garrison record was changed. The base archive index identifies
+`Location_W02_01_CAMP TIGER`, but it does not yet establish which records
+control guards or patrols inside the base. A base expansion needs a
+specific guard route and a verified roster so we can add one responder
+or patroller without increasing every encounter at the site.
