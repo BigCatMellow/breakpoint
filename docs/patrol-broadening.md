@@ -71,3 +71,10 @@ The player encountered two squads of three after installation. The live
 archive still matched the reviewed candidate SHA-256 when checked afterward.
 The encounter locations and formation identities are unknown, so these
 observations do not establish whether the edited formation spawned.
+
+## Recording sightings
+
+The in-game coordinate overlay is paused. Record each foot patrol in Auroa
+Agent Toolkit on map `AUROA-HD-99cd5b07be5c`. Save the observed squad size,
+Toolkit X/Y, direction of travel, and faction if identified. Keep the two
+three-soldier observations separate until their positions can be identified.
