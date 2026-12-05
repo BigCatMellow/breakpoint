@@ -339,3 +339,10 @@ at the same enemy again after the approximately 15-second interval. This
 establishes visual persistence over that interval. Whether the game
 registered another acquisition, replayed a cue, or granted recon credit
 remains unknown. Private logs and addresses stay local.
+
+The player repeated the test on fresh enemies and again reported that
+their icons stayed visible. The watcher saw no new log entries during
+that run. Repeating this test with the same logger cannot identify the
+native event. The next experiment needs a marker-specific observation
+point: identify a reversible normal-icon presentation control, then run
+a one-variable solo test against the captured baseline.
