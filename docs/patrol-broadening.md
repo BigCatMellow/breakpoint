@@ -594,3 +594,22 @@ cell 22623, which contains both `PATROL_W13-20_PMC_001` and
 245-byte entity layout and different offset-101 handles. This is a
 placed-pair precedent; the handle targets and live concurrent
 infantry spawning have yet to be verified. No game files changed.
+
+### Active route wrappers at Ruined Farm
+
+The two Ruined Farm PMC placements are at indexes 59 and 121
+within the cell's 145-object active prefix. Their transforms are
+about 55 m apart. The component at offset 91 and tagged reference
+at offset 101 match the layout of both GL041 route wrappers and the
+Zoo static-route wrapper, where the offset-101 reference explicitly
+resolves to a waypoint record. This supports interpreting the
+Ruined Farm and W161 entities as route registrations. The active
+cell prefix can hold two such registrations. It does not by itself
+prove that either assembles or spawns a squad.
+
+The three W161 and Ruined Farm route handles did not resolve as
+direct records in the base or patched gameplay DB. A search across
+the streamed world cell and grid containers found each handle only
+in its original wrapper's cell. The separately named local spawn
+binding and the waypoint payloads for these particular patrols
+remain to be identified. No game files changed.
