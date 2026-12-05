@@ -457,3 +457,15 @@ way to compare fixed paths by location and distinguish two paths
 offline. The coordinate reference frame should be verified against
 world placement data before authoring a route. It does not establish
 a mainland checkpoint spawn trigger. No game files changed.
+
+### Camp Tiger waypoint comparison
+
+Measured the minimum horizontal distance from the Camp Tiger respawn
+transform to each decoded path segment in the 35 patched gameplay DB
+paths. Assuming a common coordinate frame, the nearest path is the
+GQ160 mission convoy, about 2.1 km away. Neither the base nor patched
+world-map bootstrap contains a direct record of this path type among
+its 7,206 records. This rules out a nearby donor in the surveyed path
+records under that coordinate assumption. A local route encoded in
+another record type or nested resource remains possible.
+No package or installed archive changed.
