@@ -716,3 +716,17 @@ resolved gameplay DB handles. No named ambient infantry spawner
 was found among these filtered results. Unnamed and compiled
 cell resources remain outside the scope of this census.
 No game files changed.
+
+### W161 compressed cell experiment
+
+Reproduced the original W161 cell metadata and files container
+byte-for-byte with the existing compression helper. Repacked the
+route-registration experiment with 175 matching metadata rows,
+validated their record identities and sizes, and decompressed the
+result back to the expected metadata and files. The original and
+route-only scratch containers are retained privately with SHA-256
+hashes `71c22247e79d27b78efa0799c40e019297832b71544f9f8372f7ca01c5f53b72`
+and `df6507cacb07276e10850616b309f5eb2e14aefe16c1f60be40933a9de46f0a1`.
+This verifies cell container packaging. It contains no demonstrated
+infantry spawn binding and has not been inserted into a forge.
+No installed game files changed.
