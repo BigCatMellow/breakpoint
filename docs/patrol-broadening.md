@@ -295,3 +295,21 @@ activation or copying a route. No game files changed.
 ### Independent route records
 
 The scripted GL010 ambush wave setting contains two entries 123 bytes apart. Each references a distinct move request and patrol path entity. Among wave settings sized 288, 411, and 534 bytes, the field at payload offset 30 consistently contains 1, 2, and 3, respectively. This supplies a route-wiring and list-layout comparator. The Bodark checkpoint has no direct link to this scripted wave family, and simultaneous activation remains unverified. No game files changed.
+
+### Event components and patch-layer comparison
+
+The root EntityGroup header declares 18 components for Bodark Road
+Control and three for each Faction Fight size. An unidentified
+inline component is the first in each Faction Fight and also occurs
+in Road Control. Its early ClassID-like values are inside the
+serialized component. None resolved as separate entries in the
+installed forge indexes. This narrows the activation investigation
+to embedded data rather than a separately mounted component asset.
+
+The Outcast Fighting Bodark medium encounter has a real numbered
+patch override. It changes the root group from 10 to 12 components,
+reduces embedded Entity type markers from 20 to 18, and removes one
+standalone resource from the container. The activation candidate
+component is present on both sides. This supplies a patched-world
+comparator and shows why component count and placement count cannot
+stand in for patrol count. Both inputs were read-only.
