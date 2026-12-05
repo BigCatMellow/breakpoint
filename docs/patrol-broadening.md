@@ -797,3 +797,14 @@ suffix rather than a different terrain waypoint encoding. The
 W161 scratch experiment should not copy that PvP suffix. The
 wrapper byte-113 difference still correlates with storage and
 its runtime meaning remains unverified. No game files changed.
+
+### Patrol path component name
+
+The CRC32 of `PatrolPathComponent` is exactly `0x688fc2f9`.
+That name agrees with both observed forms: the W161 and Glenfield
+Farm placed wrappers and the explicit references from the GL041,
+Zoo, and Darkwood wrappers to decoded waypoint records. The
+name and its observed references support treating it as a path
+component. It does not identify a troop spawner by itself.
+The ambush placement component `0x210ad56d` still has no
+verified class name. No game files changed.
