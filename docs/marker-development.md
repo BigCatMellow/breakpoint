@@ -263,3 +263,21 @@ the surveyed files. The remaining boundary is how the engine feeds
 actor identification state into the supported HUD marker graph.
 
 No game files were written.
+
+### Phoenix widget body links
+
+The `widget_graph.py --body-links` probe now reports the byte offsets of
+known dependency GUIDs inside parsed widget bodies, using little-endian
+GUID serialization. On the installed build, all 22 HUD marker trailer
+dependencies had at least one body occurrence. The HUD root has two
+`ValueTweener` links (4256 and 4599), a `FeedbackPreMark` link (5003),
+and a separate `SyncShotMarker` link (6710). Both map roots reference the
+common enemy feedback object and `DetectionState` and have no direct
+`ValueTweener` dependency. The tweener itself references the shared
+timer and animator twice each.
+
+These offsets locate serialized references. They do not identify
+which event invokes the tweener or which property it writes. The next
+data step is to decode the local binding records that connect those
+references to event inputs and output properties. The tool reads only
+game inputs and passed all 12 Python marker tests.
