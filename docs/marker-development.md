@@ -317,3 +317,11 @@ No field name, unit, trigger, or presentation target was established
 for the scalar. Resolve the local property identifiers and event
 connections before treating it as a fade or lifetime value. The
 inspection was read-only.
+
+
+A follow-up scan matched the enemy tweener's field framing in 62
+instances across base UI widgets. Values included -13, -10, -4, 0,
+3, 10, 48, 81 and 754. The framing occurs in menu layout, cursor,
+sync-shot and unrelated feedback widgets. This range and distribution
+give no basis for interpreting the enemy instance's 10 as seconds.
+Do not use that scalar as the marker lifetime.
