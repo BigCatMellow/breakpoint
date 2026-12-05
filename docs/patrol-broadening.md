@@ -762,3 +762,21 @@ base and patched DB. No site location or knowledge ID matches
 in the surveyed world-map bootstrap records. These resources
 help identify the sites in game, but expose no ambient group
 activation or route binding. No game files changed.
+
+### Terrain and gameplay DB route wrapper flags
+
+All 54 matching 245-byte route wrappers in the surveyed terrain
+neighborhood have byte 113 equal to zero, including W161 and both
+Glenfield Farm routes. By comparison, all 35 matching gameplay DB
+wrappers have byte 113 equal to one and resolve directly to gameplay
+DB waypoint records. The two known Darkwood cell wrappers are
+270 bytes, also have byte 113 equal to zero, and resolve within
+their own cells to the shorter 203-byte waypoint framing. This
+is a reproducible distinction between the surveyed route formats.
+The field's runtime meaning remains unknown.
+
+The W161 scratch experiment links a zero-flag terrain wrapper
+to a copied gameplay DB waypoint payload. Its round trip establishes
+archive framing only. A runtime candidate needs a matching terrain
+waypoint format or evidence that the mixed pairing is supported.
+No game files changed.
