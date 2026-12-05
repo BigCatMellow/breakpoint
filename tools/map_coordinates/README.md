@@ -129,3 +129,26 @@ Toolkit X=426.511 Y=292.823 for the cursor in the first capture and
 reproduced the catalog coordinate at the Typhoon Bay control. Use fresh
 pixel controls after pan or zoom. Independent landmark verification and
 in-game overlay integration remain pending.
+
+### Toolkit overlay profile
+
+Generate a fingerprint for an unscaled screenshot, then pass it to the
+Toolkit converter. The Toolkit profile keeps the existing fixed-view
+fingerprint checks and displays provisional X/Y coordinates. Meter
+profiles retain their existing readout.
+
+```powershell
+& $overlay --fingerprint $screenshot 400 225 1000 770 |
+    Set-Content -Encoding UTF8 $fingerprint
+python tools/map_coordinates/toolkit_coordinates.py $catalog $controls --overlay-config $fingerprint |
+    Set-Content -Encoding UTF8 $profile
+& $overlay --verify-image $profile $screenshot
+& $overlay $profile
+```
+
+The rectangle above was used for the first 2560×1440, 4× screenshot. For
+another capture select a rectangle with varied terrain that contains the
+three controls. The first profile reproduced X 426.511 / Y 292.823 for
+the screenshot cursor and rejected a panned capture. Live visibility,
+independent location accuracy, and tracking pan and zoom remain to be
+verified or implemented.
