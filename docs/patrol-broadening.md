@@ -808,3 +808,18 @@ name and its observed references support treating it as a path
 component. It does not identify a troop spawner by itself.
 The ambush placement component `0x210ad56d` still has no
 verified class name. No game files changed.
+
+### Waypoint size settings
+
+The four `PCS_Generic_*` records are of type `DBPatrolConfigSize`
+(CRC32 `0xecb45167`). Each contains four floats at offset 13.
+The last values are 15, 30, 45, and 60 degrees in radians,
+and the two preceding nonzero values increase with the named
+size. Across the patched DB, the four settings have 34 direct
+owners among the 35 fixed paths and are referenced by the
+shared `DBPatrolConfigSettings` root. Only one formation directly
+references any of the sizes, a mission Killer Whale formation.
+These references do not identify a local infantry roster or
+demonstrate spawn activation. The settings should stay distinct
+from the separate `DBPatrolConfig` formation selection records.
+No game files changed.
