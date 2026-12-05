@@ -390,3 +390,21 @@ descriptor in the portion between its tweener and image references.
 The fade widgets provide a more specific control for comparing how
 hosts bind this generic tweener. Their local output property and the
 enemy actor event remain unresolved. All inputs were read-only.
+
+### Archetype icon scope
+
+The Phoenix enum trailer uses the `00 10` header in all 284 enum
+resources surveyed in the base UI archive. The dependency probe now
+validates this layout. The enum named `NpcArchetype` embeds literals
+that resolve to rifleman, breacher, officer, drone carrier, other role
+icon assets and an invisible fallback. Its only confirmed incoming
+owner is `NpcMarker`, previously traced to the raid boss marker.
+
+There is also a separate graphic widget named `NpcArchetype`, used
+by the normal live enemy HUD. It has an inline circle texture reference,
+but the widget is shared by the rebel marker and the raid marker.
+Replacing its texture globally would affect more than the targeted
+enemy icon. The live enemy parent and the relevant enum icon table
+do not directly reference one another in the surveyed assets.
+The shader/opacity target and drone retag binding remain open.
+All 13 Python marker tests passed. No game files changed.
