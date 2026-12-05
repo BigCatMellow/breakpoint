@@ -15,6 +15,7 @@ ENEMY_MARKER = 0x1B053B2AD94
 DEPENDENCY_HEADERS = {
     b"PHXWI": b"\x00\x01",
     b"PHXCP": b"\x00\x11",
+    b"PHXEN": b"\x00\x10",
     b"PHXGO": b"\x00\x07",
 }
 
