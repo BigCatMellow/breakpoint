@@ -557,3 +557,23 @@ other backup and ambush waves. Editing that shared hunt would have
 a wider scope than the GL041 test. The route donors are identified,
 but an independent local activation point remains unverified.
 No game files changed.
+
+### W161 Drone Station placed guard patrol
+
+The streamed world scan found the two GL041 route wrapper IDs
+in Maunga Nui cells 23387 and 23643. Both are object-list
+references in the cell root. The five searched wave, wrapper,
+and movement request IDs produced no other matches in the
+surveyed cell and grid containers.
+
+Cell 23387 also contains the W161 Drone Station camp entity
+and a separately listed `PATROL_W16-11_PMC_Guard_001` entity.
+The cell root references these at offsets 19 and 29,
+respectively. The camp transform places it northwest of the
+nearby GL041 route candidates in raw XYZ coordinates. The
+guard entity is 245 bytes and inspection reaches unsupported
+type `0x688fc2f9`. This is a concrete placed guard record
+at a military site with a direct cell registration. Next
+verify that subtype, the camp relationship, and the active
+object-list boundary before attempting a private clone.
+No game files changed.
