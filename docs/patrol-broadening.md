@@ -823,3 +823,17 @@ These references do not identify a local infantry roster or
 demonstrate spawn activation. The settings should stay distinct
 from the separate `DBPatrolConfig` formation selection records.
 No game files changed.
+
+### Solo baseline map pins
+
+The Auroa Agent Toolkit reference, viewer data, and source marker
+index agree on Drone Station W161 in Restricted Area 01 at
+X 345.213, Y 649.586, and Glenfield Farm in New Stirling at
+X 364.433, Y 660.263. These are projected Toolkit map coordinates.
+Use Glenfield Farm for the first baseline because its cell has
+two placed Sentinel route wrappers. Record whether two distinct
+foot groups are moving at the same time before an alarm in solo
+Story mode without a local mission active. A positive observation
+can establish that the site hosts concurrent patrols in play,
+while the data-side activation still requires verification.
+No game files changed.
