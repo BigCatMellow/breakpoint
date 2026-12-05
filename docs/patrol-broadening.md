@@ -747,3 +747,18 @@ The six-point route's original wrapper is registered in cell
 a container-format test only. A local runtime candidate needs
 placement and streaming validation, as well as a verified squad
 activation binding. No game files changed.
+
+### Separately indexed site resources
+
+The installed forge indexes contain no direct entry for the
+three unresolved W161 and Ruined Farm waypoint IDs, or any
+top-level resource of the decoded fixed-path type. They do
+contain separately indexed location and knowledge resources for
+both sites. The W13-20 Ruined Farm camp corresponds to the
+location named Glenfield Farm. The two location type records
+resolve to map feedback settings. Both knowledge records are
+referenced by the TacMap Locations knowledge category in the
+base and patched DB. No site location or knowledge ID matches
+in the surveyed world-map bootstrap records. These resources
+help identify the sites in game, but expose no ambient group
+activation or route binding. No game files changed.
