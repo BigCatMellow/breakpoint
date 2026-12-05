@@ -780,3 +780,20 @@ to a copied gameplay DB waypoint payload. Its round trip establishes
 archive framing only. A runtime candidate needs a matching terrain
 waypoint format or evidence that the mixed pairing is supported.
 No game files changed.
+
+### Terrain waypoint framing correction
+
+The two 203-byte Darkwood terrain paths use the same waypoint count
+offset (95), XYZ offset (112), and 26-byte stride as the gameplay
+DB paths. Each has two finite waypoints and resolves to
+`PCS_Generic_S`. The 203-byte length is 25 bytes longer than a
+two-waypoint gameplay DB path. Both Darkwood base and patch
+containers produce identical decoded positions.
+
+The extra section includes type tag `0xe31593e1` and the same layer
+handle found in each path wrapper and four named PvP spawn-point
+objects in cell 51847. This supports a mode-specific layer
+suffix rather than a different terrain waypoint encoding. The
+W161 scratch experiment should not copy that PvP suffix. The
+wrapper byte-113 difference still correlates with storage and
+its runtime meaning remains unverified. No game files changed.
