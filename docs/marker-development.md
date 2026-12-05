@@ -180,3 +180,12 @@ that mod and require separate review. Keep licensed snapshots unchanged.
 The core's construction does not select runtime modification over the data route.
 Pause semantics and final timer duration remain open integration choices. Larger
 patrols remain a separate module; no field/count offset has been established.
+
+## Current fade work
+
+The standalone timer can now return a linear opacity multiplier during a
+configurable final interval. Retagging restarts the actor's timer, and
+binary expiry callers retain their original behavior. The Python probes
+passed all 11 tests. The new C++ fade scenario awaits a C++17 compiler.
+A live implementation still needs a verified drone tag/retag event and a
+normal-enemy-marker alpha control that preserves sync-shot and recon rewards.
