@@ -202,3 +202,26 @@ was changed. The base archive index identifies
 control guards or patrols inside the base. A base expansion needs a
 specific guard route and a verified roster so we can add one responder
 or patroller without increasing every encounter at the site.
+
+## Conquest Bodark expansion candidate
+
+The next game-wide coverage pass adds one existing regular Bodark
+soldier to each of eleven rooted human-only patrol formations:
+six pairs become three, and five groups of four become five.
+Every original descriptor stays in order. Camo roles keep their
+existing camo variants and specialist counts are unchanged. The
+three-slot donor uses a Sentinel column's spacing with Bodark
+descriptors, and five-slot donors use existing Bodark column spacing.
+One duplicated camo formation name was resolved by the rooted ClassID.
+
+A second extraction compared all 61,462 records and confirmed
+exactly those eleven changes. Current Wolf and Sentinel expansions
+and global spawn settings are retained. Mixed Bodark drone groups,
+garrisons, checkpoints and scripted groups need separate coverage.
+
+- Rollback SHA-256 `681e737d50066afc6c1034d263956f71072200d7db71f6fb79947df5f0341c6e`
+- Candidate SHA-256 `b8abeecc3e0544273c4378611a42e1eb3637a46781474c7a42ed47869bde16eb`
+
+The candidate awaits approval for a solo Conquest test. Camp Tiger
+index entries identify location, knowledge, loot, image and indoor
+volume records. The scan did not identify the guard roster.
