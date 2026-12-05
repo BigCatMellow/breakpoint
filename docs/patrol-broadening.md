@@ -94,3 +94,26 @@ The Toolkit places the five-Wolf and rifleman-plus-commander sightings
 nearest to Skell Technology Location `LO_141` in Cape North. These are
 observed positions. Spawn origins, game record identities, and whether
 any group uses the modified Sentinel Cascade formation remain unverified.
+
+### Shared solo test route
+
+Use the reported points in table order. Start near the five-Wolf sighting,
+then check the Wolves plus Andras and riflemen plus Commander sightings.
+For an independent pass, leave the area and return after the world has
+repopulated. Record each group's composition, direction of travel,
+whether it moves together, and any point where it first comes into view.
+Record a missing group as a separate result. Keep the Sentinel Cascade
+result open until its formation can be identified.
+
+At the five-Wolf encounter, establish the current marker baseline. Use the
+drone to tag Wolf A at 0 seconds and Wolf B at 15 seconds. Observe the
+ordinary marks at 30, 60, and 90 seconds, including after exiting the
+drone. If either mark disappears, record the time and whether death,
+despawn, distance, or a HUD change coincided. Avoid replacing one actor
+with another when switching views.
+
+Once a marker build is ready, repeat the staggered test with its configured
+lifetime. Retag only Wolf A during its fade, then check that A returns to
+full brightness while B follows its original schedule. Verify sync-shot
+separately and record ordinary marker behavior on the HUD and tacmap.
+The baseline observations and marker-build observations remain separate.
