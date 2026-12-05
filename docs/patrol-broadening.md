@@ -405,3 +405,23 @@ undecoded. No game files changed.
 The [Fear the Radio discussion](https://www.nexusmods.com/ghostreconbreakpoint/mods/1102?tab=posts) names two mainland road-patrol schedules alongside vehicle crew edits. In the installed gameplay DB, both `RoadPatrol_FatboyX4_MAIN` and `RoadPatrol_Patriot_MAIN` are 114-byte settings with exactly one indexed settings owner each, `DBScheduledVehicleGroup_RoadPatrols_MAIN`. Their handles appear in that owner at offsets 320 and 256, respectively. Both settings refer to the same mainland road exclusion and `DBVehicleMoveRequest_Wandering`, with a distinct on-demand vehicle for each. The Zoo Fatboy variant has a separate schedule owner. These vanilla links establish where those vehicle definitions are registered. The shared wandering request gives no site-specific route handle to duplicate, and the discussion alone cannot establish whether two vehicles activate as independent groups.
 
 [Authentic Warfare Overhaul's mod list](https://www.nexusmods.com/ghostreconbreakpoint/mods/13) describes Increased Enemy Presence as replacing civilians in compounds. That does not demonstrate additive patrol placement. No package or installed archive changed.
+
+### Fixed-path scheduler comparison
+
+In both gameplay DB layers, the mainland road-patrol group is referenced
+by the shared scheduled vehicle manager at offset 234. The group contains
+ten schedule handles with a 32-byte stride, including repeated handles for
+three vehicle settings. The manager also references the shared road-patrol
+dynamic donut. The handle repetitions alone provide no evidence of simultaneous
+dispatch or proximity to a specific checkpoint.
+
+A fixed-route chain does exist in the patched gameplay DB. The two Zoo
+static convoy settings reference the same fixed-path movement request at
+offset 57. That request refers to `STATIC_PATROL` at offset 39. The
+245-byte wrapper points at offset 101 to the 308-byte
+`PatrolPath_STATIC_PATROL`, which references `PCS_Generic_S`.
+The two convoy settings are the only direct gameplay DB owners of that
+request found in the patched copy. This provides an example of how a schedule
+points to a fixed route. Both settings share that route, so this chain provides
+no evidence that two independent routes can activate together at a checkpoint.
+No game files changed.
