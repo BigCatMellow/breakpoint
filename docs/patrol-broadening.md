@@ -117,3 +117,33 @@ lifetime. Retag only Wolf A during its fade, then check that A returns to
 full brightness while B follows its original schedule. Verify sync-shot
 separately and record ordinary marker behavior on the HUD and tacmap.
 The baseline observations and marker-build observations remain separate.
+
+## Broader Sentinel scratch package
+
+The icon work is paused. The broader patrol package expands all fourteen
+remaining three-member non-Raid Sentinel formations with routes from the
+wild-patrol settings root, from three to five. Each keeps its original
+three descriptors in order and adds existing rifleman or breacher
+descriptors. This keeps officers, loot carriers, and other specialists
+at their original counts. When no matching Sentinel layout was available
+for a column formation, the builder used the five-slot Bodark column
+geometry with the original Sentinel descriptors. Other reused layouts
+also supply full five-slot spacing.
+
+The existing Wolf and Cascade changes are in the source and retained
+in the candidate. Other formation records and global spawn settings
+compare unchanged. The edit can affect any encounter that shares one
+of these formation records. Mixed Wolf/drone patrols, Outcasts, Raid,
+and other encounter types were outside this pass.
+
+The builder reproduced the source DB compression, reopened the scratch
+forge, and found that only its DB index row plus appended bytes differed.
+A separate extraction compared all 61,462 records and verified exactly
+fourteen payload changes with the planned roster extensions.
+
+- Rollback/live source SHA-256 `7d4f324198147ab795d434b9c49f5c5d097c6b9f31d0fcf3172346e40c8a496a`
+- Candidate SHA-256 `4580a45c658978da50e6efaed5ee593cd2c422da0aa2839d04f73ac77a4aab94`
+
+The candidate awaits specific live-test approval. Verify with the game
+and deployment tools closed before replacement. Solo gameplay and rollback
+behavior are still unverified for this package.
