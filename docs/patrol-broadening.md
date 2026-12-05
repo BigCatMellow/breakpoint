@@ -542,3 +542,18 @@ copying those requests as-is would carry an unverified dependency.
 The paths provide local route candidates. We still need a way
 to activate a patrol independently of the GL041 mission wave.
 No game files changed.
+
+### GL041 direct activation references
+
+Both gameplay DB layers show two owners for the first GL041 route
+wrapper: the ground-ambush wave and its vehicle movement request.
+The second wrapper has one owner, its separate movement request.
+The wave has no direct owner in either gameplay DB index. No literal
+reference to the wave or either wrapper was found in the two world-map
+bootstrap containers, the 79-record Jesus Morrison mission container,
+or the GL041 map and descriptor resources. The wave references a
+shared ground hunt definition with 57 direct owners, including
+other backup and ambush waves. Editing that shared hunt would have
+a wider scope than the GL041 test. The route donors are identified,
+but an independent local activation point remains unverified.
+No game files changed.
