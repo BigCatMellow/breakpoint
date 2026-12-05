@@ -215,3 +215,28 @@ inputs and test vanilla reacquisition separately from temporary gadget
 highlight. A scratch change becomes meaningful once a specific field
 can be tied to a tagged actor's lifetime or opacity. This pass used
 read-only game inputs and produced no candidate archive.
+
+### Mark lifetime and solo ownership
+
+Same-type curve comparison found a key count at payload offset 13 and
+candidate X/Y float pairs at `29 + 42 × index`. The pairs reproduce the
+sequence of combo inputs 0 through 10 in the hunted-mark comparison
+curve. `SpottingTimeLimits` has pairs (0, 1) and (200, 0.3).
+`XCurve_TimeToLoseMark_ByStealth` has pairs (0, 1) and (100, 0.25).
+These values identify curve keys. Their units and the runtime call sites
+remain unverified.
+
+`Time to Lose Mark Code` references the stealth curve and
+`DBFloatStatDescriptor_TimeToLoseMark`. The stat registry is its only
+other resolved DB owner. The separately named
+`ExposedSetting_TimeToLoseMark` is referenced by the match settings page
+and PvP variants. These records are byte-identical in base and patch.
+The exposed match control is outside the solo mod scope. The registered
+stat has no verified link to ordinary Story drone tags.
+
+The solo XP action `DBXPAction_PVE_DroneAndBinocularMarking` resolves to a
+shared drone/binocular filter. The Recon Mastery bonus has its own
+drone-specific filter. These identify reward consumers to preserve and
+provide no presentation or retag callback. Keep those records intact.
+No scratch or live patch was generated because the tested data still
+does not isolate a solo marker lifetime or opacity field.
