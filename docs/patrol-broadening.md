@@ -144,6 +144,8 @@ fourteen payload changes with the planned roster extensions.
 - Rollback/live source SHA-256 `7d4f324198147ab795d434b9c49f5c5d097c6b9f31d0fcf3172346e40c8a496a`
 - Candidate SHA-256 `4580a45c658978da50e6efaed5ee593cd2c422da0aa2839d04f73ac77a4aab94`
 
-The candidate awaits specific live-test approval. Verify with the game
-and deployment tools closed before replacement. Solo gameplay and rollback
-behavior are still unverified for this package.
+The player approved this exact package. After Breakpoint and Vortex
+exited, the candidate was installed. The staged candidate, prior live
+archive, and retained rollback passed their SHA-256 checks before
+replacement. The installed archive matches the candidate SHA-256.
+Solo gameplay and rollback behavior are still unverified for this package.
