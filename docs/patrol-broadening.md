@@ -387,3 +387,15 @@ No Camp Tiger or checkpoint-specific zone-event record was identified
 among the 13 named zone-event records. Changing these shared lists
 would not establish a second patrol on its own route at one site.
 No package or game file was changed.
+
+### Checkpoint component scope
+
+Decoded 637 base event roots and 72 patch event roots. The leading
+unidentified component found in the Bodark checkpoint and Faction
+Fight records occurs exactly once in 631 of the base roots and all
+72 patch roots, including scavenging and civilian events. Its
+presence and count therefore cannot discriminate patrol activation.
+A CRC32 comparison against named ASCII identifiers in the locally
+installed Anvil Toolkit assemblies gave no names for the examined
+types. The event-specific fields within the common component remain
+undecoded. No game files changed.
