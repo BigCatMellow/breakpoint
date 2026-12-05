@@ -436,4 +436,9 @@ The candidate also affects the settings preview calling this widget.
 Check the normal icon in comparable lighting before and after, then
 restore the verified backup. A successful static opacity test would
 establish a presentation point but would not implement per-actor
-timing or prove a drone retag event. No file was deployed.
+timing or prove a drone retag event.
+
+The player approved the test. After the game and Vortex exited, the UI
+candidate was installed and verified by hash. The expanded patrol forge
+matched its expected hash both before and after. The exact original UI
+archive remains available for rollback. Solo visual verification is pending.
