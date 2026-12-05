@@ -281,3 +281,21 @@ which event invokes the tweener or which property it writes. The next
 data step is to decode the local binding records that connect those
 references to event inputs and output properties. The tool reads only
 game inputs and passed all 12 Python marker tests.
+
+### Component framing comparison
+
+Compared component GUID occurrences within decoded base UI widget bodies.
+The tweener GUID appeared 582 times. Of those, 581 shared the six-byte
+prefix seen in both enemy HUD tweener references. The remaining occurrence
+was inside the component itself. Crosshair, radio, player, and map
+widgets also use the same prefix. The two enemy HUD references share a
+suffix prefix as well, but contain different subsequent local identifiers.
+The shared framing identifies an ordinary component reference and gives
+no evidence of a drone-specific event or an opacity property.
+
+The comparison found 179 timer and 797 animator GUID occurrences, each
+across 17 six-byte prefix variants. Timer and animator links within the
+enemy tweener share the same five bytes immediately before the GUID.
+Independent evidence of the local binding targets and event dispatch is
+still needed. No resource edit, scratch forge, or live deployment was
+performed.
