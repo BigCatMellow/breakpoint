@@ -399,3 +399,9 @@ A CRC32 comparison against named ASCII identifiers in the locally
 installed Anvil Toolkit assemblies gave no names for the examined
 types. The event-specific fields within the common component remain
 undecoded. No game files changed.
+
+### Road vehicle mod precedent
+
+The [Fear the Radio discussion](https://www.nexusmods.com/ghostreconbreakpoint/mods/1102?tab=posts) names two mainland road-patrol schedules alongside vehicle crew edits. In the installed gameplay DB, both `RoadPatrol_FatboyX4_MAIN` and `RoadPatrol_Patriot_MAIN` are 114-byte settings with exactly one indexed settings owner each, `DBScheduledVehicleGroup_RoadPatrols_MAIN`. Their handles appear in that owner at offsets 320 and 256, respectively. Both settings refer to the same mainland road exclusion and `DBVehicleMoveRequest_Wandering`, with a distinct on-demand vehicle for each. The Zoo Fatboy variant has a separate schedule owner. These vanilla links establish where those vehicle definitions are registered. The shared wandering request gives no site-specific route handle to duplicate, and the discussion alone cannot establish whether two vehicles activate as independent groups.
+
+[Authentic Warfare Overhaul's mod list](https://www.nexusmods.com/ghostreconbreakpoint/mods/13) describes Increased Enemy Presence as replacing civilians in compounds. That does not demonstrate additive patrol placement. No package or installed archive changed.
