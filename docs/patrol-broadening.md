@@ -442,3 +442,18 @@ names `PatrolPath_PATROL_001` or `PatrolPath_PATROL_002` has one
 direct owner in the index, under the GL010 or GL041 Ambush families.
 The generic names therefore do not identify reusable ambient routes.
 No package or installed archive changed.
+
+### Fixed-path waypoint layout
+
+All 35 patched gameplay DB records of path type `0x0929fb05`
+match a waypoint count at byte offset 95 (little-endian U32), an
+XYZ float triple starting at byte 112, and a 26-byte waypoint
+stride. Record length is 126 bytes plus 26 times that count.
+The decoded coordinates are finite throughout the corpus. The two
+GL010 ambush paths contain five and seven waypoints and have
+different start and end positions. The Zoo static path has seven
+waypoints and ends within 0.1 m of its start. This establishes a
+way to compare fixed paths by location and distinguish two paths
+offline. The coordinate reference frame should be verified against
+world placement data before authoring a route. It does not establish
+a mainland checkpoint spawn trigger. No game files changed.
