@@ -425,3 +425,20 @@ request found in the patched copy. This provides an example of how a schedule
 points to a fixed route. Both settings share that route, so this chain provides
 no evidence that two independent routes can activate together at a checkpoint.
 No game files changed.
+
+### Fixed-path record ownership
+
+The two fixed-route Zoo settings are registered in consecutive entries
+in the 17-entry Zoo scheduler group, at offsets 352 and 384. They
+reference different on-demand vehicle definitions. The Zoo group has
+one direct gameplay DB owner, the Zoo-specific manager. This confirms
+separate registration of a ground and a helicopter convoy using one
+fixed route. Simultaneous activation and applicability to a mainland
+checkpoint remain unverified.
+
+The patched gameplay DB has 35 records of the same path type as
+`PatrolPath_STATIC_PATROL`. Each of the three records with generic
+names `PatrolPath_PATROL_001` or `PatrolPath_PATROL_002` has one
+direct owner in the index, under the GL010 or GL041 Ambush families.
+The generic names therefore do not identify reusable ambient routes.
+No package or installed archive changed.
