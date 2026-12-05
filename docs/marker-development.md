@@ -346,3 +346,28 @@ that run. Repeating this test with the same logger cannot identify the
 native event. The next experiment needs a marker-specific observation
 point: identify a reversible normal-icon presentation control, then run
 a one-variable solo test against the captured baseline.
+
+## Global HUD toggle lead
+
+The settings archive has enabled and disabled enemy-marker preview
+images. A scan of exact preview IDs across the Phoenix containers
+found no references. The only indexed owners of the ordinary enemy
+HUD marker widget are the in-game enemy marker container and
+`SettingsColorblindTemplateNMY`. The latter embeds four instances for
+the preview and gives a comparator independent of live actors.
+
+The in-game container links the common enemy feedback object,
+`EnumLoader`, `FeedbackDisplayType`, `GlobalSettingRPG`, and the
+ordinary marker widget. The droid and event-NPC containers also
+reference the same enum loader and display type. The RPG setting
+object is referenced by 46 widgets including gear, tooltips, and
+other feedback, so its presence does not identify the enemy HUD
+toggle. The current graphics INI contains no visible HUD marker key.
+No live settings were modified.
+
+The next solo comparison is to tag two targets and disable only
+Enemy Markers. Check normal HUD icons, tacmap markers and any
+sync-shot indicator. Restore the original setting without retagging.
+Whether both original icons return will help distinguish a display
+control from a change to identification state. The runtime actor
+binding and a per-marker override are still unverified.
