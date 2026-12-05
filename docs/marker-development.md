@@ -460,3 +460,16 @@ lists discriminate accepted events in data. They do not establish
 where the events are emitted, whether retags emit them, or what
 identity the payload carries. No reward records were edited. The
 installed static HUD test is still awaiting a gameplay observation.
+
+
+The installed candidate UI and expanded patrol forge both rehashed
+as expected in a follow-up. Breakpoint was closed and no post-install
+Steam screenshot was available. The ordinary marker outcome is still
+pending.
+
+An aligned comparison of all 1,314 event filters isolated a serialized
+tag-adjacent token present in all 16 named `DBEventFilter_Tag_*`
+records. A relocation-tolerant scan also found it in 14 other records,
+including aiming and fallen-enemy intel filters. The token is therefore
+insufficient to identify tag dispatch. No trace signature was selected
+from this match.
