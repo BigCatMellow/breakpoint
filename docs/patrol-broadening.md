@@ -522,3 +522,23 @@ Fight matrices also cluster within meters of the origin. These bounds
 are consistent with a template-local reference frame rather than
 standalone world coordinates, and cannot identify a checkpoint on
 the map. No game files changed.
+
+### Fixed routes near candidate sites
+
+Compared all 35 gameplay DB paths against 42 named placed world-map
+anchors for camps, outposts, checkpoints, airfields, and similar sites.
+The GL015 outpost, CampFound, and Wolf Outpost anchors have convoy
+waypoints within 55 m, 59 m, and 118 m, respectively, assuming a
+common coordinate frame. GL041 is a stronger test-site candidate
+because it has two distinct authored paths near the same camp
+entrance. The two-waypoint path reaches within 69.4 m of that
+anchor, and the six-waypoint path reaches within 65.8 m.
+
+Each GL041 path has a separate wrapper and movement request. The
+ground-ambush wave has one direct reference at byte 107 to the
+first wrapper. The two movement requests also share a reference
+to a record named `MQ090_Convoy_Start_Debug` at byte 19, so
+copying those requests as-is would carry an unverified dependency.
+The paths provide local route candidates. We still need a way
+to activate a patrol independently of the GL041 mission wave.
+No game files changed.
