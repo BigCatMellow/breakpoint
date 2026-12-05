@@ -247,4 +247,7 @@ reopened successfully; gameplay and rollback remain to be tested.
 - Rollback SHA-256 `681e737d50066afc6c1034d263956f71072200d7db71f6fb79947df5f0341c6e`
 - Revised candidate SHA-256 `52258e0b82fecc051f993de660e2a198663503feb2f4f8602d3f6f42a99554cc`
 
-Awaiting approval for this exact revised candidate.
+The player approved this exact revised package. It was installed with
+Breakpoint and deployment tools closed. The staged and installed files
+matched the candidate hash, and the rollback and original HUD matched
+their expected hashes. Solo Conquest gameplay verification remains open.
