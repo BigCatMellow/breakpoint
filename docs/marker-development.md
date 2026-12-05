@@ -371,3 +371,22 @@ sync-shot indicator. Restore the original setting without retagging.
 Whether both original icons return will help distinguish a display
 control from a change to identification state. The runtime actor
 binding and a per-marker override are still unverified.
+
+### Preview comparison narrows the tweener field
+
+The colorblind preview embeds three similarly laid-out enemy marker
+instances. Their vector-shaped field uses the same nine-byte property
+descriptor found immediately before the live enemy tweener values.
+The first float is 40, -40, and -120 across the preview copies, with
+uniform 80-unit spacing. The ordinary live tweener instances both
+have zero in that first float. The previously noted 0 and 10 values
+are the second float of the same field. This is evidence for a layout
+vector rather than an independent lifetime scalar. No change to it
+is planned.
+
+The forward and backward transition fade widgets use the exact same
+`ValueTweener` resource as the enemy HUD. Neither has that position
+descriptor in the portion between its tweener and image references.
+The fade widgets provide a more specific control for comparing how
+hosts bind this generic tweener. Their local output property and the
+enemy actor event remain unresolved. All inputs were read-only.
