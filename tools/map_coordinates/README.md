@@ -108,3 +108,24 @@ need to be matched. Thumb Cove also has a separate intel record, so its
 label cannot be treated as the bivouac icon's anchor. Verify landmark
 identity and axis orientation before using these positions as calibration
 controls.
+
+## Auroa Agent Toolkit coordinates
+
+The Toolkit identifies its map as `AUROA-HD-99cd5b07be5c`. Its coordinates
+run from 0 to 1000 on each axis, with X increasing east and Y increasing
+south. These are shareable map-image positions.
+
+Save a JSON object mapping three named bivouacs to their center pixels in
+one screenshot. Run the converter with the Toolkit's local bivouac index,
+the controls file, and the sighting pixel.
+
+```powershell
+python tools/map_coordinates/toolkit_coordinates.py $catalog $controls $x $y
+```
+
+Twin Islands (labeled Twins Islands in-game and in the Toolkit), Typhoon
+Bay, and Chalky Inlet were visible together at 4×. The converter produced
+Toolkit X=426.511 Y=292.823 for the cursor in the first capture and
+reproduced the catalog coordinate at the Typhoon Bay control. Use fresh
+pixel controls after pan or zoom. Independent landmark verification and
+in-game overlay integration remain pending.
