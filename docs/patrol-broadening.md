@@ -313,3 +313,17 @@ standalone resource from the container. The activation candidate
 component is present on both sides. This supplies a patched-world
 comparator and shows why component count and placement count cannot
 stand in for patrol count. Both inputs were read-only.
+
+### World layout ownership
+
+The current base and numbered Bootstrap archives each contain the
+7,206-resource world map container. `TGT_WorldMap` directly owns
+separate Road Events Main Island, Road Events Unlinked Islands,
+Traffic, and Inside Camps region layouts in both layers. All four
+layout payloads match base to patch byte-for-byte on this installation.
+No layout contains a resolved gameplay DB reference, and none of
+the decoded world-map records contains the literal Bodark road-control
+event, its spawn descriptor, or the matching event-group ID. Keep the
+world-wide region layouts intact while tracing the event-specific
+selector. A filtered exact CRC32 name check in both executables also
+found no label for the unidentified inline component types.
