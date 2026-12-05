@@ -473,3 +473,15 @@ records. A relocation-tolerant scan also found it in 14 other records,
 including aiming and fallen-enemy intel filters. The token is therefore
 insufficient to identify tag dispatch. No trace signature was selected
 from this match.
+
+### First live opacity observation
+
+With the candidate UI archive active, the player reported that the
+rifleman's marker looked the same. The post-install screenshot shows a
+visible marker in the drone view, along with its range and rifleman
+inspection card. The capture does not show the ordinary on-foot view or
+a matched before/after comparison, so it gives no positive evidence that
+the edited local value changes the intended icon. The candidate and
+expanded patrol archives both matched their expected hashes afterward.
+A post-drone screenshot of the same actor is the remaining visual check
+before deciding whether to discard this candidate and restore the UI.
