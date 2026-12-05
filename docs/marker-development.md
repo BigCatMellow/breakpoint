@@ -240,3 +240,26 @@ drone-specific filter. These identify reward consumers to preserve and
 provide no presentation or retag callback. Keep those records intact.
 No scratch or live patch was generated because the tested data still
 does not isolate a solo marker lifetime or opacity field.
+
+### Drone-tag event to HUD search
+
+In the 31-byte event-stat condition family, the float at payload offset
+22 agrees with the named 5-, 10-, 20-, 30-, and 60-second variants. The
+30-second drone variant references `DBEventFilter_Tag_Drone`, but has no
+incoming non-registry DB match. The 5- and 20-second comparators have
+weapon bonus and equipment passive consumers. This identifies the
+30-second value as part of a stat-condition layout. Its scope does not
+establish a normal-marker presentation lifetime.
+
+Decoded all 4,975 indexed Phoenix containers in the two UI forges and
+looked for the exact gameplay record IDs for mark loss, the drone
+filters, HUDConfig and the mark feedback records. There were no
+matches. The selected enemy UI widget GUIDs did not occur in
+`Feedback_Mark`, `Feedback_LosingMark`, or `HUDConfig` in either
+GUID byte order. A read-only check of both installed executables also
+found none of these record IDs or exact record names as ASCII or
+UTF-16LE. This rules out a direct lookup using those literal forms in
+the surveyed files. The remaining boundary is how the engine feeds
+actor identification state into the supported HUD marker graph.
+
+No game files were written.
