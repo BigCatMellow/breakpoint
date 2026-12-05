@@ -2,8 +2,9 @@ import struct
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from uuid import UUID
 
-from widget_graph import WIDGET_TYPE, trace_owners, widget_info
+from widget_graph import WIDGET_TYPE, body_guid_offsets, trace_owners, widget_info
 
 
 GUID = "12345678-1234-1234-1234-123456789abc"
@@ -19,6 +20,12 @@ def widget_payload(identity, dependencies, header=b"\x00\x01", body=b"PHXWI"):
 
 
 class WidgetGraphTests(unittest.TestCase):
+    def test_body_guid_offsets_find_repeated_serialized_links(self):
+        guid = UUID(GUID)
+        body = b"PHXWI" + guid.bytes_le + guid.bytes + guid.bytes_le
+        self.assertEqual(body_guid_offsets(body, f"Child_{GUID}"), [5, 37])
+        self.assertEqual(body_guid_offsets(body, "Unnamed child"), [])
+
     def test_truncated_trailer_does_not_expose_verified_dependencies(self):
         data = widget_payload(72, [TARGET])[:-1]
         with self.assertRaisesRegex(ValueError, "dependency count"):
