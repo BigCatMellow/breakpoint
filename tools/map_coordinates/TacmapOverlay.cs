@@ -19,13 +19,16 @@ internal sealed class Viewport
     public readonly Rectangle Map;
     public readonly int[][] Samples;
     public readonly double[] Transform;
+    private const string ToolkitMapId = "AUROA-HD-99cd5b07be5c";
+    private readonly bool toolkitGrid;
 
-    private Viewport(Size clientSize, Rectangle map, int[][] samples, double[] transform)
+    private Viewport(Size clientSize, Rectangle map, int[][] samples, double[] transform, bool toolkitGrid)
     {
         ClientSize = clientSize;
         Map = map;
         Samples = samples;
         Transform = transform;
+        this.toolkitGrid = toolkitGrid;
     }
 
     private static void ValidateMap(Size client, Rectangle map)
@@ -75,7 +78,11 @@ internal sealed class Viewport
         var transform = Array.ConvertAll((object[])config["transform"], Number);
         if (transform.Length != 6 || Math.Abs(transform[0] * transform[4] - transform[1] * transform[3]) < 1e-15)
             throw new ArgumentException("Expected a nondegenerate six-coefficient transform.");
-        return new Viewport(client, map, samples, transform);
+        object mapId;
+        bool toolkitGrid = config.TryGetValue("map_id", out mapId);
+        if (toolkitGrid && !ToolkitMapId.Equals(mapId))
+            throw new ArgumentException("Unsupported Toolkit map revision.");
+        return new Viewport(client, map, samples, transform, toolkitGrid);
     }
 
     private static int Integer(object value)
@@ -142,6 +149,8 @@ internal sealed class Viewport
     {
         double easting = Transform[0] * pixel.X + Transform[1] * pixel.Y + Transform[2];
         double northing = Transform[3] * pixel.X + Transform[4] * pixel.Y + Transform[5];
+        if (toolkitGrid)
+            return String.Format(CultureInfo.InvariantCulture, "~ X {0:0.000}  Y {1:0.000}", easting, northing);
         return String.Format(CultureInfo.InvariantCulture, "E {0:0} m    N {1:0} m", easting, northing);
     }
 }
@@ -371,6 +380,13 @@ internal static class Program
                 }
                 Console.WriteLine("Screenshot matches the calibrated map view.");
             }
+            else if (args.Length == 4 && args[0] == "--readout")
+            {
+                Viewport view = Viewport.Read(args[1]);
+                var pixel = new Point(int.Parse(args[2]), int.Parse(args[3]));
+                if (!view.Map.Contains(pixel)) throw new ArgumentException("Pixel is outside the calibrated view.");
+                Console.WriteLine(view.Readout(pixel));
+            }
             else if (args.Length == 1)
             {
                 Viewport view = Viewport.Read(args[0]);
@@ -380,7 +396,7 @@ internal static class Program
             }
             else
             {
-                Console.Error.WriteLine("Use --capture NEW_IMAGE, --fingerprint IMAGE X Y WIDTH HEIGHT, --validate PROFILE, --verify-image PROFILE IMAGE, or PROFILE.");
+                Console.Error.WriteLine("Use --capture NEW_IMAGE, --fingerprint IMAGE X Y WIDTH HEIGHT, --validate PROFILE, --verify-image PROFILE IMAGE, --readout PROFILE X Y, or PROFILE.");
                 return 2;
             }
             return 0;
