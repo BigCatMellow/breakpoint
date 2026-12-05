@@ -162,3 +162,9 @@ verified against the second screenshot also failed to match the live
 view after launch. This leaves live display unverified. Track landmark
 position and scale in the live client, and verify a separate landmark
 before using the display for patrol locations.
+
+The player reported close and far views both labeled 4×. Across three
+captures with that label, the same Twins Islands–Typhoon Bay pin pair
+measured approximately 610, 632, and 646 pixels apart. The other two
+pairs changed by similar proportions. Use the measured landmark spacing
+to estimate scale; the zoom label alone cannot select a calibration.
