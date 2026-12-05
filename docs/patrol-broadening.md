@@ -730,3 +730,20 @@ and `df6507cacb07276e10850616b309f5eb2e14aefe16c1f60be40933a9de46f0a1`.
 This verifies cell container packaging. It contains no demonstrated
 infantry spawn binding and has not been inserted into a forge.
 No installed game files changed.
+
+### W161 route donor spatial check
+
+The six-waypoint donor in the scratch container starts about 261 m
+from the original guard marker and ends about 118 m away. The
+two-waypoint GL041 donor starts about 160 m away and ends about
+89 m away. Under the tentative 128 m cell grid convention, both
+points of the shorter route lie in cell 23387. The six-waypoint
+route crosses estimated cells 23644 and 23643 into 23387.
+
+The estimated grid matches 24 of 27 decoded entity transforms in
+cell 23387, but does not match every entity's archive ownership.
+The six-point route's original wrapper is registered in cell
+23643 rather than 23387. This makes the existing scratch blob
+a container-format test only. A local runtime candidate needs
+placement and streaming validation, as well as a verified squad
+activation binding. No game files changed.
