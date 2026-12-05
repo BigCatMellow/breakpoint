@@ -704,3 +704,15 @@ infantry spawn object. This narrows attribution within the active
 object list. It leaves the opaque group and generated navigation
 data and indirect runtime selection open. The base terrain
 name scan was queried and was still running. No game files changed.
+
+### Base terrain named spawner census
+
+Two scans of all 23,990 base Maunga Nui cell containers gave the
+same three matching families under the name and type filters:
+63 mission ambush spawner groups, 56 searchlight route entities,
+and three MQ110 NPC escort spawn markers. The three outliers all
+decode as 217-byte entities with empty component lists and no
+resolved gameplay DB handles. No named ambient infantry spawner
+was found among these filtered results. Unnamed and compiled
+cell resources remain outside the scope of this census.
+No game files changed.
