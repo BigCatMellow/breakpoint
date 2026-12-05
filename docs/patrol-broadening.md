@@ -193,8 +193,11 @@ Existing five-person expansions and global spawn settings are retained.
 - Rollback SHA-256 `1c83e2d31be0db0151f18c727cb068e92f481d375bac5177f9c560502bb505bb`
 - Candidate SHA-256 `681e737d50066afc6c1034d263956f71072200d7db71f6fb79947df5f0341c6e`
 
-The candidate awaits approval for solo testing. No base guard or
-garrison record was changed. The base archive index identifies
+The player approved the candidate and it was installed with Breakpoint
+and Vortex closed. The staged and installed files matched the candidate
+hash, and the rollback and original HUD matched their expected hashes.
+Solo gameplay verification is pending. No base guard or garrison record
+was changed. The base archive index identifies
 `Location_W02_01_CAMP TIGER`, but it does not yet establish which records
 control guards or patrols inside the base. A base expansion needs a
 specific guard route and a verified roster so we can add one responder
