@@ -76,7 +76,21 @@ def read_widget(identity, entry, reader, oodle):
     return record.payload
 
 
-def trace_nodes(index, roots, reader, oodle, depth):
+def body_guid_offsets(body, indexed_name):
+    """Locate the indexed dependency GUID inside its owner's Phoenix body."""
+    try:
+        guid = UUID(indexed_name[-36:])
+    except ValueError:
+        return []
+    offsets = []
+    offset = body.find(guid.bytes_le)
+    while offset != -1:
+        offsets.append(offset)
+        offset = body.find(guid.bytes_le, offset + 1)
+    return offsets
+
+
+def trace_nodes(index, roots, reader, oodle, depth, body_links=False):
     pending = deque((identity, 0) for identity in roots)
     seen = set()
     result = []
@@ -93,12 +107,15 @@ def trace_nodes(index, roots, reader, oodle, depth):
             result.append({"id": hex(identity), "name": name, "forge": archive.name,
                            "unparsed": str(error)})
             continue
+        edges = []
+        for item in dependencies:
+            child_name = index[item][2] if item in index else None
+            edge = {"id": hex(item), "name": child_name}
+            if body_links and child_name is not None:
+                edge["body_guid_offsets"] = body_guid_offsets(payload[17:17 + body_size], child_name)
+            edges.append(edge)
         result.append({"id": hex(identity), "name": name, "forge": archive.name,
-                       "body_size": body_size,
-                       "dependencies": [
-                           {"id": hex(item), "name": index[item][2] if item in index else None}
-                           for item in dependencies
-                       ]})
+                       "body_size": body_size, "dependencies": edges})
         if level < depth:
             pending.extend((item, level + 1) for item in dependencies
                            if item in index and index[item][1] == WIDGET_TYPE)
@@ -142,7 +159,7 @@ def trace_owners(index, roots, reader, oodle):
     ]}
 
 
-def trace(game, forge_reader, reader, depth, roots=(ENEMY_MARKER,), owners=False):
+def trace(game, forge_reader, reader, depth, roots=(ENEMY_MARKER,), owners=False, body_links=False):
     oodle = reader.Oodle(str(game / "oo2core_7_win64.dll"))
     if not oodle.ok:
         raise ValueError("The installed Windows Oodle DLL could not load")
@@ -152,7 +169,7 @@ def trace(game, forge_reader, reader, depth, roots=(ENEMY_MARKER,), owners=False
             raise ValueError(f"No Phoenix resource for {identity:#x} in the indexed UI layers")
     if owners:
         return trace_owners(index, roots, reader, oodle)
-    return trace_nodes(index, roots, reader, oodle, depth)
+    return trace_nodes(index, roots, reader, oodle, depth, body_links)
 
 
 def main():
@@ -162,8 +179,11 @@ def main():
     parser.add_argument("--depth", type=int, choices=range(4), default=2)
     parser.add_argument("--root", type=lambda value: int(value, 0), action="append",
                         help="Phoenix class ID, repeatable. Defaults to the enemy HUD marker.")
-    parser.add_argument("--owners", action="store_true",
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--owners", action="store_true",
                         help="Find incoming dependency edges instead of walking children.")
+    output.add_argument("--body-links", action="store_true",
+                        help="Locate confirmed dependency GUIDs within each widget body.")
     args = parser.parse_args()
     sys.path.insert(0, str(args.knowledgebase.resolve() / "tools"))
     try:
@@ -172,7 +192,7 @@ def main():
 
         roots = tuple(dict.fromkeys(args.root)) if args.root else (ENEMY_MARKER,)
         report = trace(args.game.resolve(), forge_inspect, data_inspect, args.depth,
-                       roots, args.owners)
+                       roots, args.owners, args.body_links)
         print(json.dumps(report, indent=2))
     except (ImportError, OSError, RuntimeError, ValueError, struct.error) as error:
         parser.error(str(error))
