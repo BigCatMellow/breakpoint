@@ -149,3 +149,31 @@ exited, the candidate was installed. The staged candidate, prior live
 archive, and retained rollback passed their SHA-256 checks before
 replacement. The installed archive matches the candidate SHA-256.
 Solo gameplay and rollback behavior are still unverified for this package.
+
+## Mixed Wolf patrol expansion
+
+A scratch candidate extends the three rooted Wolf formations that
+combine foot soldiers and drones. Each adds two existing Wolf rifleman
+descriptors while retaining the original descriptor order, original
+position vectors, and drone counts.
+
+| Formation | Original | Candidate |
+| --- | --- | --- |
+| `FC_HUNTER_[1OGRE]_[2RF]` | 2 Wolves + 1 Andras | 4 Wolves + 1 Andras |
+| `FC_HUNTER_[1RFLM]_[2OGRE]` | 1 Wolf + 2 Andras | 3 Wolves + 2 Andras |
+| `FC_HUNTER_[2RFLM]_[1DF]` | 2 Wolves + 1 Stolas | 4 Wolves + 1 Stolas |
+
+The five-slot framing comes from an existing mixed Wolf formation and
+the new position vectors come from existing Wolf rifleman slots.
+A separate extraction compared all 61,462 gameplay records and found
+exactly the three planned differences. Each formation resolves from five
+rooted wild settings with no additional unrooted configuration matches
+in the census. The archive retained the existing Wolf and Sentinel
+expansions. The prior archive matches the live game and is the rollback.
+
+- Rollback SHA-256 `4580a45c658978da50e6efaed5ee593cd2c422da0aa2839d04f73ac77a4aab94`
+- Candidate SHA-256 `1c83e2d31be0db0151f18c727cb068e92f481d375bac5177f9c560502bb505bb`
+
+This is an offline-verified package awaiting live-test approval.
+Verify that added Wolves move with their existing drone in solo play.
+The recorded Cape North Wolves-plus-Andras sighting is a test lead.
