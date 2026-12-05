@@ -251,3 +251,23 @@ The player approved this exact revised package. It was installed with
 Breakpoint and deployment tools closed. The staged and installed files
 matched the candidate hash, and the rollback and original HUD matched
 their expected hashes. Solo Conquest gameplay verification remains open.
+
+## Simultaneous patrol groups
+
+The first separate-spawn investigation uses the Conquest Bodark
+road-control encounter. Its gameplay record references a dedicated
+spawn descriptor at payload offset 15, and the descriptor contains
+the matching exported world event-group ID at offset 114. That event
+group has a complete 36-resource walk in the base forge.
+
+The road-control event also references a roadside radius preset and
+the generic Conquest spawn preset, which has four DB owners. The
+normal Conquest spawn preset has 67 owners. A preset edit would
+therefore have effects beyond the test encounter and is not planned.
+
+The world group includes map props, merged shapes and other
+resources. The scan did not isolate a verified second patrol
+activation slot or prove that the group's copy would spawn a single
+additional patrol. The next comparison is with an event group that
+already has two independently placed units or groups, then trace the
+route references and activation fields. No game files changed.
