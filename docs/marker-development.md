@@ -408,3 +408,32 @@ enemy icon. The live enemy parent and the relevant enum icon table
 do not directly reference one another in the surveyed assets.
 The shader/opacity target and drone retag binding remain open.
 All 13 Python marker tests passed. No game files changed.
+
+## Reversible normal HUD visual test
+
+The exact CRC32 of `Color` resolves to a repeated property in the
+palette, transition fades, and ordinary enemy HUD widget. In the
+ordinary HUD widget's local archetype child instance, the inline
+white color is followed by a float of 1.0. This is consistent with
+an alpha multiplier, though runtime behavior still needs verification.
+The neighboring palette-driven color follows different framing.
+
+The scratch patch changes only that local float from 1.0 to 0.5.
+It does not edit the shared archetype component, the sync-shot child,
+any gameplay record, or the patrol forge. The UI archive's ordinary
+enemy widget has no override in the numbered UI patch. One payload
+byte changed. Resource metadata and lengths were preserved; the
+original compression reproduced byte-for-byte and the candidate
+reopened. Across 15,434 forge entries, only the selected index row
+and appended candidate block differ from the verified live backup.
+
+- Original UI forge SHA-256 `16d5d8557e539a70b646ebbe1f319a657cd1ed88c9646d3003aa0f06f440d25b`
+- Candidate UI forge SHA-256 `364f66d8a5ddf2df1ea77e66ee8bef91c8122e7324c43c2b96bd1053437a3d8d`
+
+The test hypothesis is that a normal enemy icon element becomes dimmer
+in solo Story while sync-shot and map markers stay visually unchanged.
+The candidate also affects the settings preview calling this widget.
+Check the normal icon in comparable lighting before and after, then
+restore the verified backup. A successful static opacity test would
+establish a presentation point but would not implement per-actor
+timing or prove a drone retag event. No file was deployed.
