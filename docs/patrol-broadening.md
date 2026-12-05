@@ -628,3 +628,21 @@ patrol IDs or their path handles. W161's camp and route IDs did not
 match either world-map bootstrap. This identifies a quest use for the
 farm camp marker, while its ambient population binding remains open.
 No game files changed.
+
+### W161 route registration round trip
+
+Constructed an in-memory copy of the W161 cell files stream,
+with a clone of the guard route wrapper and a clone of the nearby
+six-waypoint GL041 path. The wrapper, its component, and waypoint
+record use three distinct scratch identities. The wrapper's route
+reference resolves inside the scratch stream. The original cell root
+round-trips byte-for-byte before editing. Inserting one wrapper
+reference at the end of the active prefix increases the active count
+from 44 to 45 while preserving the order of every original reference.
+The modified stream parses all 175 records, and each of the 172
+original non-root payloads is unchanged.
+
+This tests the files stream and cell registration only. It leaves
+container metadata, compression, forge packaging, and the local
+spawn binding unverified. The scratch stream was held in memory.
+No game files changed.
