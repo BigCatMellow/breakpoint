@@ -504,3 +504,21 @@ These are counts of region layout sections. A count of one in the
 mainland road-event layout gives no evidence of one patrol or one
 checkpoint. The contents of that region section remain undecoded.
 No game files changed.
+
+### Checkpoint descriptor and placement scope
+
+Of 764 gameplay DB records with the Bodark Road Control event type
+`0x53f5f7cd`, 744 resolve to exactly one spawn descriptor of the
+checkpoint's descriptor type `0xc391c66c`, and 20 resolve to none.
+No examined event has two direct references of this kind. The
+checkpoint's descriptor has one direct DB owner and appears at offset
+15 in that event. Adding a second descriptor to that same event
+has no structural precedent in this family.
+
+The four decodable checkpoint placement matrices with homogeneous
+coordinate one are clustered near the origin: X −1.00 to 0.98,
+Y −2.46 to 1.38, Z 0.11 to 0.53. The corresponding Faction
+Fight matrices also cluster within meters of the origin. These bounds
+are consistent with a template-local reference frame rather than
+standalone world coordinates, and cannot identify a checkpoint on
+the map. No game files changed.
