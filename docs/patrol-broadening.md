@@ -469,3 +469,15 @@ its 7,206 records. This rules out a nearby donor in the surveyed path
 records under that coordinate assumption. A local route encoded in
 another record type or nested resource remains possible.
 No package or installed archive changed.
+
+### Darkwood terrain path records
+
+Scanned 2,976 base and 45 patched Darkwood cell or grid containers for
+path type `0x0929fb05`. Each archive contains the same two indexed paths
+in cells 51847 and 51592. Each path has a single direct reference in its
+cell from a placed object with a PVP Delivery name, at offset 101.
+The 203-byte cell path payloads use different framing from the 35
+gameplay database examples. This confirms that terrain cells can own
+path records, and that the surveyed paths are associated with a different
+game mode. No solo checkpoint route of this type was found in the scan.
+No game files changed.
