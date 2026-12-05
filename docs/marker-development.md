@@ -485,3 +485,9 @@ the edited local value changes the intended icon. The candidate and
 expanded patrol archives both matched their expected hashes afterward.
 A post-drone screenshot of the same actor is the remaining visual check
 before deciding whether to discard this candidate and restore the UI.
+
+The player then reported no change after the on-foot check. The tested
+field produced no visible effect in either observed view and is no longer
+a candidate for the normal icon fade. No matched on-foot image pair was
+available. The rollback copy rehashed correctly and the game and Vortex
+were still running at the rollback preflight, so restoration is pending.
