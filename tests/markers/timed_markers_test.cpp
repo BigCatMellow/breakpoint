@@ -120,6 +120,24 @@ void toggle_and_capacity() {
     expect(core.identify(a, drone, 201) == TagResult::accepted, "cleanup frees capacity");
 }
 
+void gradual_fade() {
+    TimedMarkers core(100, 2, 20);
+    core.begin_session(1);
+    core.identify(a, drone, 0);
+    core.identify(b, drone, 50);
+    expect(core.opacity_multiplier(a, normal, 79) == 1.0, "full opacity before fade");
+    expect(core.opacity_multiplier(a, normal, 80) == 1.0, "full opacity at fade start");
+    expect(core.opacity_multiplier(a, normal, 90) == 0.5, "half opacity midway through fade");
+    expect(!core.suppress(a, normal, 90), "binary callers suppress only on expiry");
+    expect(core.opacity_multiplier(a, MarkerChannel::sync_shot, 90) == 1.0, "sync-shot opacity untouched");
+    expect(core.opacity_multiplier(b, normal, 90) == 1.0, "staggered marker has independent fade");
+    expect(core.opacity_multiplier(a, normal, 100) == 0.0, "zero opacity at expiry");
+    expect(core.opacity_multiplier(b, normal, 140) == 0.5, "second actor fades on its own schedule");
+    core.identify(b, drone, 140);
+    expect(core.opacity_multiplier(b, normal, 140) == 1.0, "retag restores opacity");
+    rejects([] { TimedMarkers invalid(10, 1, 11); }, "overlong fade rejected");
+}
+
 void invalid_input_and_large_clock() {
     rejects([] { TimedMarkers core(0); }, "zero lifetime rejected");
     rejects([] { TimedMarkers core(10, 0); }, "zero capacity rejected");
@@ -146,6 +164,7 @@ int main() {
     unrelated_channels_and_sources();
     cleanup_generation_and_session();
     toggle_and_capacity();
+    gradual_fade();
     invalid_input_and_large_clock();
-    std::cout << "Passed " << checks << " checks across six marker-core scenarios.\n";
+    std::cout << "Passed " << checks << " checks across seven marker-core scenarios.\n";
 }
